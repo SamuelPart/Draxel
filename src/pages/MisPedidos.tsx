@@ -1,8 +1,9 @@
-import { FC, useState, useEffect } from 'react'
+import type { FC } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, Clock, CheckCircle, Package, X, Eye, CircleAlert } from 'lucide-react'
-import { useOrderStore } from '../store/orders'
+import { useOrderStore, type Order } from '../store/orders'
 import { formatPrice } from '../components/ProductCard'
 import { ADMIN_API_BASE } from '../lib/config'
 
@@ -177,7 +178,7 @@ export const MisPedidos: FC = () => {
                   Productos ({order.items.length})
                 </p>
                 <div className="grid gap-3">
-                  {order.items.map((item) => (
+                  {order.items.map((item: Order['items'][number]) => (
                     <div
                       key={`${item.productId}-${item.talla}-${item.variante}`}
                       className="flex gap-3 rounded-xl bg-white/5 p-2.5 border border-white/5"
