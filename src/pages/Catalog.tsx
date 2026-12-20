@@ -132,7 +132,7 @@ const FilterControls: FC<{
       {/* Precio */}
       <fieldset>
         <legend className="mb-3 text-xs font-bold uppercase tracking-widest text-zinc-500">
-          Precio (US$)
+          Precio (S/)
         </legend>
         <div className="flex items-center gap-2">
           <input

@@ -10,6 +10,7 @@ import { MagneticButton } from './MagneticButton'
 const LINKS = [
   { to: '/', label: 'Inicio' },
   { to: '/tienda', label: 'Tienda' },
+  { to: '/mis-pedidos', label: 'Mis pedidos' },
 ]
 
 export const Navbar: FC = () => {

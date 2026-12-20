@@ -1,15 +1,63 @@
-import type { FC } from 'react'
+import { FC, useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Clock, CheckCircle, Package, X, Eye } from 'lucide-react'
+import { ArrowLeft, Clock, CheckCircle, Package, X, Eye, CircleAlert } from 'lucide-react'
 import { useOrderStore } from '../store/orders'
 import { formatPrice } from '../components/ProductCard'
+import { ADMIN_API_BASE } from '../lib/config'
 
 export const MisPedidos: FC = () => {
   const orders = useOrderStore((s) => s.customerOrders())
   const { pathname } = useLocation()
+  const [backendOrders, setBackendOrders] = useState<Order[]>([])
+  const [loading, setLoading] = useState(true)
+  const [apiError, setApiError] = useState<string | null>(null)
 
   const folioParam = new URLSearchParams(pathname.split('?')[1] ?? '').get('folio')
+
+  useEffect(() => {
+    const fetchOrders = async () => {
+      try {
+        const res = await fetch(`${ADMIN_API_BASE}/api/orders`, { cache: 'no-store' })
+        if (!res.ok) throw new Error('No se pudo cargar el estado de los pedidos')
+        const data = await res.json()
+        // El backend devuelve campos en snake_case; los normalizamos a la forma del frontend
+        const mapped = (Array.isArray(data?.orders) ? data.orders : []).map((r: Record<string, unknown>) => ({
+          id: String(r.id),
+          folio: String(r.folio),
+          status: String(r.status) as Order['status'],
+          createdAt: String(r.created_at),
+          subtotal: Number(r.subtotal),
+          shipping: Number(r.shipping ?? 0),
+          total: Number(r.total),
+          paymentMethod: String(r.payment_method),
+          paymentReference: r.payment_reference ? String(r.payment_reference) : undefined,
+          customer: {
+            nombre: String(r.customer_nombre ?? ''),
+            dni: String(r.customer_dni ?? ''),
+            email: String(r.customer_email ?? ''),
+            telefono: String(r.customer_telefono ?? ''),
+            direccion: String(r.customer_direccion ?? ''),
+            distrito: String(r.customer_distrito ?? ''),
+            ciudad: String(r.customer_ciudad ?? ''),
+            metodo: String(r.payment_method ?? ''),
+          },
+          items: Array.isArray(r.items) ? (r.items as Order['items']) : [],
+        }))
+        setBackendOrders(mapped)
+      } catch (err) {
+        setApiError(err instanceof Error ? err.message : 'Error al conectar con el servidor')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchOrders()
+  }, [])
+
+  // Priorizamos los pedidos del backend (estado real del admin). Si no hay respuesta
+  // del backend, mostramos los guardados localmente como respaldo.
+  const displayOrders = loading ? orders : (backendOrders.length ? backendOrders : orders)
 
   return (
     <div className="mx-auto max-w-5xl px-5 pb-24 pt-28 lg:pb-24">
@@ -25,7 +73,14 @@ export const MisPedidos: FC = () => {
         <h1 className="font-display text-xl font-bold text-white">Mis pedidos</h1>
       </div>
 
-      {orders.length === 0 ? (
+      {apiError && (
+        <div className="mb-4 p-3 rounded-xl bg-red-900/30 border border-red-500/40 text-red-200 text-sm flex items-center gap-2">
+          <CircleAlert className="h-4 w-4 flex-shrink-0" />
+          <span>No se pudo conectar con el servidor: {apiError}</span>
+        </div>
+      )}
+
+      {displayOrders.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -47,7 +102,7 @@ export const MisPedidos: FC = () => {
         </div>
       ) : (
         <div className="space-y-5">
-          {orders.map((order) => (
+          {displayOrders.map((order) => (
             <motion.div
               key={order.id}
               initial={{ opacity: 0, y: 10 }}
