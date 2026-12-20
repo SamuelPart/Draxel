@@ -1,0 +1,165 @@
+import { useEffect, useState } from 'react'
+import type { FC } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ShoppingCart, Search, Menu, X, Zap, ChevronRight } from 'lucide-react'
+import { useUIStore } from '../store/ui'
+import { useCartStore, cartCount } from '../store/cart'
+import { MagneticButton } from './MagneticButton'
+
+const LINKS = [
+  { to: '/', label: 'Inicio' },
+  { to: '/tienda', label: 'Tienda' },
+]
+
+export const Navbar: FC = () => {
+  const openCart = useUIStore((s) => s.openCart)
+  const items = useCartStore((s) => s.items)
+  const navigate = useNavigate()
+  const [scrolled, setScrolled] = useState(false)
+  const [mobile, setMobile] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        scrolled ? 'glass py-2.5' : 'py-5'
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5">
+        {/* Logo */}
+        <Link to="/" className="group flex items-center gap-2">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-acid text-ink transition group-hover:rotate-6">
+            <Zap className="h-5 w-5" fill="currentColor" />
+          </span>
+          <span className="font-display text-xl font-bold tracking-[0.2em] text-white">
+            DRAXEL
+          </span>
+        </Link>
+
+        {/* Navegación centro */}
+        <nav className="hidden items-center gap-8 md:flex">
+          {LINKS.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.to === '/'}
+              className={({ isActive }) =>
+                `relative text-sm font-medium transition ${
+                  isActive ? 'text-acid' : 'text-zinc-400 hover:text-white'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  {l.label}
+                  {isActive && (
+                    <span className="absolute -bottom-1.5 left-0 h-0.5 w-full rounded bg-acid shadow-[0_0_10px_#ccff00]" />
+                  )}
+                </>
+              )}
+            </NavLink>
+          ))}
+          <Link
+            to="/tienda"
+            className="flex items-center gap-2 text-sm font-medium text-zinc-400 transition hover:text-white"
+          >
+            <Search className="h-4 w-4" /> Buscar
+          </Link>
+        </nav>
+
+        {/* Acciones */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label="Abrir carrito"
+            className="relative grid h-10 w-10 place-items-center rounded-xl ring-1 ring-white/15 transition hover:bg-white/10"
+          >
+            <ShoppingCart className="h-5 w-5" />
+            {items.length > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-acid px-1 text-[10px] font-bold text-ink">
+                {cartCount(items)}
+              </span>
+            )}
+          </button>
+          <MagneticButton
+            className="hidden md:block rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-ink"
+            onClick={() => navigate('/tienda')}
+          >
+            Comprar drops
+          </MagneticButton>
+
+          {/* Mobile menu */}
+          <button
+            type="button"
+            onClick={() => setMobile((m) => !m)}
+            aria-label="Menú"
+            className="grid h-10 w-10 place-items-center rounded-xl ring-1 ring-white/15 md:hidden"
+          >
+            {mobile ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Menú móvil */}
+      <AnimatePresence>
+        {mobile && (
+          <motion.nav
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="glass overflow-hidden border-t border-white/10 md:hidden"
+          >
+            <div className="flex flex-col px-4 py-3">
+              {LINKS.map((l, i) => (
+                <NavLink
+                  key={l.to}
+                  to={l.to}
+                  end={l.to === '/'}
+                  onClick={() => setMobile(false)}
+                  style={{ transitionDelay: `${i * 40}ms` }}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition ${
+                      isActive ? 'bg-acid/15 text-acid' : 'text-zinc-300 active:bg-white/10'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {l.label}
+                      {!isActive && <ChevronRight className="h-4 w-4 text-zinc-600" />}
+                    </>
+                  )}
+                </NavLink>
+              ))}
+              <NavLink
+                to="/tienda"
+                onClick={() => setMobile(false)}
+                className="flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold text-zinc-300 transition active:bg-white/10"
+              >
+                Buscar <ChevronRight className="h-4 w-4 text-zinc-600" />
+              </NavLink>
+              <MagneticButton
+                className="mt-2 w-full rounded-xl bg-acid px-5 py-3.5 text-sm font-black uppercase tracking-widest text-ink"
+                onClick={() => {
+                  setMobile(false)
+                  navigate('/tienda')
+                }}
+              >
+                Comprar drops
+              </MagneticButton>
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  )
+}

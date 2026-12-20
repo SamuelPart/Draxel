@@ -1,0 +1,500 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { FC } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { AnimatePresence, motion } from 'framer-motion'
+import {
+  ChevronRight,
+  Check,
+  Star,
+  Truck,
+  RotateCcw,
+  ShieldCheck,
+  Package,
+  ShoppingCart,
+  Zap,
+  ArrowLeft,
+  Heart,
+} from 'lucide-react'
+import { PRODUCTS, getProduct } from '../data/products'
+import { CATEGORY_LABELS } from '../types'
+import { useCartStore } from '../store/cart'
+import { useUIStore } from '../store/ui'
+import { useFavoritesStore } from '../store/favorites'
+import { ProductCard, formatPrice } from '../components/ProductCard'
+import { QuickView } from '../components/QuickView'
+import { Reveal } from '../components/Reveal'
+
+/** Barra de rating (5 estrellas, llena/partial). */
+const RatingStars: FC<{ rating: number; reviews: number }> = ({ rating, reviews }) => (
+  <div className="flex items-center gap-2">
+    <div className="flex">
+      {[1, 2, 3, 4, 5].map((i) => (
+        <Star
+          key={i}
+          className={`h-3.5 w-3.5 ${i <= Math.round(rating) ? 'fill-acid text-acid' : 'text-line'}`}
+        />
+      ))}
+    </div>
+    <span className="text-xs text-zinc-500">
+      {rating.toFixed(1)} · {reviews} reseñas
+    </span>
+  </div>
+)
+
+export const ProductDetail: FC = () => {
+  const { id } = useParams<{ id: string }>()
+  const product = getProduct(id)
+
+  const addItem = useCartStore((s) => s.addItem)
+  const openCart = useUIStore((s) => s.openCart)
+  const setQuickView = useUIStore((s) => s.setQuickView)
+  const toggleFavorite = useFavoritesStore((s) => s.toggle)
+  const favIds = useFavoritesStore((s) => s.ids)
+  const isFavorite = (pid: string) => favIds.includes(pid)
+
+  const [imgIdx, setImgIdx] = useState(0)
+  const [talla, setTalla] = useState<string | null>(null)
+  const [variante, setVariante] = useState<string | null>(null)
+  const [justAdded, setJustAdded] = useState(false)
+  const addedTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const mobileScrollRef = useRef<HTMLDivElement | null>(null)
+
+  // Al cambiar de producto (p. ej. desde "relacionados"), re-arma el estado local
+  useEffect(() => {
+    setImgIdx(0)
+    setTalla(product?.tallas?.[0] ?? null)
+    setVariante(product?.variantes?.[0] ?? null)
+    setJustAdded(false)
+    mobileScrollRef.current?.scrollTo({ left: 0 })
+    window.scrollTo(0, 0)
+  }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(
+    () => () => {
+      if (addedTimer.current) clearTimeout(addedTimer.current)
+    },
+    [],
+  )
+
+  const relacionados = useMemo(
+    () =>
+      product
+        ? PRODUCTS.filter((p) => p.categoria === product.categoria && p.id !== product.id).slice(0, 4)
+        : [],
+    [product],
+  )
+
+  // ——— id desconocida → estado "no encontrado" ———
+  if (!product) {
+    return (
+      <div className="mx-auto flex max-w-7xl flex-col items-center px-5 pb-24 pt-32 text-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-card ring-1 ring-line"
+        >
+          <Zap className="h-7 w-7 text-acid" />
+        </motion.div>
+        <h1 className="font-display text-3xl font-bold text-white">Producto no encontrado</h1>
+        <p className="mt-2 max-w-md text-sm text-zinc-500">
+          El drop que buscas ya voló o el link está roto. Vuelve al catálogo y elige tu próximo fix.
+        </p>
+        <Link
+          to="/tienda"
+          className="mt-8 rounded-xl bg-acid px-6 py-3 text-sm font-bold text-ink transition hover:opacity-90"
+        >
+          Volver al catálogo
+        </Link>
+      </div>
+    )
+  }
+
+  const addToCart = () => {
+    addItem({ productId: product.id, talla, variante })
+    setJustAdded(true)
+    addedTimer.current = setTimeout(() => openCart(), 850)
+  }
+
+  return (
+    <div className="mx-auto max-w-7xl px-5 pb-[9.5rem] pt-28 md:pb-24">
+      {/* Breadcrumb */}
+      <div className="flex items-center gap-1.5 text-xs text-zinc-500">
+        <Link to="/" className="transition hover:text-white">Inicio</Link>
+        <ChevronRight className="h-3 w-3" />
+        <Link to="/tienda" className="transition hover:text-white">Tienda</Link>
+        <ChevronRight className="h-3 w-3" />
+        <span className="text-acid">{product.nombre}</span>
+      </div>
+
+      <div className="mt-6 grid gap-10 lg:grid-cols-2">
+        {/* ——— GALERÍA MULTI-ÁNGULO ——— */}
+        <div>
+          {/* Galería de escritorio (inalterada; se oculta solo en móvil) */}
+          <div className="hidden lg:block">
+          <div className="group relative aspect-square overflow-hidden rounded-2xl bg-card ring-1 ring-line">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={imgIdx}
+                src={product.imagenes[imgIdx]}
+                alt={`${product.nombre} — ángulo ${imgIdx + 1}`}
+                initial={{ opacity: 0, scale: 1.06 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+            </AnimatePresence>
+
+            {/* Badges */}
+            <div className="absolute left-4 top-4 flex gap-2">
+              {product.nuevo && (
+                <span className="rounded-full bg-acid px-3 py-1 text-[10px] font-black uppercase tracking-widest text-ink">
+                  Nuevo
+                </span>
+              )}
+              {!product.disponible && (
+                <span className="rounded-full bg-black/70 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-zinc-300 ring-1 ring-line">
+                  Agotado
+                </span>
+              )}
+            </div>
+
+            {/* Zoom hint */}
+            <div className="absolute bottom-4 right-4 rounded-full bg-black/60 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-300 opacity-0 transition group-hover:opacity-100">
+              Hover para zoom
+            </div>
+
+            {/* Favorito */}
+            <button
+              type="button"
+              onClick={() => toggleFavorite(product.id)}
+              aria-label="Agregar a favoritos"
+              className={`absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 ring-1 ring-line transition hover:scale-110 ${
+                isFavorite(product.id) ? 'text-acid' : 'text-zinc-300'
+              }`}
+            >
+              <Heart className={`h-4.5 w-4.5 ${isFavorite(product.id) ? 'fill-acid' : ''}`} style={{ width: 18, height: 18 }} />
+            </button>
+          </div>
+
+          {/* Miniaturas de ángulo */}
+          {product.imagenes.length > 1 && (
+            <div className="mt-4 flex gap-3">
+              {product.imagenes.map((src, i) => (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setImgIdx(i)}
+                  aria-label={`Ver ángulo ${i + 1}`}
+                  className={`relative aspect-square w-20 overflow-hidden rounded-xl ring-1 transition ${
+                    i === imgIdx ? 'ring-acid' : 'ring-line opacity-60 hover:opacity-100'
+                  }`}
+                >
+                  <img src={src} alt="" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+          </div>
+
+          {/* ——— GALERÍA MÓVIL: carrusel swipeable con snap y dots ——— */}
+          <div className="lg:hidden">
+            <div
+              ref={mobileScrollRef}
+              onScroll={(e) => {
+                const el = e.currentTarget
+                setImgIdx(Math.round(el.scrollLeft / el.clientWidth))
+              }}
+              className="snap-x snap-mandatory overflow-x-auto scroll-smooth"
+              style={{ scrollbarWidth: 'none' }}
+            >
+              <div className="flex">
+                {product.imagenes.map((src, i) => (
+                  <div
+                    key={src}
+                    className="relative aspect-square w-full shrink-0 snap-center overflow-hidden rounded-2xl bg-card ring-1 ring-line"
+                  >
+                    <img
+                      src={src}
+                      alt={`${product.nombre} — ángulo ${i + 1}`}
+                      className="h-full w-full object-cover"
+                    />
+                    {i === 0 && product.nuevo && (
+                      <span className="absolute left-3 top-3 rounded-full bg-acid px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-ink">
+                        Nuevo
+                      </span>
+                    )}
+                    {i === 0 && !product.disponible && (
+                      <span className="absolute left-3 top-3 rounded-full bg-black/70 px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-zinc-300 ring-1 ring-line">
+                        Agotado
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => toggleFavorite(product.id)}
+                      aria-label="Agregar a favoritos"
+                      className={`absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 ring-1 ring-line active:scale-95 ${
+                        isFavorite(product.id) ? 'text-acid' : 'text-zinc-300'
+                      }`}
+                    >
+                      <Heart
+                        className={isFavorite(product.id) ? 'fill-acid' : ''}
+                        style={{ width: 18, height: 18 }}
+                      />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Dots indicadores */}
+            {product.imagenes.length > 1 && (
+              <div className="mt-3 flex items-center justify-center gap-1.5">
+                {product.imagenes.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    aria-label={`Ver ángulo ${i + 1}`}
+                    onClick={() => {
+                      setImgIdx(i)
+                      const el = mobileScrollRef.current
+                      if (el) el.scrollTo({ left: el.clientWidth * i, behavior: 'smooth' })
+                    }}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      i === imgIdx
+                        ? 'w-5 bg-acid shadow-[0_0_8px_rgba(204,255,0,0.6)]'
+                        : 'w-1.5 bg-line'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+        <div>
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-volt">
+            {CATEGORY_LABELS[product.categoria]}
+            {product.nuevo && <span className="text-acid">· Drop nuevo</span>}
+          </div>
+          <h1 className="mt-3 font-display text-4xl font-bold leading-tight text-white">
+            {product.nombre}
+          </h1>
+          <div className="mt-3">
+            <RatingStars rating={product.rating} reviews={product.reviews} />
+          </div>
+
+          <div className="mt-5 flex items-baseline gap-3">
+            <span className="font-display text-4xl font-bold text-acid">
+              {formatPrice(product.precio)}
+            </span>
+            {product.precio >= 150 && (
+              <span className="text-xs text-zinc-500">o 3 cuotas de {formatPrice(product.precio / 3)}</span>
+            )}
+          </div>
+
+          <p className="mt-5 text-sm leading-relaxed text-zinc-400">{product.descripcion}</p>
+
+          {/* Talla */}
+          {product.tallas && (
+            <fieldset className="mt-7">
+              <legend className="mb-3 flex w-full items-center justify-between text-xs font-bold uppercase tracking-widest text-zinc-500">
+                <span>Talla</span>
+                <span className="normal-case tracking-normal text-volt">{talla}</span>
+              </legend>
+              <div className="flex flex-wrap gap-2">
+                {product.tallas.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setTalla(t)}
+                    aria-pressed={talla === t}
+                    className={`min-w-11 rounded-lg px-3.5 py-2.5 text-sm font-bold transition ${
+                      talla === t
+                        ? 'bg-acid text-ink shadow-[0_0_18px_rgba(204,255,0,0.35)]'
+                        : 'bg-card text-zinc-400 ring-1 ring-line hover:text-white'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          {/* Variante (color / capacidad) */}
+          {product.variantes && (
+            <fieldset className="mt-7">
+              <legend className="mb-3 text-xs font-bold uppercase tracking-widest text-zinc-500">
+                {product.categoria === 'gadgets' ? 'Capacidad' : 'Color'}
+              </legend>
+              <div className="flex flex-wrap gap-2">
+                {product.variantes.map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    onClick={() => setVariante(v)}
+                    aria-pressed={variante === v}
+                    className={`rounded-lg px-4 py-2.5 text-sm font-bold transition ${
+                      variante === v
+                        ? 'bg-volt text-ink shadow-[0_0_18px_rgba(0,240,255,0.35)]'
+                        : 'bg-card text-zinc-400 ring-1 ring-line hover:text-white'
+                    }`}
+                  >
+                    {v}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          {/* CTA */}
+          <div className="mt-8 flex gap-3">
+            <button
+              type="button"
+              onClick={addToCart}
+              disabled={!product.disponible}
+              className={`relative flex-1 overflow-hidden rounded-xl px-6 py-4 text-sm font-black uppercase tracking-widest transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                justAdded ? 'bg-volt text-ink' : 'bg-acid text-ink hover:opacity-90 active:scale-[0.98]'
+              }`}
+            >
+              <AnimatePresence mode="wait">
+                {justAdded ? (
+                  <motion.span
+                    key="ok"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0, scale: [1, 1.06, 1] }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    className="flex items-center justify-center gap-2"
+                  >
+                    <Check className="h-4 w-4" /> Añadido al carrito
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="add"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25 }}
+                    className="flex items-center justify-center gap-2"
+                  >
+                    <ShoppingCart className="h-4 w-4" /> Agregar al carrito
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
+          </div>
+          {!product.disponible && (
+            <p className="mt-3 text-xs text-zinc-500">
+              Este drop está agotado por ahora. Vuelve pronto o mira los relacionados.
+            </p>
+          )}
+
+          {/* Trust */}
+          <div className="mt-8 grid grid-cols-3 gap-3 text-center">
+            {[
+              { icon: Truck, label: 'Envío 24–48h' },
+              { icon: RotateCcw, label: 'Devolución 30 días' },
+              { icon: ShieldCheck, label: 'Pago seguro' },
+            ].map(({ icon: Icon, label }) => (
+              <div
+                key={label}
+                className="flex flex-col items-center gap-2 rounded-xl bg-card p-3.5 ring-1 ring-line"
+              >
+                <Icon className="h-4 w-4 text-volt" />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">{label}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Ficha técnica */}
+          <Reveal className="mt-8">
+            <div className="rounded-xl bg-card p-5 ring-1 ring-line">
+              <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-zinc-500">
+                <Package className="h-3.5 w-3.5" /> En la caja
+              </h3>
+              <ul className="mt-3 space-y-1.5 text-sm text-zinc-400">
+                <li>· {product.nombre} — listo para el drop</li>
+                <li>· Tarjeta de garantía Draxel (12 meses)</li>
+                <li>· Guía de cuidado / setup impreso en foil volt</li>
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+
+      {/* ——— RELACIONADOS ——— */}
+      {relacionados.length > 0 && (
+        <section className="mt-20">
+          <div className="mb-6 flex items-end justify-between">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-volt">Sigue el drop</p>
+              <h2 className="mt-1 font-display text-3xl font-bold text-white">
+                Relacionados en {CATEGORY_LABELS[product.categoria].toLowerCase()}
+              </h2>
+            </div>
+            <Link
+              to="/tienda"
+              className="flex items-center gap-1 text-xs font-bold text-zinc-400 transition hover:text-acid"
+            >
+              Ver todo <ArrowLeft className="h-3.5 w-3.5 rotate-180" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {relacionados.map((p) => (
+              <ProductCard key={p.id} product={p} onQuickView={setQuickView} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ——— CTA STICKY INFERIOR (solo móvil; queda pegado sobre la barra inferior) ——— */}
+      <div
+        className="pointer-events-none fixed inset-x-0 z-40 md:hidden"
+        style={{ bottom: 'calc(4.25rem + max(env(safe-area-inset-bottom), 0px))' }}
+      >
+        <div className="pointer-events-auto glass rounded-t-2xl border-t border-line px-4 py-3">
+          <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="font-display text-lg font-bold leading-tight text-acid">
+                {formatPrice(product.precio)}
+              </p>
+              <p className="truncate text-[10px] text-zinc-500">
+                {product.disponible
+                  ? product.precio >= 150
+                    ? `o 3 cuotas de ${formatPrice(product.precio / 3)}`
+                    : 'Envío gratis desde 200 USD'
+                  : 'Agotado por ahora'}
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => toggleFavorite(product.id)}
+                aria-label={isFavorite(product.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'}
+                className={`flex h-11 w-11 items-center justify-center rounded-xl bg-card ring-1 ring-line active:scale-95 ${
+                  isFavorite(product.id) ? 'text-acid' : 'text-zinc-300'
+                }`}
+              >
+                <Heart className={isFavorite(product.id) ? 'fill-acid' : ''} style={{ width: 18, height: 18 }} />
+              </button>
+              <button
+                type="button"
+                onClick={addToCart}
+                disabled={!product.disponible}
+                className={`flex h-11 items-center gap-2 rounded-xl px-4 text-xs font-black uppercase tracking-wider transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 ${
+                  justAdded ? 'bg-volt text-ink' : 'bg-acid text-ink'
+                }`}
+              >
+                {justAdded ? <Check style={{ width: 16, height: 16 }} /> : <ShoppingCart style={{ width: 16, height: 16 }} />}
+                {justAdded ? 'Listo' : 'Agregar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <QuickView />
+    </div>
+  )
+}
