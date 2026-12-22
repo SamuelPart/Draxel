@@ -463,7 +463,7 @@ export const ProductDetail: FC = () => {
                 {product.disponible
                   ? product.precio >= 150
                     ? `o 3 cuotas de ${formatPrice(product.precio / 3)}`
-                    : 'Envío gratis desde 200 USD'
+                    : 'Envío gratis desde S/ 200'
                   : 'Agotado por ahora'}
               </p>
             </div>

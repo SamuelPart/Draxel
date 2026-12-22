@@ -15,7 +15,7 @@ import { CATEGORY_LABELS } from '../types'
 import { Zap, Flame, Star, Headphones, Shirt, Footprints, Glasses, SquarePen } from 'lucide-react'
 
 const MARQUEE_ITEMS = [
-  'GADGETS', 'STREETWEAR', 'SNEAKERS', 'ACCESORIOS', 'NUEVOS DROPS', 'ENVÍO GRATIS +US$200',
+  'GADGETS', 'STREETWEAR', 'SNEAKERS', 'ACCESORIOS', 'NUEVOS DROPS', 'ENVÍO GRATIS + S/ 200',
 ]
 
 /** Cyber-Streetwear: modelo urbano (máscara) y versión con brillo/rayos X (revelado). Mismo encuadre. */
