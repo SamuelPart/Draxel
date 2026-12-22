@@ -279,7 +279,7 @@ export const CATEGORIES: { id: Product['categoria']; nombre: string; imagen: str
   {
     id: 'ropa',
     nombre: 'Ropa',
-    imagen: p('1028896', 800),
+    imagen: '/media/ropa-plaza.png',
     descripcion: 'Streetwear con intención.',
   },
   {
