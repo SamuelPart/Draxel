@@ -1,7 +1,7 @@
 import type { Product } from '../types'
 
-const u = (id: string, w = 1200) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`
+const p = (id: string, w = 1200) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
 
 export const PRODUCTS: Product[] = [
   // ——— GADGETS ———
@@ -12,7 +12,7 @@ export const PRODUCTS: Product[] = [
     precio: 429,
     descripcion:
       'Smartwatch de titanio con pantalla AMOLED de 1.9", sensor de ECG y 14 días de batería. Tu pulso, tu métrica, sin depender del teléfono.',
-    imagenes: [u('photo-1523275335654-4b4f4a5e425e'), u('photo-1523275335654-4b4f4a5e425e', 700)],
+    imagenes: [p('3861161'), p('3861161', 700)],
     tallas: null,
     variantes: ['Acero', 'Gris', 'Oro'],
     disponible: true,
@@ -27,7 +27,7 @@ export const PRODUCTS: Product[] = [
     precio: 149,
     descripcion:
       'Audífonos inalámbricos con cancelación activa de ruido, drivers de 11 mm y hasta 30 horas de reproducción con el estuche.',
-    imagenes: [u('photo-1606758934132-fbc5646a9f1a'), u('photo-1606758934132-fbc5646a9f1a', 700)],
+    imagenes: [p('3861162'), p('3861162', 700)],
     tallas: null,
     variantes: ['Blanco', 'Negro'],
     disponible: true,
@@ -42,7 +42,7 @@ export const PRODUCTS: Product[] = [
     precio: 229,
     descripcion:
       'Altavoz portátil con sonido envolvente 360°, resistencia IP67 y emparejamiento estéreo para llenar cualquier espacio.',
-    imagenes: [u('photo-1587077852909-615567451841'), u('photo-1587077852909-615567451841', 700)],
+    imagenes: [p('261131'), p('261131', 700)],
     tallas: null,
     variantes: null,
     disponible: true,
@@ -57,7 +57,7 @@ export const PRODUCTS: Product[] = [
     precio: 899,
     descripcion:
       'Cámara mirrorless de 24 MP con lente fijo 35 mm f/1.8, video 6K y sensor de captura con baja luz brutal.',
-    imagenes: [u('photo-1516030095099-10c89b45bffd'), u('photo-1516030095099-10c89b45bffd', 700)],
+    imagenes: [p('4249165'), p('4249165', 700)],
     tallas: null,
     variantes: null,
     disponible: false,
@@ -74,7 +74,7 @@ export const PRODUCTS: Product[] = [
     precio: 89,
     descripcion:
       'Hoodie oversize de 480 gsm con corte boxy, capucha estructurada y textura que se ve como estática. Corte unisex.',
-    imagenes: [u('photo-1584915925161-9d9cb17e8d4b'), u('photo-1441986300917-664b0298ff79')],
+    imagenes: [p('1028896'), p('1028896', 700)],
     tallas: ['S', 'M', 'L', 'XL'],
     variantes: null,
     disponible: true,
@@ -89,7 +89,7 @@ export const PRODUCTS: Product[] = [
     precio: 59,
     descripcion:
       'Camiseta oversize de algodón peina 220 gsm con estampado tipo rejilla y caído amplio. Lavada en frío para un tacto suelto.',
-    imagenes: [u('photo-1441986300917-664b0298ff79'), u('photo-1441986300917-664b0298ff79', 700)],
+    imagenes: [p('2431131'), p('2431131', 700)],
     tallas: ['S', 'M', 'L', 'XL'],
     variantes: null,
     disponible: true,
@@ -104,7 +104,7 @@ export const PRODUCTS: Product[] = [
     precio: 119,
     descripcion:
       'Pantalón cargo con bolsillos de acceso rápido, pernera recta y tela técnica con 2% de elastano para movilidad real.',
-    imagenes: [u('photo-1483985988355-763728e1935b'), u('photo-1483985988355-763728e1935b', 700)],
+    imagenes: [p('3408744'), p('3408744', 700)],
     tallas: ['S', 'M', 'L', 'XL'],
     variantes: null,
     disponible: true,
@@ -119,7 +119,7 @@ export const PRODUCTS: Product[] = [
     precio: 189,
     descripcion:
       'Chaqueta shell impermeable con costuras reflectivas que se encienden bajo luz. Capa exterior para clima urbano.',
-    imagenes: [u('photo-1591046128506-1a8a03b9c647'), u('photo-1591046128506-1a8a03b9c647', 700)],
+    imagenes: [p('4455430'), p('4455430', 700)],
     tallas: ['S', 'M', 'L', 'XL'],
     variantes: null,
     disponible: true,
@@ -136,11 +136,7 @@ export const PRODUCTS: Product[] = [
     precio: 159,
     descripcion:
       'Zapatilla de corrida con mediasuela de retorno alto y drop de 8 mm. Placa de carbono opcional para ritmos fuertes.',
-    imagenes: [
-      u('photo-1549298916-b42d590ddf74'),
-      u('photo-1514935553325-b69a5be88c0c'),
-      u('photo-1549298916-b42d590ddf74', 700),
-    ],
+    imagenes: [p('4236295'), p('3327094'), p('4236295', 700)],
     tallas: ['US 7', 'US 8', 'US 9', 'US 10', 'US 12'],
     variantes: null,
     disponible: true,
@@ -155,11 +151,7 @@ export const PRODUCTS: Product[] = [
     precio: 139,
     descripcion:
       'Silueta street de tobillo alto en gamuza con costuras contrastadas en verde ácido. Suela de goma vulcanizada.',
-    imagenes: [
-      u('photo-1514935553325-b69a5be88c0c'),
-      u('photo-1549298916-b42d590ddf74'),
-      u('photo-1514935553325-b69a5be88c0c', 700),
-    ],
+    imagenes: [p('3327094'), p('4236295'), p('3327094', 700)],
     tallas: ['US 7', 'US 8', 'US 9', 'US 10', 'US 12'],
     variantes: null,
     disponible: true,
@@ -174,10 +166,7 @@ export const PRODUCTS: Product[] = [
     precio: 79,
     descripcion:
       'Pata de espuma de doble densidad para el día a día. Ultra liviana, antideslizante y fácil de limpiar.',
-    imagenes: [
-      u('photo-1606107557195-0e2d14442e9b'),
-      u('photo-1606107557195-0e2d14442e9b', 700),
-    ],
+    imagenes: [p('15474540'), p('15474540', 700)],
     tallas: ['US 7', 'US 8', 'US 9', 'US 10', 'US 12'],
     variantes: null,
     disponible: false,
@@ -192,10 +181,7 @@ export const PRODUCTS: Product[] = [
     precio: 199,
     descripcion:
       'Híbrida de gimnasio y calle: horma ancha, base estable y tope de agarre multidireccional. Tu entrenadora diaria.',
-    imagenes: [
-      u('photo-1605348532862-cd0b2a5fafa6'),
-      u('photo-1605348532862-cd0b2a5fafa6', 700),
-    ],
+    imagenes: [p('1058179'), p('1058179', 700)],
     tallas: ['US 7', 'US 8', 'US 9', 'US 10', 'US 12'],
     variantes: null,
     disponible: true,
@@ -212,7 +198,7 @@ export const PRODUCTS: Product[] = [
     precio: 39,
     descripcion:
       'Gorra 5-panel de algodón orgánico con visera curvada y cierre metálico. Lavada para un acabado gastado intencional.',
-    imagenes: [u('photo-1588865709068-7d173ef5187e'), u('photo-1588865709068-7d173ef5187e', 700)],
+    imagenes: [p('2529686'), p('2529686', 700)],
     tallas: null,
     variantes: ['Negro', 'Gris', 'Verde'],
     disponible: true,
@@ -227,7 +213,7 @@ export const PRODUCTS: Product[] = [
     precio: 99,
     descripcion:
       'Lentes polarizados de cristal con montura de acetato y protección UV400. Incluye estuche rígido.',
-    imagenes: [u('photo-1572635196237-12b92a253015'), u('photo-1572635196237-12b92a253015', 700)],
+    imagenes: [p('4462662'), p('4462662', 700)],
     tallas: null,
     variantes: ['Negro', 'Cian'],
     disponible: true,
@@ -242,7 +228,7 @@ export const PRODUCTS: Product[] = [
     precio: 129,
     descripcion:
       'Mochila 22 L con compartimento acolchado para portátil, bolsillo antirrobo y tela cortada al agua.',
-    imagenes: [u('photo-1547949003-9792a18a2621'), u('photo-1547949003-9792a18a2621', 700)],
+    imagenes: [p('3197691'), p('3197691', 700)],
     tallas: null,
     variantes: null,
     disponible: true,
@@ -257,7 +243,7 @@ export const PRODUCTS: Product[] = [
     precio: 69,
     descripcion:
       'Tote de lona reforzada con interior forrado y asas largas. El tote para tu drop, tu gimnasio y tu oficina.',
-    imagenes: [u('photo-1600185365112-9f92760d11f7'), u('photo-1600185365112-9f92760d11f7', 700)],
+    imagenes: [p('3427750'), p('3427750', 700)],
     tallas: null,
     variantes: null,
     disponible: true,
@@ -271,27 +257,27 @@ export const CATEGORIES: { id: Product['categoria']; nombre: string; imagen: str
   {
     id: 'gadgets',
     nombre: 'Gadgets',
-    imagen: u('photo-1523275335654-4b4f4a5e425e', 800),
+    imagen: p('3861161', 800),
     descripcion: 'Tech que funciona y se siente bien.',
   },
   {
     id: 'ropa',
     nombre: 'Ropa',
-    imagen: u('photo-1584915925161-9d9cb17e8d4b', 800),
+    imagen: p('1028896', 800),
     descripcion: 'Streetwear con intención.',
   },
   {
     id: 'zapatillas',
     nombre: 'Zapatillas',
-    imagen: u('photo-1549298916-b42d590ddf74', 800),
+    imagen: p('4236295', 800),
     descripcion: 'Del gimnasio a la calle.',
   },
   {
     id: 'accesorios',
     nombre: 'Accesorios',
-    imagen: u('photo-1572635196237-12b92a253015', 800),
+    imagen: p('2529686', 800),
     descripcion: 'Los detalles que cierran el look.',
   },
 ]
 
-export const getProduct = (id: string | undefined) => PRODUCTS.find((p) => p.id === id)
+export const getProduct = (id: string | undefined) => PRODUCTS.find((prod) => prod.id === id)
