@@ -285,7 +285,7 @@ export const CATEGORIES: { id: Product['categoria']; nombre: string; imagen: str
   {
     id: 'zapatillas',
     nombre: 'Zapatillas',
-    imagen: p('4236295', 800),
+    imagen: '/media/zapatillas-plaza.png',
     descripcion: 'Del gimnasio a la calle.',
   },
   {
