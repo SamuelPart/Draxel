@@ -143,6 +143,21 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviews: 231,
   },
+  {
+    id: 'top-draxel',
+    nombre: "Top 'Draxel'",
+    categoria: 'ropa',
+    precio: 79,
+    descripcion:
+      "Top crop de algodón premium con el logo DRAXEL bordado. Corte ceñido de hombro a hombro, tejido elástico que se adapta al movimiento. El look urbano de la Plaza de Armas, directo a tu clóset.",
+    imagenes: ['/media/top-draxel.png'],
+    tallas: ['S', 'M', 'L', 'XL'],
+    variantes: null,
+    disponible: true,
+    nuevo: true,
+    rating: 4.9,
+    reviews: 342,
+  },
 
   // ——— ZAPATILLAS ———
   {
@@ -266,6 +281,21 @@ export const PRODUCTS: Product[] = [
     nuevo: false,
     rating: 4.3,
     reviews: 288,
+  },
+  {
+    id: 'set-chience',
+    nombre: "Set de Cocina 'CHiENCE'",
+    categoria: 'accesorios',
+    precio: 299,
+    descripcion:
+      'Set CHiENCE completo para la cocina: pava eléctrica, tostadora, tablas de cortar, utensilios y contenedores. Acabado moderno y compacto, pensado para cocinas pequeñas con estilo.',
+    imagenes: ['/media/set-chience.png'],
+    tallas: null,
+    variantes: null,
+    disponible: true,
+    nuevo: true,
+    rating: 4.7,
+    reviews: 156,
   },
 ]
 
