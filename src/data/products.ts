@@ -6,21 +6,6 @@ const p = (id: string, w = 1200) =>
 export const PRODUCTS: Product[] = [
   // ——— GADGETS ———
   {
-    id: 'watch-x1-pro',
-    nombre: 'Watch X1 Pro',
-    categoria: 'gadgets',
-    precio: 429,
-    descripcion:
-      'Smartwatch de titanio con pantalla AMOLED de 1.9", sensor de ECG y 14 días de batería. Tu pulso, tu métrica, sin depender del teléfono.',
-    imagenes: [p('3861161'), p('3861161', 700)],
-    tallas: null,
-    variantes: ['Acero', 'Gris', 'Oro'],
-    disponible: true,
-    nuevo: true,
-    rating: 4.8,
-    reviews: 1214,
-  },
-  {
     id: 'aurora-buds',
     nombre: 'Aurora Buds',
     categoria: 'gadgets',
@@ -80,6 +65,21 @@ export const PRODUCTS: Product[] = [
     nuevo: true,
     rating: 4.7,
     reviews: 214,
+  },
+  {
+    id: 'reloj-sport-shock-pastel',
+    nombre: 'Reloj Digital Sport Shock Pastel',
+    categoria: 'gadgets',
+    precio: 25,
+    descripcion:
+      'Diseñado para acompañarte en cada actividad, este reloj combina una estética urbana en tonos pastel y neón con una estructura ligera y resistente al uso diario. Su esfera digital de alto contraste permite leer la hora con facilidad en cualquier momento, mientras que su correa de resina flexible se adapta cómodamente a tu muñeca. Disponible en colores pastel y vibrantes (rosa, celeste, verde oliva, blanco y coral). Funciones esenciales: hora digital, fecha, alarma, cronómetro y luz LED integrada para visibilidad nocturna. Caja y correa de resina liviana, cómoda y resistente a salpicaduras cotidianas. Hebilla clásica con múltiples niveles para adaptarse a cualquier tamaño de muñeca.',
+    imagenes: ['/media/reloj-sport-shock-pastel.png'],
+    tallas: null,
+    variantes: ['Rosa', 'Celeste', 'Verde Oliva', 'Blanco', 'Coral'],
+    disponible: true,
+    nuevo: true,
+    rating: 4.6,
+    reviews: 187,
   },
 
   // ——— ROPA ———
