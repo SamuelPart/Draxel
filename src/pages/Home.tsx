@@ -8,7 +8,6 @@ import { ScrambleText } from '../components/ScrambleText'
 import { Reveal } from '../components/Reveal'
 import { ProductCard } from '../components/ProductCard'
 import { QuickView } from '../components/QuickView'
-import { RemotionMobilePlayer } from '../components/RemotionMobilePlayer'
 import { useUIStore } from '../store/ui'
 import { PRODUCTS, CATEGORIES } from '../data/products'
 import { CATEGORY_LABELS } from '../types'
@@ -135,9 +134,14 @@ export const Home: FC = () => {
         </div>
         </div>
 
-        {/* Móvil: hero 9:16 con Remotion (solo por debajo de lg) */}
-        <div className="lg:hidden">
-          <RemotionMobilePlayer />
+        {/* Móvil: hero estático con imagen Pexels (solo por debajo de lg) */}
+        <div className="absolute inset-0 lg:hidden">
+          <img
+            src="https://images.pexels.com/photos/1028896/pexels-photo-1028896.jpeg?auto=compress&cs=tinysrgb&w=1200"
+            alt="Modelo urbano de streetwear con hoodie negro"
+            loading="eager"
+            className="h-full w-full object-cover object-center"
+          />
         </div>
 
         {/* Velo lateral para legibilidad del texto */}
@@ -238,10 +242,6 @@ export const Home: FC = () => {
           </div>
         </div>
 
-        {/* Móvil: hero 9:16 con Remotion (solo por debajo de lg) */}
-        <div className="lg:hidden">
-          <RemotionMobilePlayer />
-        </div>
       </section>
 
       {/* ——— MARQUEE ——— */}

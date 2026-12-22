@@ -10,8 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.550",
-    "@remotion/player": "^4.0.550",
     "@splinetool/react-spline": "^4.2.0",
     "@splinetool/runtime": "^2.0.258",
     "framer-motion": "^15.0.3",
@@ -19,7 +17,6 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
-    "remotion": "^4.0.550",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
