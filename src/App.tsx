@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
+import { WhatsAppButton } from './components/WhatsAppButton'
 import { CartDrawer } from './components/CartDrawer'
 import { Home } from './pages/Home'
 import { Catalog } from './pages/Catalog'
@@ -60,6 +61,8 @@ export const App: FC = () => (
       <div className="h-16 md:hidden" aria-hidden="true" />
       {/* Barra de navegación inferior estilo app (solo móvil) */}
       <BottomNav />
+      {/* Botón flotante de WhatsApp: chat de atención en toda la tienda */}
+      <WhatsAppButton />
       {/* Capas globales: drawer del carrito (lo abren Navbar y las páginas) */}
       <CartDrawer />
     </div>
