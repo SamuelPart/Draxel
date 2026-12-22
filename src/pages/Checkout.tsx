@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { FC, FormEvent, ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -19,6 +19,7 @@ import { getProduct } from '../data/products'
 import type { PaymentMethod } from '../types'
 import { PAYMENT_METHODS } from '../types'
 import { formatPrice } from '../components/ProductCard'
+import DepotOrderButton from '../components/ui/depot-order-button'
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from '../components/CartDrawer'
 import { WHATSAPP_NUMBER, BCP_ACCOUNT, BCP_ACCOUNT_NAME, ADMIN_API_BASE } from '../lib/config'
 
@@ -182,8 +183,19 @@ export const Checkout: FC = () => {
     setForm((f) => ({ ...f, [k]: e.target.value }))
   const blur = (k: FieldKey) => () => setTouched((t) => ({ ...t, [k]: true }))
 
+  /* Dispara el envío una sola vez: el botón animado Depot y el CTA fijo de
+     móvil comparten este camino, y evita pedidos duplicados. */
+  const submitStarted = useRef(false)
+  const submitOrder = () => {
+    if (submitStarted.current) return
+    submitStarted.current = true
+    const formEl = document.getElementById('checkout-form')
+    if (formEl) (formEl as HTMLFormElement).requestSubmit()
+  }
+
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
+    if (processing) return // ya hay un pedido en marcha: evita dobles órdenes
     setTouched({
       nombre: true,
       dni: true,
@@ -195,7 +207,10 @@ export const Checkout: FC = () => {
       yapePlin: true,
       transferencia: true,
     })
-    if (Object.keys(errors).length > 0 || count === 0) return
+    if (Object.keys(errors).length > 0 || count === 0) {
+      submitStarted.current = false
+      return
+    }
     setProcessing(true)
 
     const folio = `DRX-${new Date().getFullYear()}${String(Math.floor(100000 + Math.random() * 900000))}`
@@ -322,11 +337,15 @@ export const Checkout: FC = () => {
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 
     setTimeout(() => {
+      window.open(whatsappUrl, '_blank')
+    }, 600)
+    /* El botón Depot termina de animar el camión (~4 s): se espera a que la
+       escena complete antes de irse a mis pedidos, para no cortar el "done". */
+    setTimeout(() => {
       clear()
       setProcessing(false)
-      window.open(whatsappUrl, '_blank')
       navigate('/mis-pedidos')
-    }, 600)
+    }, 4200)
   }
 
   // ——— Carrito vacío ———
@@ -651,14 +670,36 @@ export const Checkout: FC = () => {
               </div>
             </div>
 
-            <button
-              type="submit"
-              disabled={processing}
-              className="relative mt-6 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-acid py-4 text-sm font-black uppercase tracking-widest text-ink transition hover:opacity-90 active:scale-[0.99] disabled:cursor-wait"
-            >
-              <WhatsAppIcon className="h-5 w-5 text-ink" />
-              {processing ? 'Generando pedido…' : `Enviar pedido (${formatPrice(total)})`}
-            </button>
+            <DepotOrderButton
+              label={`Enviar pedido (${formatPrice(total)})`}
+              doneLabel={
+                Object.keys(errors).length === 0
+                  ? 'Pedido enviado'
+                  : 'Revisa los campos'
+              }
+              doneMessage={
+                Object.keys(errors).length === 0
+                  ? 'Pedido registrado. Abriendo WhatsApp con tu resumen y coordinando el despacho.'
+                  : 'Faltan datos por completar. Revisa los campos marcados y vuelve a presionar.'
+              }
+              onOrder={() => {
+                /* Marca todos los campos para mostrar errores y dispara el envío
+                   una sola vez (el botón fijo de móvil comparte esta vía). */
+                setTouched({
+                  nombre: true,
+                  dni: true,
+                  email: true,
+                  telefono: true,
+                  direccion: true,
+                  distrito: true,
+                  ciudad: true,
+                  metodo: true,
+                  yapePlin: true,
+                  transferencia: true,
+                })
+                submitOrder()
+              }}
+            />
 
             <p className="mt-4 text-center text-[11px] leading-relaxed text-zinc-600">
               Al hacer clic serás dirigido directamente a nuestro WhatsApp oficial con tu DNI y resumen de compra.

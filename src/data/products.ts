@@ -273,7 +273,7 @@ export const CATEGORIES: { id: Product['categoria']; nombre: string; imagen: str
   {
     id: 'gadgets',
     nombre: 'Gadgets',
-    imagen: p('3861161', 800),
+    imagen: '/media/oneplus-buds.png',
     descripcion: 'Tech que funciona y se siente bien.',
   },
   {
