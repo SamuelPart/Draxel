@@ -291,7 +291,7 @@ export const CATEGORIES: { id: Product['categoria']; nombre: string; imagen: str
   {
     id: 'accesorios',
     nombre: 'Accesorios',
-    imagen: p('2529686', 800),
+    imagen: '/media/accesorios-chience.png',
     descripcion: 'Los detalles que cierran el look.',
   },
 ]
