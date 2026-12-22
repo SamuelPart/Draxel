@@ -254,46 +254,48 @@ export const Checkout: FC = () => {
       ...(form.metodo === 'transferencia' ? { paymentReference: form.transferencia } : {}),
     })
 
-    // Enviar al backend remoto del administrador (sistema aparte)
-    try {
-      const res = await fetch(`${ADMIN_API_BASE}/api/orders`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: `DRX-${Date.now()}`,
-          folio,
-          status: 'pendiente',
-          createdAt: new Date().toISOString(),
-          total,
-          subtotal,
-          shipping,
-          paymentMethod: PAYMENT_METHODS[form.metodo],
-          paymentReference: form.metodo === 'transferencia' ? form.transferencia : undefined,
-          customer: {
-            nombre: form.nombre,
-            dni: form.dni,
-            email: form.email,
-            telefono: form.telefono,
-            direccion: form.direccion,
-            distrito: form.distrito,
-            ciudad: form.ciudad,
-            metodo: PAYMENT_METHODS[form.metodo],
-            ...(form.metodo === 'yape' || form.metodo === 'plin'
-              ? { yapePlin: form.yapePlin }
-              : form.metodo === 'transferencia'
-                ? { transferencia: form.transferencia }
-                : {}),
-          },
-          items: orderItems,
-        }),
+    // Registrar en el backend remoto del administrador (sistema aparte) en
+    // SEGUNDO PLANO: nunca bloquea el envío por WhatsApp, aunque el backend
+    // esté frío/tardando en responder.
+    fetch(`${ADMIN_API_BASE}/api/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: `DRX-${Date.now()}`,
+        folio,
+        status: 'pendiente',
+        createdAt: new Date().toISOString(),
+        total,
+        subtotal,
+        shipping,
+        paymentMethod: PAYMENT_METHODS[form.metodo],
+        paymentReference: form.metodo === 'transferencia' ? form.transferencia : undefined,
+        customer: {
+          nombre: form.nombre,
+          dni: form.dni,
+          email: form.email,
+          telefono: form.telefono,
+          direccion: form.direccion,
+          distrito: form.distrito,
+          ciudad: form.ciudad,
+          metodo: PAYMENT_METHODS[form.metodo],
+          ...(form.metodo === 'yape' || form.metodo === 'plin'
+            ? { yapePlin: form.yapePlin }
+            : form.metodo === 'transferencia'
+              ? { transferencia: form.transferencia }
+              : {}),
+        },
+        items: orderItems,
+      }),
+    })
+      .then((res) => {
+        if (!res.ok) console.warn('Admin API respondió con error:', res.status)
       })
-      if (!res.ok) {
-        console.warn('Admin API respondió con error:', res.status)
-      }
-    } catch (err) {
-      // Si el backend no está disponible, el pedido sigue guardado localmente y se envía por WhatsApp igual
-      console.warn('No se pudo conectar con el admin API:', err)
-    }
+      .catch((err) => {
+        // Si el backend no está disponible, el pedido queda guardado localmente;
+        // el envío por WhatsApp ya se hizo y no depende de él.
+        console.warn('No se pudo conectar con el admin API:', err)
+      })
 
     let message = `🛒 *NUEVO PEDIDO - DRAXEL*\n\n`
     message += `📋 *Folio:* ${folio}\n`
@@ -336,9 +338,22 @@ export const Checkout: FC = () => {
 
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 
-    setTimeout(() => {
-      window.open(whatsappUrl, '_blank')
-    }, 600)
+    /* WhatsApp PRIMERO, dentro del gesto del usuario (la prensa del botón es
+       una acción del usuario): así el navegador nunca bloquea la ventana.
+       Antes se esperaba al fetch del backend (hasta 60 s si Render está
+       dormido) y el navegador la bloqueaba como popup. */
+    const waWin = window.open(whatsappUrl, '_blank')
+    if (!waWin) {
+      // Respaldo si el navegador bloqueó window.open: ancla programática.
+      const a = document.createElement('a')
+      a.href = whatsappUrl
+      a.target = '_blank'
+      a.rel = 'noopener'
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+    }
+
     /* El botón Depot termina de animar el camión (~4 s): se espera a que la
        escena complete antes de irse a mis pedidos, para no cortar el "done". */
     setTimeout(() => {
