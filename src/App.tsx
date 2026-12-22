@@ -13,6 +13,7 @@ import { Checkout } from './pages/Checkout'
 import { NotFound } from './pages/NotFound'
 import { Favorites } from './pages/Favorites'
 import { MisPedidos } from './pages/MisPedidos'
+import { Pedido } from './pages/Pedido'
 import { BottomNav } from './components/mobile/BottomNav'
 
 /** Lleva al usuario a la parte superior en cada cambio de ruta. */
@@ -43,6 +44,7 @@ const AnimatedRoutes: FC = () => {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/favoritos" element={<Favorites />} />
           <Route path="/mis-pedidos" element={<MisPedidos />} />
+          <Route path="/pedido/:folio" element={<Pedido />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.main>

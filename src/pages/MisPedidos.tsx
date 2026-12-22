@@ -233,6 +233,16 @@ export const MisPedidos: FC = () => {
                   </Link>
                 </div>
               )}
+
+              <div className="px-4 pb-4 flex gap-3">
+                <Link
+                  to={`/pedido/${order.folio}`}
+                  className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-acid px-3 py-2.5 text-sm font-bold text-ink transition hover:opacity-90"
+                >
+                  <Package className="h-4 w-4" />
+                  Ver seguimiento en vivo
+                </Link>
+              </div>
             </motion.div>
           ))}
         </div>

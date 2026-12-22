@@ -355,11 +355,12 @@ export const Checkout: FC = () => {
     }
 
     /* El botón Depot termina de animar el camión (~4 s): se espera a que la
-       escena complete antes de irse a mis pedidos, para no cortar el "done". */
+       escena complete antes de irse, para no cortar el "done". El cliente
+       aterriza en su página de seguimiento en vivo (/pedido/<folio>). */
     setTimeout(() => {
       clear()
       setProcessing(false)
-      navigate('/mis-pedidos')
+      navigate(`/pedido/${folio}`)
     }, 4200)
   }
 
