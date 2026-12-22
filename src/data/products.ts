@@ -66,6 +66,22 @@ export const PRODUCTS: Product[] = [
     reviews: 158,
   },
 
+  {
+    id: 'oneplus-buds-neon',
+    nombre: 'OnePlus Buds Neon',
+    categoria: 'gadgets',
+    precio: 249,
+    descripcion:
+      'Auriculares OnePlus con estuche en acabado neón, drivers de 10 mm, cancelación activa de ruido y hasta 32 horas de reproducción con el estuche.',
+    imagenes: ['/media/oneplus-buds.png'],
+    tallas: null,
+    variantes: null,
+    disponible: true,
+    nuevo: true,
+    rating: 4.7,
+    reviews: 214,
+  },
+
   // ——— ROPA ———
   {
     id: 'hoodie-static',
