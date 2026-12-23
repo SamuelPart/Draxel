@@ -167,7 +167,7 @@ export const PRODUCTS: Product[] = [
     precio: 159,
     descripcion:
       'Zapatilla de corrida con mediasuela de retorno alto y drop de 8 mm. Placa de carbono opcional para ritmos fuertes.',
-    imagenes: [p('4236295'), p('3327094'), p('4236295', 700)],
+    imagenes: ['/media/nb-530.png', '/media/nb-530.png', p('4236295', 700)],
     tallas: ['US 7', 'US 8', 'US 9', 'US 10', 'US 12'],
     variantes: null,
     disponible: true,
@@ -182,7 +182,7 @@ export const PRODUCTS: Product[] = [
     precio: 139,
     descripcion:
       'Silueta street de tobillo alto en gamuza con costuras contrastadas en verde ácido. Suela de goma vulcanizada.',
-    imagenes: [p('3327094'), p('4236295'), p('3327094', 700)],
+    imagenes: ['/media/nb-530.png', '/media/nb-530.png', p('4236295', 700)],
     tallas: ['US 7', 'US 8', 'US 9', 'US 10', 'US 12'],
     variantes: null,
     disponible: true,
@@ -315,7 +315,7 @@ export const CATEGORIES: { id: Product['categoria']; nombre: string; imagen: str
   {
     id: 'zapatillas',
     nombre: 'Zapatillas',
-    imagen: '/media/zapatillas-plaza.png',
+    imagen: '/media/nb-530.png',
     descripcion: 'Del gimnasio a la calle.',
   },
   {
