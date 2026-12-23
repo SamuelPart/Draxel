@@ -15,6 +15,7 @@ import { Favorites } from './pages/Favorites'
 import { MisPedidos } from './pages/MisPedidos'
 import { Pedido } from './pages/Pedido'
 import { BottomNav } from './components/mobile/BottomNav'
+import { PwaInstall } from './components/PwaInstall'
 
 /** Lleva al usuario a la parte superior en cada cambio de ruta. */
 const ScrollToTop: FC = () => {
@@ -65,6 +66,8 @@ export const App: FC = () => (
       <BottomNav />
       {/* Botón flotante de WhatsApp: chat de atención en toda la tienda */}
       <WhatsAppButton />
+      {/* Aviso para instalar la tienda como app (PWA, solo móvil) */}
+      <PwaInstall />
       {/* Capas globales: drawer del carrito (lo abren Navbar y las páginas) */}
       <CartDrawer />
     </div>

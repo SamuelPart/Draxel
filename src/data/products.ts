@@ -289,7 +289,7 @@ export const PRODUCTS: Product[] = [
     precio: 299,
     descripcion:
       'Set CHiENCE completo para la cocina: pava eléctrica, tostadora, tablas de cortar, utensilios y contenedores. Acabado moderno y compacto, pensado para cocinas pequeñas con estilo.',
-    imagenes: ['/media/set-chience.png'],
+    imagenes: ['/media/accesorios-real.png', '/media/accesorios-real.png'],
     tallas: null,
     variantes: null,
     disponible: true,
@@ -321,7 +321,7 @@ export const CATEGORIES: { id: Product['categoria']; nombre: string; imagen: str
   {
     id: 'accesorios',
     nombre: 'Accesorios',
-    imagen: '/media/accesorios-chience.png',
+    imagen: '/media/accesorios-real.png',
     descripcion: 'Los detalles que cierran el look.',
   },
 ]
