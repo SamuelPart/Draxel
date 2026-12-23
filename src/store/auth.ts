@@ -21,6 +21,12 @@ interface AuthState {
   logout: () => void
   validateSession: () => Promise<void>
   clearError: () => void
+  /** Cambia la propia contraseña (exige la actual). Devuelve mensaje de error o null si ok. */
+  changePassword: (currentPassword: string, newPassword: string) => Promise<string | null>
+  /** Canjea el código de recuperación emitido por admin. Devuelve mensaje de error o null si ok. */
+  redeemPasswordReset: (email: string, code: string, newPassword: string) => Promise<string | null>
+  /** Solicita la eliminación de la cuenta. Devuelve mensaje de error o null si ok. */
+  requestAccountDeletion: (reason: string) => Promise<string | null>
 }
 
 async function api(path: string, init: RequestInit = {}, token: string | null = null): Promise<{ ok: boolean; status: number; json: any }> {
@@ -104,6 +110,40 @@ export const useAuthStore = create<AuthState>()(
       },
 
       clearError: () => set({ error: null }),
+
+      changePassword: async (currentPassword, newPassword) => {
+        const { token } = get()
+        const r = await api('/api/auth/password', {
+          method: 'PUT',
+          body: JSON.stringify({ currentPassword, newPassword }),
+        }, token)
+        if (r.ok) {
+          // El servidor conserva solo la sesión actual; refrescar el perfil.
+          const me = await api('/api/me', {}, token)
+          if (me.ok && me.json?.user) set({ user: me.json.user })
+          return null
+        }
+        return r.json?.error || (r.status === 0 ? 'No hay conexión con el servidor.' : 'No se pudo cambiar la contraseña.')
+      },
+
+      redeemPasswordReset: async (email, code, newPassword) => {
+        const r = await api('/api/auth/reset-password', {
+          method: 'POST',
+          body: JSON.stringify({ email, code, newPassword }),
+        })
+        if (r.ok) return null
+        return r.json?.error || (r.status === 0 ? 'No hay conexión con el servidor.' : 'No se pudo restablecer la contraseña.')
+      },
+
+      requestAccountDeletion: async (reason) => {
+        const { token } = get()
+        const r = await api('/api/account/deletion-request', {
+          method: 'POST',
+          body: JSON.stringify({ reason }),
+        }, token)
+        if (r.ok) return null
+        return r.json?.error || (r.status === 0 ? 'No hay conexión con el servidor.' : 'No se pudo enviar la solicitud.')
+      },
     }),
     {
       name: 'draxel_auth',
