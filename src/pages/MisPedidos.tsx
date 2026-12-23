@@ -2,25 +2,46 @@ import type { FC } from 'react'
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Clock, CheckCircle, Package, X, Eye, CircleAlert } from 'lucide-react'
+import { ArrowLeft, Clock, CheckCircle, Package, X, Eye, CircleAlert, User } from 'lucide-react'
 import { useOrderStore, type Order } from '../store/orders'
+import { useAuthStore } from '../store/auth'
 import { formatPrice } from '../components/ProductCard'
 import { ADMIN_API_BASE } from '../lib/config'
 
 export const MisPedidos: FC = () => {
   const orders = useOrderStore((s) => s.customerOrders())
   const { pathname } = useLocation()
+  const authUser = useAuthStore((s) => s.user)
+  const authToken = useAuthStore((s) => s.token)
   const [backendOrders, setBackendOrders] = useState<Order[]>([])
   const [loading, setLoading] = useState(true)
   const [apiError, setApiError] = useState<string | null>(null)
 
   const folioParam = new URLSearchParams(pathname.split('?')[1] ?? '').get('folio')
 
+  // Con sesión: carga los pedidos del cliente desde el backend (estado real del admin).
+  // Sin sesión: no hay qué pedir — se muestran los pedidos locales como previsualización.
   useEffect(() => {
     const fetchOrders = async () => {
+      setApiError(null)
+      if (!authToken || !authUser) {
+        setBackendOrders([])
+        setLoading(false)
+        return
+      }
       try {
-        const res = await fetch(`${ADMIN_API_BASE}/api/orders`, { cache: 'no-store' })
-        if (!res.ok) throw new Error('No se pudo cargar el estado de los pedidos')
+        setLoading(true)
+        const res = await fetch(`${ADMIN_API_BASE}/api/me/orders`, {
+          cache: 'no-store',
+          headers: { Authorization: `Bearer ${authToken}` },
+        })
+        if (res.status === 401) {
+          // Sesión inválida o expirada: mostrar solo locales y pedir reingresar.
+          setApiError('Tu sesión expiró. Inicia sesión para ver tus pedidos.')
+          setBackendOrders([])
+          return
+        }
+        if (!res.ok) throw new Error('No se pudo cargar el estado de tus pedidos')
         const data = await res.json()
         // El backend devuelve campos en snake_case; los normalizamos a la forma del frontend
         const mapped = (Array.isArray(data?.orders) ? data.orders : []).map((r: Record<string, unknown>) => ({
@@ -54,11 +75,12 @@ export const MisPedidos: FC = () => {
     }
 
     fetchOrders()
-  }, [])
+  }, [authToken, authUser])
 
   // Priorizamos los pedidos del backend (estado real del admin). Si no hay respuesta
   // del backend, mostramos los guardados localmente como respaldo.
   const displayOrders = loading ? orders : (backendOrders.length ? backendOrders : orders)
+  const loggedIn = Boolean(authUser)
 
   return (
     <div className="mx-auto max-w-5xl px-5 pb-24 pt-28 lg:pb-24">
@@ -72,12 +94,42 @@ export const MisPedidos: FC = () => {
           Volver
         </button>
         <h1 className="font-display text-xl font-bold text-white">Mis pedidos</h1>
+        {authUser && (
+          <span className="ml-auto text-xs text-zinc-500 truncate max-w-40">
+            {authUser.nombre}
+          </span>
+        )}
       </div>
 
       {apiError && (
         <div className="mb-4 p-3 rounded-xl bg-red-900/30 border border-red-500/40 text-red-200 text-sm flex items-center gap-2">
           <CircleAlert className="h-4 w-4 flex-shrink-0" />
-          <span>No se pudo conectar con el servidor: {apiError}</span>
+          <span>{apiError}</span>
+        </div>
+      )}
+
+      {/* Sin cuenta: CTA para crearla y ver el estado real de los pedidos */}
+      {!loggedIn && !loading && (
+        <div className="mb-6 rounded-2xl bg-card ring-1 ring-line p-5">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-acid/15 text-acid">
+              <User className="h-5.5 w-5.5" />
+            </span>
+            <div className="flex-1">
+              <h2 className="text-sm font-bold text-white">Tu cuenta te da más</h2>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                Los pedidos que ves abajo son los guardados en este dispositivo. Crea tu cuenta (gratis)
+                para ver el estado real de cada pedido: verificado, en camino, entregado… y solo los tuyos.
+              </p>
+            </div>
+            <Link
+              to="/cuenta"
+              className="shrink-0 flex items-center justify-center gap-2 rounded-xl bg-acid px-4 py-2.5 text-xs font-black uppercase tracking-wider text-ink transition hover:opacity-90"
+            >
+              <User className="h-4 w-4" />
+              {apiError ? 'Ingresar' : 'Crear cuenta'}
+            </Link>
+          </div>
         </div>
       )}
 

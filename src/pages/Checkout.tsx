@@ -12,9 +12,11 @@ import {
   Mail,
   Phone,
   FileText,
+  KeyRound,
 } from 'lucide-react'
 import { useCartStore, cartSubtotal, cartCount } from '../store/cart'
 import { useOrderStore } from '../store/orders'
+import { useAuthStore, authHeaders } from '../store/auth'
 import { getProduct } from '../data/products'
 import type { PaymentMethod } from '../types'
 import { PAYMENT_METHODS } from '../types'
@@ -171,6 +173,14 @@ export const Checkout: FC = () => {
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({})
   const [processing, setProcessing] = useState(false)
 
+  /* ——— Cuenta opcional al momento de pedir ——— */
+  const authUser = useAuthStore((s) => s.user)
+  const authToken = useAuthStore((s) => s.token)
+  const register = useAuthStore((s) => s.register)
+  const [associate, setAssociate] = useState(false)
+  const [password, setPassword] = useState('')
+  const [accountNote, setAccountNote] = useState<string | null>(null)
+
   const subtotal = useMemo(() => cartSubtotal(items), [items])
   const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE
   const total = subtotal + shipping
@@ -211,6 +221,28 @@ export const Checkout: FC = () => {
       submitStarted.current = false
       return
     }
+    /* ——— Cuenta opcional: registro rápido con los datos del formulario ———
+       Si el cliente marcó "asociar este pedido", se crea la cuenta AHORA y el
+       pedido se publica con su token; el pedido ya no queda huérfano. */
+    let orderToken = authToken
+    if (associate && !authUser) {
+      if (password.trim().length < 6) {
+        submitStarted.current = false
+        setAccountNote('Para asociar el pedido, la contraseña debe tener al menos 6 caracteres (o desmarca la casilla).')
+        return
+      }
+      setProcessing(true)
+      const registered = await register(form.nombre.trim(), form.email.trim(), password)
+      if (registered) {
+        orderToken = useAuthStore.getState().token ?? null
+        setAccountNote(null)
+      } else {
+        // Correo ya registrado o sin red: no se bloquea el pedido, se envía
+        // sin asociar y el cliente podrá vincularlo luego desde /cuenta.
+        setAccountNote(useAuthStore.getState().error ?? 'No se pudo crear la cuenta ahora; el pedido se enviará sin cuenta.')
+      }
+    }
+
     setProcessing(true)
 
     const folio = `DRX-${new Date().getFullYear()}${String(Math.floor(100000 + Math.random() * 900000))}`
@@ -259,7 +291,7 @@ export const Checkout: FC = () => {
     // esté frío/tardando en responder.
     fetch(`${ADMIN_API_BASE}/api/orders`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders(orderToken) },
       body: JSON.stringify({
         id: `DRX-${Date.now()}`,
         folio,
@@ -508,6 +540,84 @@ export const Checkout: FC = () => {
                 />
               </Field>
             </div>
+          </section>
+
+          {/* Cuenta: asociar el pedido a una cuenta (opcional) */}
+          <section className="rounded-2xl bg-panel p-6 ring-1 ring-line">
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-white">
+              <KeyRound className="text-acid" style={{ width: 18, height: 18 }} />
+              Mi cuenta <span className="text-xs font-normal text-zinc-500">(opcional)</span>
+            </h2>
+            {authUser ? (
+              <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-acid/10 p-4 ring-1 ring-acid/40">
+                <Check className="h-4 w-4 shrink-0 text-acid" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-bold text-white">
+                    Este pedido se asociará a <span className="text-acid">{authUser.email}</span>
+                  </p>
+                  <p className="text-xs text-zinc-400">
+                    Verás su estado en vivo en el seguimiento y en «Mis pedidos».
+                  </p>
+                </div>
+                <Link
+                  to="/mis-pedidos"
+                  className="text-[11px] font-bold uppercase tracking-widest text-volt transition hover:text-white"
+                >
+                  Mis pedidos
+                </Link>
+              </div>
+            ) : (
+              <div className="mt-4">
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input
+                    type="checkbox"
+                    checked={associate}
+                    onChange={(e) => {
+                      setAssociate(e.target.checked)
+                      setAccountNote(null)
+                    }}
+                    className="mt-0.5 h-4 w-4 accent-acid"
+                  />
+                  <span className="text-sm text-zinc-300">
+                    <span className="font-bold text-white">Asociar este pedido a mi cuenta</span>
+                    <span className="block text-xs text-zinc-500">
+                      Créala en segundos con el nombre y correo que ya llenaste: podrás ver el
+                      estado de tu pedido en tiempo real sin escribirnos por WhatsApp.
+                    </span>
+                  </span>
+                </label>
+                <AnimatePresence>
+                  {associate && (
+                    <motion.div
+                      key="password"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.25 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-4 max-w-sm">
+                        <Field label="Contraseña (mínimo 6 caracteres)">
+                          <input
+                            type="password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            autoComplete="new-password"
+                            placeholder="••••••"
+                            className={inputCls(false)}
+                          />
+                        </Field>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+                {accountNote && (
+                  <p className="mt-3 rounded-xl bg-red-950/40 px-4 py-3 text-xs leading-relaxed text-red-300 ring-1 ring-red-900/60">
+                    {accountNote}
+                  </p>
+                )}
+              </div>
+            )}
           </section>
 
           {/* Pago */}

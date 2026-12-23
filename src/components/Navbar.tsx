@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import type { FC } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ShoppingCart, Search, Menu, X, Zap, ChevronRight } from 'lucide-react'
+import { ShoppingCart, Search, Menu, X, Zap, ChevronRight, User } from 'lucide-react'
 import { useUIStore } from '../store/ui'
 import { useCartStore, cartCount } from '../store/cart'
+import { useAuthStore } from '../store/auth'
 import { MagneticButton } from './MagneticButton'
 
 const LINKS = [
@@ -17,6 +18,7 @@ export const Navbar: FC = () => {
   const openCart = useUIStore((s) => s.openCart)
   const items = useCartStore((s) => s.items)
   const navigate = useNavigate()
+  const accountUser = useAuthStore((s) => s.user)
   const [scrolled, setScrolled] = useState(false)
   const [mobile, setMobile] = useState(false)
 
@@ -72,6 +74,19 @@ export const Navbar: FC = () => {
             className="flex items-center gap-2 text-sm font-medium text-zinc-400 transition hover:text-white"
           >
             <Search className="h-4 w-4" /> Buscar
+          </Link>
+          {/* Enlace a la cuenta: con sesión muestra el nombre; sin sesión, "Ingresar" */}
+          <Link
+            to="/cuenta"
+            className={`flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm font-bold transition ${
+              accountUser
+                ? 'bg-acid/10 text-acid ring-1 ring-acid/40 hover:bg-acid/20'
+                : 'text-zinc-400 hover:text-white'
+            }`}
+            title={accountUser ? accountUser.email : 'Mi cuenta'}
+          >
+            <User className="h-4 w-4" />
+            {accountUser ? accountUser.nombre.split(' ')[0] : 'Ingresar'}
           </Link>
         </nav>
 
@@ -147,6 +162,17 @@ export const Navbar: FC = () => {
                 className="flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold text-zinc-300 transition active:bg-white/10"
               >
                 Buscar <ChevronRight className="h-4 w-4 text-zinc-600" />
+              </NavLink>
+              <NavLink
+                to="/cuenta"
+                onClick={() => setMobile(false)}
+                className="flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold text-zinc-300 transition active:bg-white/10"
+              >
+                <span className="flex items-center gap-2.5">
+                  <User className="h-4.5 w-4.5" />
+                  {accountUser ? accountUser.nombre : 'Mi cuenta'}
+                </span>
+                <ChevronRight className="h-4 w-4 text-zinc-600" />
               </NavLink>
               <MagneticButton
                 className="mt-2 w-full rounded-xl bg-acid px-5 py-3.5 text-sm font-black uppercase tracking-widest text-ink"

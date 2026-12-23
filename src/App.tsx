@@ -14,6 +14,7 @@ import { NotFound } from './pages/NotFound'
 import { Favorites } from './pages/Favorites'
 import { MisPedidos } from './pages/MisPedidos'
 import { Pedido } from './pages/Pedido'
+import { Cuenta } from './pages/Cuenta'
 import { BottomNav } from './components/mobile/BottomNav'
 import { PwaInstall } from './components/PwaInstall'
 
@@ -46,6 +47,7 @@ const AnimatedRoutes: FC = () => {
           <Route path="/favoritos" element={<Favorites />} />
           <Route path="/mis-pedidos" element={<MisPedidos />} />
           <Route path="/pedido/:folio" element={<Pedido />} />
+          <Route path="/cuenta" element={<Cuenta />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.main>

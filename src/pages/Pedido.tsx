@@ -8,6 +8,7 @@ import {
   CheckCircle,
   Clock,
   CircleAlert,
+  Lock,
   MapPin,
   MessageCircle,
   Package,
@@ -16,6 +17,7 @@ import {
   PackageCheck,
 } from 'lucide-react'
 import { useOrderStore, ORDER_STATUS_LABELS, type Order, type OrderStatus } from '../store/orders'
+import { useAuthStore } from '../store/auth'
 import { formatPrice } from '../components/ProductCard'
 import { ADMIN_API_BASE, WHATSAPP_NUMBER } from '../lib/config'
 
@@ -99,9 +101,12 @@ export const Pedido: FC = () => {
 
   const [order, setOrder] = useState<Order | null>(null)
   const [notFound, setNotFound] = useState(false)
+  const [needLogin, setNeedLogin] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [lastUpdated, setLastUpdated] = useState<number | null>(null)
   const inflight = useRef(false)
+
+  const authToken = useAuthStore((s) => s.token)
 
   // Respaldo local por si el servidor no está disponible (el pedido también se guarda en el dispositivo).
   const localOrders = useOrderStore((s) => s.orders)
@@ -116,7 +121,15 @@ export const Pedido: FC = () => {
     try {
       const res = await fetch(`${ADMIN_API_BASE}/api/orders/${encodeURIComponent(key)}`, {
         cache: 'no-store',
+        headers: authToken ? { Authorization: `Bearer ${authToken}` } : {},
       })
+      // El seguimiento ya no es público: si el servidor lo rechaza por falta/fin de sesión
+      // se pide iniciar sesión (salvo que el pedido sea local y el usuario sea su dueño).
+      if (res.status === 401) {
+        setNeedLogin(true)
+        setError(null)
+        return
+      }
       if (res.status === 404) {
         setNotFound(true)
         setError(null)
@@ -127,6 +140,7 @@ export const Pedido: FC = () => {
       if (!data?.order) throw new Error('respuesta inválida')
       setOrder(normalizeRow(data.order as Record<string, unknown>))
       setNotFound(false)
+      setNeedLogin(false)
       setError(null)
       setLastUpdated(Date.now())
     } catch {
@@ -134,7 +148,7 @@ export const Pedido: FC = () => {
     } finally {
       inflight.current = false
     }
-  }, [key])
+  }, [key, authToken])
 
   const shown = order ?? localOrder
   const isTerminal = shown ? shown.status === 'entregado' || shown.status === 'cancelado' : false
@@ -168,7 +182,19 @@ export const Pedido: FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="rounded-2xl bg-card ring-1 ring-line p-8 text-center"
         >
-          {isNotFound ? (
+          {needLogin ? (
+            <>
+              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-white/5 ring-1 ring-line">
+                <Lock className="h-8 w-8 text-zinc-500" />
+              </div>
+              <h2 className="text-lg font-bold text-white">Este seguimiento es privado</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
+                El pedido <span className="font-mono font-bold text-white">{key}</span> solo se
+                ve desde la cuenta de su dueño. Inicia sesión o crea tu cuenta para ver su estado
+                en tiempo real.
+              </p>
+            </>
+          ) : isNotFound ? (
             <>
               <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-white/5 ring-1 ring-line">
                 <Package className="h-9 w-9 text-zinc-500" />
@@ -201,6 +227,12 @@ export const Pedido: FC = () => {
             >
               <MessageCircle className="h-4 w-4" /> Escríbenos por WhatsApp
             </a>
+            <Link
+              to="/cuenta"
+              className="flex items-center gap-2 rounded-xl bg-acid px-5 py-2.5 text-sm font-bold text-ink transition hover:opacity-90"
+            >
+              Ingresar a mi cuenta
+            </Link>
             <Link
               to="/mis-pedidos"
               className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white/10"
