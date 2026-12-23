@@ -65,7 +65,11 @@ export const useAuthStore = create<AuthState>()(
           return false
         }
         if (!r.ok || !r.json?.token) {
-          set({ error: r.status === 0 ? 'No hay conexión con el servidor.' : 'No se pudo crear la cuenta. Intenta de nuevo.' })
+          set({
+            error: r.status === 0
+              ? 'No hay conexión con el servidor.'
+              : (r.status === 400 && typeof r.json?.error === 'string' ? r.json.error : 'No se pudo crear la cuenta. Intenta de nuevo.')
+          })
           return false
         }
         set({ token: r.json.token, user: r.json.user, checking: false })
