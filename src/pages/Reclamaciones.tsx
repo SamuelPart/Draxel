@@ -1,48 +1,56 @@
 import type { FC, FormEvent } from 'react'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { BookOpen, ShieldCheck, Send, CheckCircle } from 'lucide-react'
+import { BookOpen, ShieldCheck, Send, CheckCircle, AlertTriangle } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { ADMIN_API_BASE } from '../lib/config'
 
-/** Claves de localStorage del libro de reclamaciones (solo vista local del usuario). */
-const BOOK_KEY = 'draxel_reclamaciones'
-
-type Claim = {
-  folio: string
-  fecha: string
+type ClaimDraft = {
   nombre: string
   contacto: string
   tipo: string
   descripcion: string
 }
 
-type ClaimDraft = Omit<Claim, 'folio' | 'fecha'>
+const EMPTY_DRAFT: ClaimDraft = { nombre: '', contacto: '', tipo: 'Reclamo', descripcion: '' }
 
 export const Reclamaciones: FC = () => {
-  const [draft, setDraft] = useState<ClaimDraft>({ nombre: '', contacto: '', tipo: 'Reclamo', descripcion: '' })
+  const [draft, setDraft] = useState<ClaimDraft>(EMPTY_DRAFT)
   const [lastFolio, setLastFolio] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [submitting, setSubmitting] = useState(false)
 
-  const register = (e: FormEvent) => {
+  const register = async (e: FormEvent) => {
     e.preventDefault()
-    let claims: Claim[] = []
+    setSubmitting(true)
+    setError(null)
+    setLastFolio(null)
     try {
-      claims = JSON.parse(localStorage.getItem(BOOK_KEY) ?? '[]')
-    } catch {
-      claims = []
+      const res = await fetch(`${ADMIN_API_BASE}/api/reclamaciones`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: draft.nombre.trim(),
+          contacto: draft.contacto.trim(),
+          tipo: draft.tipo,
+          descripcion: draft.descripcion.trim(),
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || `No se pudo registrar el reclamo (código ${res.status}).`)
+      }
+      setLastFolio(data.folio)
+      setDraft(EMPTY_DRAFT)
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? `No se pudo enviar tu registro: ${err.message}. Inténtalo de nuevo en unos minutos o escríbenos por WhatsApp/correo.`
+          : 'No se pudo enviar tu registro. Inténtalo de nuevo en unos minutos.'
+      )
+    } finally {
+      setSubmitting(false)
     }
-    const folio = `REQ-${new Date().getFullYear()}-${String(claims.length + 1).padStart(3, '0')}`
-    const record: Claim = {
-      folio,
-      fecha: new Date().toISOString(),
-      nombre: draft.nombre.trim(),
-      contacto: draft.contacto.trim(),
-      tipo: draft.tipo,
-      descripcion: draft.descripcion.trim(),
-    }
-    claims.push(record)
-    localStorage.setItem(BOOK_KEY, JSON.stringify(claims))
-    setLastFolio(folio)
-    setDraft({ nombre: '', contacto: '', tipo: 'Reclamo', descripcion: '' })
   }
 
   const field =
@@ -89,6 +97,21 @@ export const Reclamaciones: FC = () => {
                 Registro recibido · Folio <span className="text-volt">{lastFolio}</span>
               </p>
               <p className="text-zinc-400">Guarda tu folio. Nuestro equipo te contactará en un máximo de 24 horas hábiles.</p>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Error */}
+        {error && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="mb-6 flex items-start gap-3 rounded-2xl bg-red-500/10 p-4 ring-1 ring-red-500/40"
+          >
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
+            <div className="text-sm">
+              <p className="font-bold text-white">No pudimos registrar tu caso</p>
+              <p className="text-zinc-400">{error}</p>
             </div>
           </motion.div>
         )}
@@ -147,9 +170,10 @@ export const Reclamaciones: FC = () => {
             </p>
             <button
               type="submit"
-              className="flex items-center gap-2 rounded-xl bg-acid px-6 py-3 text-sm font-bold text-ink transition hover:brightness-110 active:scale-95"
+              disabled={submitting}
+              className="flex items-center gap-2 rounded-xl bg-acid px-6 py-3 text-sm font-bold text-ink transition hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              Registrar <Send className="h-4 w-4" />
+              {submitting ? 'Enviando…' : 'Registrar'} {submitting ? '' : <Send className="h-4 w-4" />}
             </button>
           </div>
         </form>
