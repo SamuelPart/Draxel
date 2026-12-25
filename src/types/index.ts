@@ -26,6 +26,8 @@ export interface Product {
   nuevo: boolean
   rating: number
   reviews: number
+  /** Unidades disponibles; opcional (solo se muestra si está definido). */
+  stock?: number
 }
 
 export interface CartItem {

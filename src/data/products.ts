@@ -6,21 +6,6 @@ const p = (id: string, w = 1200) =>
 export const PRODUCTS: Product[] = [
   // ——— GADGETS ———
   {
-    id: 'aurora-buds',
-    nombre: 'Aurora Buds',
-    categoria: 'gadgets',
-    precio: 149,
-    descripcion:
-      'Audífonos inalámbricos con cancelación activa de ruido, drivers de 11 mm y hasta 30 horas de reproducción con el estuche.',
-    imagenes: [p('3861162'), p('3861162', 700)],
-    tallas: null,
-    variantes: ['Blanco', 'Negro'],
-    disponible: true,
-    nuevo: false,
-    rating: 4.6,
-    reviews: 863,
-  },
-  {
     id: 'pulse-speaker',
     nombre: 'Pulse Speaker 360',
     categoria: 'gadgets',
@@ -80,6 +65,22 @@ export const PRODUCTS: Product[] = [
     nuevo: true,
     rating: 4.6,
     reviews: 187,
+  },
+  {
+    id: 'ak47-rifle',
+    nombre: 'AK47 Rifle de Juguete',
+    categoria: 'gadgets',
+    precio: 50,
+    descripcion:
+      'Water bullet gun de diseño tipo rifle con acabado camuflado y mira incluida. Ideal para juegos de aventura y diversión. Presentación en caja individual. Recomendado para 6+ años. Stock limitado: 25 unidades. Usar siempre bajo supervisión de un adulto.',
+    imagenes: ['/media/ak47-rifle.jpg'],
+    tallas: null,
+    variantes: null,
+    disponible: true,
+    nuevo: true,
+    rating: 4.8,
+    reviews: 42,
+    stock: 25,
   },
 
   // ——— ROPA ———

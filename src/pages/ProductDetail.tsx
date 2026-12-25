@@ -14,6 +14,7 @@ import {
   Zap,
   ArrowLeft,
   Heart,
+  Box,
 } from 'lucide-react'
 import { PRODUCTS, getProduct } from '../data/products'
 import { CATEGORY_LABELS } from '../types'
@@ -387,6 +388,12 @@ export const ProductDetail: FC = () => {
           {!product.disponible && (
             <p className="mt-3 text-xs text-zinc-500">
               Este drop está agotado por ahora. Vuelve pronto o mira los relacionados.
+            </p>
+          )}
+          {product.disponible && product.stock !== undefined && (
+            <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-volt">
+              <Box className="h-3.5 w-3.5" />
+              {product.stock} unidades disponibles
             </p>
           )}
 
