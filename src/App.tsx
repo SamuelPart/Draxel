@@ -15,8 +15,12 @@ import { Favorites } from './pages/Favorites'
 import { MisPedidos } from './pages/MisPedidos'
 import { Pedido } from './pages/Pedido'
 import { Cuenta } from './pages/Cuenta'
+import { Terminos } from './pages/Terminos'
+import { Privacidad } from './pages/Privacidad'
+import { Cookies } from './pages/Cookies'
 import { BottomNav } from './components/mobile/BottomNav'
 import { PwaInstall } from './components/PwaInstall'
+import { UpdateNotification } from './components/UpdateNotification'
 
 /** Lleva al usuario a la parte superior en cada cambio de ruta. */
 const ScrollToTop: FC = () => {
@@ -48,12 +52,19 @@ const AnimatedRoutes: FC = () => {
           <Route path="/mis-pedidos" element={<MisPedidos />} />
           <Route path="/pedido/:folio" element={<Pedido />} />
           <Route path="/cuenta" element={<Cuenta />} />
+          <Route path="/terminos" element={<Terminos />} />
+          <Route path="/privacidad" element={<Privacidad />} />
+          <Route path="/cookies" element={<Cookies />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.main>
     </AnimatePresence>
   )
 }
+
+import CookieConsent from 'react-cookie-consent';
+
+// ... (después de los imports existentes)
 
 export const App: FC = () => (
   <BrowserRouter>
@@ -62,12 +73,24 @@ export const App: FC = () => (
       <Navbar />
       <AnimatedRoutes />
       <Footer />
+      <CookieConsent
+        location="bottom"
+        buttonText="Aceptar"
+        cookieName="draxelCookieConsent"
+        style={{ background: "#222", color: "#fff", fontSize: "14px" }}
+        buttonStyle={{ color: "#000", background: "#f8e71c", fontSize: "14px", fontWeight: "bold", borderRadius: "5px" }}
+        expires={150}
+      >
+        Utilizamos cookies para mejorar tu experiencia. Al navegar, aceptas nuestra <a href="/privacidad" style={{ color: "#f8e71c" }}>Política de Privacidad</a>.
+      </CookieConsent>
       {/* Espaciador para que el Footer no quede oculto tras la barra inferior (solo móvil) */}
       <div className="h-16 md:hidden" aria-hidden="true" />
       {/* Barra de navegación inferior estilo app (solo móvil) */}
       <BottomNav />
       {/* Botón flotante de WhatsApp: chat de atención en toda la tienda */}
       <WhatsAppButton />
+      {/* Aviso de nueva versión */}
+      <UpdateNotification />
       {/* Aviso para instalar la tienda como app (PWA, solo móvil) */}
       <PwaInstall />
       {/* Capas globales: drawer del carrito (lo abren Navbar y las páginas) */}

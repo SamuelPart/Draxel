@@ -231,6 +231,13 @@ export const Checkout: FC = () => {
         setAccountNote('Para asociar el pedido, la contraseña debe tener al menos 6 caracteres (o desmarca la casilla).')
         return
       }
+      // Requerir aceptación de términos al registrarse en el checkout
+      const aceptaLegal = (document.getElementById('checkout-legal-check') as HTMLInputElement)?.checked
+      if (!aceptaLegal) {
+        submitStarted.current = false
+        setAccountNote('Debes aceptar los Términos, la Política de Privacidad y la Política de Cookies para asociar tu pedido.')
+        return
+      }
       setProcessing(true)
       const registered = await register(form.nombre.trim(), form.email.trim(), password)
       if (registered) {
@@ -596,7 +603,7 @@ export const Checkout: FC = () => {
                       transition={{ duration: 0.25 }}
                       className="overflow-hidden"
                     >
-                      <div className="mt-4 max-w-sm">
+                      <div className="mt-4 max-w-sm grid gap-3">
                         <Field label="Contraseña (mínimo 6 caracteres)">
                           <input
                             type="password"
@@ -607,6 +614,28 @@ export const Checkout: FC = () => {
                             className={inputCls(false)}
                           />
                         </Field>
+                        <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                          <input
+                            type="checkbox"
+                            id="checkout-legal-check"
+                            className="mt-0.5 h-4 w-4 flex-shrink-0 accent-acid"
+                          />
+                          <span className="text-xs text-zinc-400 leading-relaxed">
+                            Acepto los{' '}
+                            <Link to="/terminos" target="_blank" className="text-acid underline underline-offset-2">
+                              Términos y Condiciones
+                            </Link>{' '}
+                            , la{' '}
+                            <Link to="/privacidad" target="_blank" className="text-acid underline underline-offset-2">
+                              Política de Privacidad
+                            </Link>{' '}
+                            y la{' '}
+                            <Link to="/cookies" target="_blank" className="text-acid underline underline-offset-2">
+                              Política de Cookies
+                            </Link>
+                            .
+                          </span>
+                        </label>
                       </div>
                     </motion.div>
                   )}

@@ -118,8 +118,8 @@ export const MisPedidos: FC = () => {
             <div className="flex-1">
               <h2 className="text-sm font-bold text-white">Tu cuenta te da más</h2>
               <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                Los pedidos que ves abajo son los guardados en este dispositivo. Crea tu cuenta (gratis)
-                para ver el estado real de cada pedido: verificado, en camino, entregado… y solo los tuyos.
+                Crea tu cuenta (gratis) o inicia sesión para ver el estado real de cada pedido:
+                verificado, en camino, entregado… y solo los tuyos.
               </p>
             </div>
             <Link

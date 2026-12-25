@@ -1,5 +1,4 @@
 import { create } from 'zustand'
-import { persist, createJSONStorage } from 'zustand/middleware'
 export type OrderStatus = 'pendiente' | 'pagado' | 'verificado' | 'enviado' | 'entregado' | 'cancelado'
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
@@ -56,44 +55,36 @@ interface OrderState {
   customerOrders: () => Order[]
 }
 
-const STORAGE_KEY = 'draxel_orders'
-
 export const useOrderStore = create<OrderState>()(
-  persist(
-    (set, get) => ({
-      orders: [],
+  (set, get) => ({
+    orders: [],
 
-      addOrder: (order) => {
-        const id = `DRX-${Date.now()}`
-        const newOrder: Order = {
-          ...order,
-          id,
-          status: 'pendiente',
-          createdAt: new Date().toISOString(),
-        }
-        set((s) => ({ orders: [newOrder, ...s.orders] }))
-      },
+    addOrder: (order) => {
+      const id = `DRX-${Date.now()}`
+      const newOrder: Order = {
+        ...order,
+        id,
+        status: 'pendiente',
+        createdAt: new Date().toISOString(),
+      }
+      set((s) => ({ orders: [newOrder, ...s.orders] }))
+    },
 
-      getOrderByFolio: (folio) => {
-        return get().orders.find((o) => o.folio === folio)
-      },
+    getOrderByFolio: (folio) => {
+      return get().orders.find((o) => o.folio === folio)
+    },
 
-      updateStatus: (folio, status) => {
-        const order = get().orders.find((o) => o.folio === folio)
-        if (!order) return false
-        set((s) => ({
-          orders: s.orders.map((o) => (o.folio === folio ? { ...o, status } : o)),
-        }))
-        return true
-      },
+    updateStatus: (folio, status) => {
+      const order = get().orders.find((o) => o.folio === folio)
+      if (!order) return false
+      set((s) => ({
+        orders: s.orders.map((o) => (o.folio === folio ? { ...o, status } : o)),
+      }))
+      return true
+    },
 
-      customerOrders: () => {
-        return get().orders
-      },
-    }),
-    {
-      name: STORAGE_KEY,
-      storage: createJSONStorage(() => localStorage),
-    }
-  )
+    customerOrders: () => {
+      return get().orders
+    },
+  })
 )

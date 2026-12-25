@@ -61,7 +61,9 @@ export const Footer: FC = () => {
             <ul className="mt-4 space-y-2.5 text-sm text-zinc-400">
               <li><a href="#" onClick={(e) => e.preventDefault()} className="transition hover:text-acid">Envíos</a></li>
               <li><a href="#" onClick={(e) => e.preventDefault()} className="transition hover:text-acid">Devoluciones</a></li>
-              <li><a href="#" onClick={(e) => e.preventDefault()} className="transition hover:text-acid">Guía de tallas</a></li>
+              <li><Link to="/terminos" className="transition hover:text-acid">Términos y Condiciones</Link></li>
+              <li><Link to="/privacidad" className="transition hover:text-acid">Política de Privacidad</Link></li>
+              <li><Link to="/cookies" className="transition hover:text-acid">Política de Cookies</Link></li>
               <li><a href="https://wa.me/51935466580" target="_blank" rel="noopener noreferrer" className="transition hover:text-acid">Contacto</a></li>
             </ul>
           </nav>

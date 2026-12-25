@@ -27,6 +27,9 @@ export const Cuenta: FC = () => {
   const [nombre, setNombre] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [aceptaTerminos, setAceptaTerminos] = useState(false)
+  const [aceptaPrivacidad, setAceptaPrivacidad] = useState(false)
+  const [aceptaCookies, setAceptaCookies] = useState(false)
   const [busy, setBusy] = useState(false)
 
   // Recuperación de contraseña (código emitido por admin, válido 24 h)
@@ -81,7 +84,7 @@ export const Cuenta: FC = () => {
 
   const submitRegister = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!nombre || !email || password.length < 6 || busy) return
+    if (!nombre || !email || password.length < 6 || !aceptaTerminos || !aceptaPrivacidad || !aceptaCookies || busy) return
     setBusy(true)
     await register(nombre, email, password)
     setBusy(false)
@@ -460,9 +463,59 @@ export const Cuenta: FC = () => {
                   onChange={(e) => setPassword(e.target.value)}
                   className={inputCls}
                 />
+                <div className="grid gap-2.5 pt-1">
+                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={aceptaTerminos}
+                      onChange={(e) => setAceptaTerminos(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 flex-shrink-0 accent-acid"
+                      required
+                    />
+                    <span className="text-xs text-zinc-400 leading-relaxed">
+                      He leído y acepto los{' '}
+                      <Link to="/terminos" target="_blank" className="text-acid underline underline-offset-2">
+                        Términos y Condiciones
+                      </Link>{' '}
+                      de compra.
+                    </span>
+                  </label>
+                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={aceptaPrivacidad}
+                      onChange={(e) => setAceptaPrivacidad(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 flex-shrink-0 accent-acid"
+                      required
+                    />
+                    <span className="text-xs text-zinc-400 leading-relaxed">
+                      He leído y acepto la{' '}
+                      <Link to="/privacidad" target="_blank" className="text-acid underline underline-offset-2">
+                        Política de Privacidad
+                      </Link>{' '}
+                      y el tratamiento de mis datos personales.
+                    </span>
+                  </label>
+                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={aceptaCookies}
+                      onChange={(e) => setAceptaCookies(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 flex-shrink-0 accent-acid"
+                      required
+                    />
+                    <span className="text-xs text-zinc-400 leading-relaxed">
+                      He leído y acepto la{' '}
+                      <Link to="/cookies" target="_blank" className="text-acid underline underline-offset-2">
+                        Política de Cookies
+                      </Link>
+                      .
+                    </span>
+                  </label>
+                </div>
                 <button
                   type="submit"
-                  disabled={busy || !nombre || !email || password.length < 6}
+                  disabled={busy || !nombre || !email || password.length < 6 || !aceptaTerminos || !aceptaPrivacidad || !aceptaCookies}
                   className="flex items-center justify-center gap-2 rounded-xl bg-acid px-5 py-3.5 text-sm font-black uppercase tracking-widest text-ink transition hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {busy ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
