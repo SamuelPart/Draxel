@@ -13,6 +13,7 @@ import {
   Phone,
   FileText,
   KeyRound,
+  ShieldCheck,
 } from 'lucide-react'
 import { useCartStore, cartSubtotal, cartCount } from '../store/cart'
 import { useOrderStore } from '../store/orders'
@@ -859,6 +860,28 @@ export const Checkout: FC = () => {
             <p className="mt-4 text-center text-[11px] leading-relaxed text-zinc-600">
               Al hacer clic serás dirigido directamente a nuestro WhatsApp oficial con tu DNI y resumen de compra.
             </p>
+
+            {/* Trust Badges */}
+            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-line pt-6">
+              <div className="flex flex-col items-center gap-2 text-center">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-500/10 ring-1 ring-green-500/20">
+                  <ShieldCheck className="h-5 w-5 text-green-500" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-black uppercase text-white">Pago Seguro</p>
+                  <p className="text-[9px] text-zinc-500">SSL 256-bit AES</p>
+                </div>
+              </div>
+              <div className="flex flex-col items-center gap-2 text-center">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-volt/10 ring-1 ring-volt/20">
+                  <Check className="h-5 w-5 text-volt" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-black uppercase text-white">Verificado</p>
+                  <p className="text-[9px] text-zinc-500">Draxel Official</p>
+                </div>
+              </div>
+            </div>
           </div>
         </aside>
       </form>

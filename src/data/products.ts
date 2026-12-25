@@ -20,21 +20,6 @@ export const PRODUCTS: Product[] = [
     rating: 4.4,
     reviews: 402,
   },
-  {
-    id: 'vantage-35',
-    nombre: 'Vantage 35',
-    categoria: 'gadgets',
-    precio: 899,
-    descripcion:
-      'Cámara mirrorless de 24 MP con lente fijo 35 mm f/1.8, video 6K y sensor de captura con baja luz brutal.',
-    imagenes: [p('4249165'), p('4249165', 700)],
-    tallas: null,
-    variantes: null,
-    disponible: false,
-    nuevo: true,
-    rating: 4.9,
-    reviews: 158,
-  },
 
   {
     id: 'oneplus-buds-neon',
@@ -65,22 +50,6 @@ export const PRODUCTS: Product[] = [
     nuevo: true,
     rating: 4.6,
     reviews: 187,
-  },
-  {
-    id: 'ak47-rifle',
-    nombre: 'AK47 Rifle de Juguete',
-    categoria: 'gadgets',
-    precio: 50,
-    descripcion:
-      'Water bullet gun de diseño tipo rifle con acabado camuflado y mira incluida. Ideal para juegos de aventura y diversión. Presentación en caja individual. Recomendado para 6+ años. Stock limitado: 25 unidades. Usar siempre bajo supervisión de un adulto.',
-    imagenes: ['/media/ak47-rifle.jpg'],
-    tallas: null,
-    variantes: null,
-    disponible: true,
-    nuevo: true,
-    rating: 4.8,
-    reviews: 42,
-    stock: 25,
   },
 
   // ——— ROPA ———
@@ -223,6 +192,22 @@ export const PRODUCTS: Product[] = [
   },
 
   // ——— ACCESORIOS ———
+  {
+    id: 'ak47-rifle',
+    nombre: 'AK47 Rifle de Juguete',
+    categoria: 'accesorios',
+    precio: 50,
+    descripcion:
+      'Water bullet gun de diseño tipo rifle con acabado camuflado y mira incluida. Ideal para juegos de aventura y diversión. Presentación en caja individual. Recomendado para 6+ años. Stock limitado: 25 unidades. Usar siempre bajo supervisión de un adulto.',
+    imagenes: ['/media/ak47-rifle.jpg'],
+    tallas: null,
+    variantes: null,
+    disponible: true,
+    nuevo: true,
+    rating: 4.8,
+    reviews: 42,
+    stock: 25,
+  },
   {
     id: 'cap-acid',
     nombre: "Cap 'Acid'",

@@ -391,10 +391,31 @@ export const ProductDetail: FC = () => {
             </p>
           )}
           {product.disponible && product.stock !== undefined && (
-            <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-volt">
-              <Box className="h-3.5 w-3.5" />
-              {product.stock} unidades disponibles
-            </p>
+            <div className="mt-3 flex flex-col gap-2">
+              <p className={`flex items-center gap-1.5 text-xs font-bold ${
+                product.stock <= 5 ? 'text-red-500' : 'text-volt'
+              }`}>
+                {product.stock <= 5 ? (
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                  </span>
+                ) : (
+                  <Box className="h-3.5 w-3.5" />
+                )}
+                {product.stock <= 5 ? `¡Casi agotado! Solo ${product.stock} disponibles` : `${product.stock} unidades disponibles`}
+              </p>
+
+              {product.stock <= 5 && (
+                <div className="w-full bg-card h-1 rounded-full overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${(product.stock / 25) * 100}%` }}
+                    className="h-full bg-red-500"
+                  />
+                </div>
+              )}
+            </div>
           )}
 
           {/* Trust */}

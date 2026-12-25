@@ -45,6 +45,11 @@ export const ProductCard: FC<ProductCardProps> = ({ product, onQuickView }) => {
               Agotado
             </span>
           )}
+          {product.stock !== undefined && product.stock <= 5 && (
+            <span className="rounded-full bg-red-500/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white animate-pulse">
+              ¡Casi agotado!
+            </span>
+          )}
         </div>
 
         {/* Favorito */}

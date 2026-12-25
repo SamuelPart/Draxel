@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import type { FC } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useAnimationControls } from 'framer-motion'
 import { ShoppingCart, Search, Menu, X, Zap, ChevronRight, User } from 'lucide-react'
 import { useUIStore } from '../store/ui'
 import { useCartStore, cartCount } from '../store/cart'
@@ -21,6 +21,17 @@ export const Navbar: FC = () => {
   const accountUser = useAuthStore((s) => s.user)
   const [scrolled, setScrolled] = useState(false)
   const [mobile, setMobile] = useState(false)
+
+  // Bounce del carrito cuando cambia el total de artículos
+  const cartCountTotal = cartCount(items)
+  const bump = useAnimationControls()
+  const prevCount = useRef(cartCountTotal)
+  useEffect(() => {
+    if (cartCountTotal > prevCount.current) {
+      bump.start({ scale: [1, 1.25, 0.95, 1], transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } })
+    }
+    prevCount.current = cartCountTotal
+  }, [cartCountTotal, bump])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -98,11 +109,19 @@ export const Navbar: FC = () => {
             aria-label="Abrir carrito"
             className="relative grid h-10 w-10 place-items-center rounded-xl ring-1 ring-white/15 transition hover:bg-white/10"
           >
-            <ShoppingCart className="h-5 w-5" />
+            <motion.span animate={bump} className="grid place-items-center">
+              <ShoppingCart className="h-5 w-5" />
+            </motion.span>
             {items.length > 0 && (
-              <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-acid px-1 text-[10px] font-bold text-ink">
-                {cartCount(items)}
-              </span>
+              <motion.span
+                key={cartCountTotal}
+                initial={{ scale: 0.6 }}
+                animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 500, damping: 22 }}
+                className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-acid px-1 text-[10px] font-bold text-ink"
+              >
+                {cartCountTotal}
+              </motion.span>
             )}
           </button>
           <MagneticButton

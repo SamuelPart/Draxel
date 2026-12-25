@@ -2,7 +2,7 @@ import type { FC } from 'react'
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Clock, CheckCircle, Package, X, Eye, CircleAlert, User } from 'lucide-react'
+import { ArrowLeft, Clock, CheckCircle, Package, X, Eye, CircleAlert, User, Truck, MapPin, ShieldCheck, RefreshCw } from 'lucide-react'
 import { useOrderStore, type Order } from '../store/orders'
 import { useAuthStore } from '../store/auth'
 import { formatPrice } from '../components/ProductCard'
@@ -77,10 +77,13 @@ export const MisPedidos: FC = () => {
     fetchOrders()
   }, [authToken, authUser])
 
-  // Priorizamos los pedidos del backend (estado real del admin). Si no hay respuesta
-  // del backend, mostramos los guardados localmente como respaldo.
-  const displayOrders = loading ? orders : (backendOrders.length ? backendOrders : orders)
+  // Con sesión: solo se muestran los pedidos reales del backend (los de TU cuenta).
+  // Sin sesión: se muestran los pedidos locales de esta sesión como previsualización.
+  // Nunca mezclamos pedidos locales con la vista de cuenta: evita que aparezcan
+  // compras antiguas de otros dispositivos en "Mis pedidos".
   const loggedIn = Boolean(authUser)
+  const displayOrders = loggedIn ? backendOrders : orders
+  const showLoading = loggedIn && loading
 
   return (
     <div className="mx-auto max-w-5xl px-5 pb-24 pt-28 lg:pb-24">
@@ -133,7 +136,21 @@ export const MisPedidos: FC = () => {
         </div>
       )}
 
-      {displayOrders.length === 0 ? (
+      {showLoading ? (
+        <div className="flex flex-col items-center justify-center py-20 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-card ring-1 ring-line"
+          >
+            <RefreshCw className="h-10 w-10 animate-spin text-zinc-500" />
+          </motion.div>
+          <h2 className="text-lg font-bold text-white">Cargando tus pedidos…</h2>
+          <p className="mt-2 text-sm text-zinc-400">
+            Recuperamos el estado real de tu cuenta.
+          </p>
+        </div>
+      ) : displayOrders.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -182,47 +199,99 @@ export const MisPedidos: FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between p-4 border-b border-white/5 bg-white/3">
-                <span className="text-xs font-bold text-zinc-500 uppercase">Estado del pedido</span>
-                <span
-                  className={`flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-bold ${
-                    order.status === 'pendiente'
-                      ? 'bg-amber-900/30 border border-amber-500/40 text-amber-300'
-                      : order.status === 'pagado'
-                        ? 'bg-blue-900/30 border border-blue-500/40 text-blue-300'
-                        : order.status === 'verificado'
-                          ? 'bg-purple-900/30 border border-purple-500/40 text-purple-300'
-                          : order.status === 'enviado'
-                            ? 'bg-indigo-900/30 border border-indigo-500/40 text-indigo-300'
-                            : order.status === 'entregado'
-                              ? 'bg-green-900/30 border border-green-500/40 text-green-300'
-                              : 'bg-red-900/30 border border-red-500/40 text-red-300'
-                  }`}
-                >
-                  {order.status === 'pendiente' ? (
-                    <span className="flex items-center gap-1">
-                      <Clock className="h-3 w-3" /> Esperando tu comprobante de pago
-                    </span>
-                  ) : order.status === 'verificado' ? (
-                    <span className="flex items-center gap-1">
-                      <CheckCircle className="h-3 w-3" /> Pagado verificado por DRAXEL
-                    </span>
-                  ) : order.status === 'enviado' ? (
-                    <span className="flex items-center gap-1">
-                      <Package className="h-3 w-3" /> En camino a tu dirección
-                    </span>
-                  ) : order.status === 'entregado' ? (
-                    <span className="flex items-center gap-1">
-                      <CheckCircle className="h-3 w-3" /> Pedido entregado
-                    </span>
-                  ) : order.status === 'cancelado' ? (
-                    <span className="flex items-center gap-1">
-                      <X className="h-3 w-3" /> Pedido cancelado
-                    </span>
-                  ) : (
-                    <span>Pago recibido</span>
-                  )}
-                </span>
+              <div className="p-4 border-b border-white/5 bg-white/3">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-xs font-bold text-zinc-500 uppercase">Estado del pedido</span>
+                  <span
+                    className={`flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-bold ${
+                      order.status === 'pendiente'
+                        ? 'bg-amber-900/30 border border-amber-500/40 text-amber-300'
+                        : order.status === 'pagado'
+                          ? 'bg-blue-900/30 border border-blue-500/40 text-blue-300'
+                          : order.status === 'verificado'
+                            ? 'bg-purple-900/30 border border-purple-500/40 text-purple-300'
+                            : order.status === 'enviado'
+                              ? 'bg-indigo-900/30 border border-indigo-500/40 text-indigo-300'
+                              : order.status === 'entregado'
+                                ? 'bg-green-900/30 border border-green-500/40 text-green-300'
+                                : 'bg-red-900/30 border border-red-500/40 text-red-300'
+                    }`}
+                  >
+                    {order.status === 'pendiente' ? (
+                      <span className="flex items-center gap-1">
+                        <Clock className="h-3 w-3" /> Esperando pago
+                      </span>
+                    ) : order.status === 'verificado' || order.status === 'pagado' ? (
+                      <span className="flex items-center gap-1">
+                        <CheckCircle className="h-3 w-3" /> Verificado
+                      </span>
+                    ) : order.status === 'enviado' ? (
+                      <span className="flex items-center gap-1">
+                        <Truck className="h-3 w-3" /> En camino
+                      </span>
+                    ) : order.status === 'entregado' ? (
+                      <span className="flex items-center gap-1">
+                        <CheckCircle className="h-3 w-3" /> Entregado
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1">
+                        <X className="h-3 w-3" /> Cancelado
+                      </span>
+                    )}
+                  </span>
+                </div>
+
+                {/* Stepper visual */}
+                <div className="relative mt-2 flex justify-between">
+                  {/* Línea de fondo */}
+                  <div className="absolute top-4 left-0 h-0.5 w-full bg-zinc-800" />
+
+                  {/* Línea de progreso activa */}
+                  <div
+                    className="absolute top-4 left-0 h-0.5 bg-volt transition-all duration-500"
+                    style={{
+                      width: order.status === 'pendiente' ? '0%' :
+                             order.status === 'pagado' || order.status === 'verificado' ? '33.33%' :
+                             order.status === 'enviado' ? '66.66%' :
+                             order.status === 'entregado' ? '100%' : '0%'
+                    }}
+                  />
+
+                  {[
+                    { label: 'Recibido', icon: Clock, key: 'pendiente' },
+                    { label: 'Verificado', icon: ShieldCheck, key: 'verificado' },
+                    { label: 'En camino', icon: Truck, key: 'enviado' },
+                    { label: 'Entregado', icon: MapPin, key: 'entregado' }
+                  ].map((step, idx) => {
+                    const isCompleted =
+                      (order.status === 'pagado' && idx <= 1) ||
+                      (order.status === 'verificado' && idx <= 1) ||
+                      (order.status === 'enviado' && idx <= 2) ||
+                      (order.status === 'entregado' && idx <= 3) ||
+                      (order.status === 'pendiente' && idx === 0);
+
+                    const isActive =
+                      (order.status === 'pendiente' && idx === 0) ||
+                      ((order.status === 'pagado' || order.status === 'verificado') && idx === 1) ||
+                      (order.status === 'enviado' && idx === 2) ||
+                      (order.status === 'entregado' && idx === 3);
+
+                    return (
+                      <div key={step.label} className="relative flex flex-col items-center">
+                        <div className={`z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 transition-colors duration-300 ${
+                          isCompleted ? 'bg-ink border-volt text-volt' : 'bg-card border-zinc-800 text-zinc-600'
+                        } ${isActive ? 'ring-4 ring-volt/20' : ''}`}>
+                          <step.icon className="h-4 w-4" />
+                        </div>
+                        <span className={`mt-2 text-[10px] font-bold uppercase tracking-tighter ${
+                          isCompleted ? 'text-white' : 'text-zinc-600'
+                        }`}>
+                          {step.label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="p-4">

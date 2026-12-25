@@ -18,6 +18,8 @@ import { Cuenta } from './pages/Cuenta'
 import { Terminos } from './pages/Terminos'
 import { Privacidad } from './pages/Privacidad'
 import { Cookies } from './pages/Cookies'
+import { Nosotros } from './pages/Nosotros'
+import { Reclamaciones } from './pages/Reclamaciones'
 import { BottomNav } from './components/mobile/BottomNav'
 import { PwaInstall } from './components/PwaInstall'
 import { UpdateNotification } from './components/UpdateNotification'
@@ -52,6 +54,8 @@ const AnimatedRoutes: FC = () => {
           <Route path="/mis-pedidos" element={<MisPedidos />} />
           <Route path="/pedido/:folio" element={<Pedido />} />
           <Route path="/cuenta" element={<Cuenta />} />
+          <Route path="/nosotros" element={<Nosotros />} />
+          <Route path="/reclamaciones" element={<Reclamaciones />} />
           <Route path="/terminos" element={<Terminos />} />
           <Route path="/privacidad" element={<Privacidad />} />
           <Route path="/cookies" element={<Cookies />} />

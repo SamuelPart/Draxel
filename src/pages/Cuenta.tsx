@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   LogIn, UserPlus, Package, LogOut, LoaderCircle, ShieldCheck, CircleAlert,
-  KeyRound, KeySquare, Trash2, CheckCircle2, Hourglass,
+  KeyRound, KeySquare, Trash2, CheckCircle2, Hourglass, Lock,
 } from 'lucide-react'
 import { useAuthStore } from '../store/auth'
 import { ADMIN_API_BASE } from '../lib/config'
@@ -303,6 +303,22 @@ export const Cuenta: FC = () => {
         </p>
 
         <div className="mt-6 rounded-2xl bg-card ring-1 ring-line overflow-hidden">
+          {/* Security Badge */}
+          <div className="flex items-center justify-between gap-4 p-5 border-b border-white/5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-500/10 ring-1 ring-green-500/20">
+                <ShieldCheck className="h-5 w-5 text-green-500" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-white">Sesión segura</p>
+                <p className="text-xs text-zinc-500">Conexión SSL cifrada</p>
+              </div>
+            </div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-volt/10 ring-1 ring-volt/20">
+              <Lock className="h-5 w-5 text-volt" />
+            </div>
+          </div>
+
           {/* Tabs */}
           <div className="grid grid-cols-3 border-b border-white/5">
             <button
@@ -529,6 +545,15 @@ export const Cuenta: FC = () => {
                 ¿Acabaste de pedir sin cuenta? Crea una con el mismo correo del pedido y podrás ver su estado real.
               </p>
             )}
+
+            {/* Trust Badge */}
+            <div className="mt-6 flex items-center justify-center gap-3 rounded-xl bg-green-500/5 p-4 border border-green-500/20">
+              <ShieldCheck className="h-5 w-5 text-green-500" />
+              <div className="text-center">
+                <p className="text-[10px] font-bold text-white">Protegido por Draxel</p>
+                <p className="text-[9px] text-zinc-500">Tu información está segura</p>
+              </div>
+            </div>
           </div>
         </div>
       </motion.div>
