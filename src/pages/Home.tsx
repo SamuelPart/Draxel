@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { FC, ElementType } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ShieldCheck, RotateCcw, Truck } from 'lucide-react'
+import { GlitchText } from '../components/GlitchText'
 import { UnmaskPortal } from '../components/ui/unmask-portal'
 import { Marquee } from '../components/Marquee'
 import { ScrambleText } from '../components/ScrambleText'
@@ -153,7 +154,7 @@ export const Home: FC = () => {
         <div className="pointer-events-none relative z-10 mx-auto flex h-full w-full min-w-0 max-w-7xl items-center px-4 md:px-8">
           <div className="pointer-events-auto min-w-0 max-w-lg">
             <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-7xl">
-              DRAXEL
+              <GlitchText text="DRAXEL" intensity="high" />
             </h1>
 
             {HERO_VARIANT === 'categorias' ? (

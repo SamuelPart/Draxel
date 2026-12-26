@@ -9,6 +9,7 @@ import { CATEGORY_LABELS } from '../types'
 import { useFiltersStore } from '../store/filters'
 import { ProductCard } from '../components/ProductCard'
 import { QuickView } from '../components/QuickView'
+import { GlitchText } from '../components/GlitchText'
 import { FilterSheet } from '../components/mobile/FilterSheet'
 import { useUIStore } from '../store/ui'
 
@@ -284,7 +285,10 @@ export const Catalog: FC = () => {
         >
           <p className="text-xs font-bold uppercase tracking-widest text-volt">Catálogo</p>
           <h1 className="mt-2 font-display text-4xl font-bold text-white">
-            {filters.categoria === 'todas' ? 'Todo el drop' : CATEGORY_LABELS[filters.categoria]}
+            <GlitchText
+              text={filters.categoria === 'todas' ? 'Todo el drop' : CATEGORY_LABELS[filters.categoria]}
+              intensity="low"
+            />
           </h1>
         </motion.div>
       </AnimatePresence>

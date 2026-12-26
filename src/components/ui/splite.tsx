@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef } from 'react'
 import Spline from '@splinetool/react-spline'
+import { ScanlineLoader } from '../ScanlineLoader'
 
 interface SplineSceneProps {
   scene: string
@@ -59,7 +60,7 @@ export function SplineScene({ scene, className }: SplineSceneProps) {
         <Suspense
           fallback={
             <div className="flex h-full w-full items-center justify-center">
-              <span className="loader"></span>
+              <ScanlineLoader isIndeterminate color="acid" label="SYSTEM LOADING" className="max-w-[240px]" />
             </div>
           }
         >

@@ -12,13 +12,13 @@ import {
   MapPin,
   MessageCircle,
   Package,
-  RefreshCw,
   Truck,
   PackageCheck,
 } from 'lucide-react'
 import { useOrderStore, ORDER_STATUS_LABELS, type Order, type OrderStatus } from '../store/orders'
 import { useAuthStore } from '../store/auth'
 import { formatPrice } from '../components/ProductCard'
+import { ScanlineLoader } from '../components/ScanlineLoader'
 import { ADMIN_API_BASE, WHATSAPP_NUMBER } from '../lib/config'
 
 /** Etapas de la línea de tiempo tal como la ve el cliente (el estado `verificado` del
@@ -208,8 +208,8 @@ export const Pedido: FC = () => {
             </>
           ) : (
             <>
-              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-white/5 ring-1 ring-line">
-                <RefreshCw className="h-8 w-8 animate-spin text-acid" />
+              <div className="mx-auto mb-6 max-w-xs">
+                <ScanlineLoader isIndeterminate color="acid" label="CONECTANDO CON SERVIDOR" />
               </div>
               <h2 className="text-lg font-bold text-white">Conectando con el servidor…</h2>
               <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">

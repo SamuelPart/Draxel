@@ -2,10 +2,11 @@ import type { FC } from 'react'
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Clock, CheckCircle, Package, X, Eye, CircleAlert, User, Truck, MapPin, ShieldCheck, RefreshCw } from 'lucide-react'
+import { ArrowLeft, Clock, CheckCircle, Package, X, Eye, CircleAlert, User, Truck, MapPin, ShieldCheck } from 'lucide-react'
 import { useOrderStore, type Order } from '../store/orders'
 import { useAuthStore } from '../store/auth'
 import { formatPrice } from '../components/ProductCard'
+import { ScanlineLoader } from '../components/ScanlineLoader'
 import { ADMIN_API_BASE } from '../lib/config'
 
 export const MisPedidos: FC = () => {
@@ -138,17 +139,7 @@ export const MisPedidos: FC = () => {
 
       {showLoading ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-card ring-1 ring-line"
-          >
-            <RefreshCw className="h-10 w-10 animate-spin text-zinc-500" />
-          </motion.div>
-          <h2 className="text-lg font-bold text-white">Cargando tus pedidos…</h2>
-          <p className="mt-2 text-sm text-zinc-400">
-            Recuperamos el estado real de tu cuenta.
-          </p>
+          <ScanlineLoader isIndeterminate color="acid" label="RECUPERANDO PEDIDOS" className="max-w-xs" />
         </div>
       ) : displayOrders.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
