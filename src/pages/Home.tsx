@@ -134,13 +134,15 @@ export const Home: FC = () => {
         </div>
         </div>
 
-        {/* Móvil: hero estático con imagen Pexels (solo por debajo de lg) */}
+        {/* Móvil: hero en video (solo por debajo de lg) */}
         <div className="absolute inset-0 lg:hidden">
-          <img
-            src="https://images.pexels.com/photos/1028896/pexels-photo-1028896.jpeg?auto=compress&cs=tinysrgb&w=1200"
-            alt="Modelo urbano de streetwear con hoodie negro"
-            loading="eager"
+          <video
+            src="/media/hero-mobile.mp4"
             className="h-full w-full object-cover object-center"
+            autoPlay
+            loop
+            muted
+            playsInline
           />
         </div>
 
