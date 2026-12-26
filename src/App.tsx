@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import type { FC } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useAuthStore } from './store/auth'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { WhatsAppButton } from './components/WhatsAppButton'
@@ -70,9 +71,24 @@ import CookieConsent from 'react-cookie-consent';
 
 // ... (después de los imports existentes)
 
+/**
+ * Al abrir la app verifica el token guardado contra /api/me:
+ * si la cuenta fue eliminada por el admin (o el token expiró),
+ * el store limpia token y user y el dispositivo queda sin sesión.
+ */
+const SessionGuard: FC = () => {
+  const validateSession = useAuthStore((s) => s.validateSession)
+  useEffect(() => {
+    const { token } = useAuthStore.getState()
+    if (token) void validateSession()
+  }, [validateSession])
+  return null
+}
+
 export const App: FC = () => (
   <BrowserRouter>
     <ScrollToTop />
+    <SessionGuard />
     <div className="min-h-screen bg-ink text-white">
       <Navbar />
       <AnimatedRoutes />
