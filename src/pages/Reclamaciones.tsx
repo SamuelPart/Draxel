@@ -1,9 +1,9 @@
 import type { FC, FormEvent } from 'react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { BookOpen, ShieldCheck, Send, CheckCircle, AlertTriangle } from 'lucide-react'
+import { BookOpen, ShieldCheck, Send, CheckCircle, AlertTriangle, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { ADMIN_API_BASE } from '../lib/config'
+import { ADMIN_API_BASE, WHATSAPP_NUMBER } from '../lib/config'
 
 type ClaimDraft = {
   nombre: string
@@ -14,34 +14,106 @@ type ClaimDraft = {
 
 const EMPTY_DRAFT: ClaimDraft = { nombre: '', contacto: '', tipo: 'Reclamo', descripcion: '' }
 
+// Confirmación del registro. `folio/estado/respuesta` vienen del backend
+// (GET /api/reclamaciones/ultima, mínimo público sin PII); `full` solo existe
+// si el cliente envió el registro en esta sesión (para el mensaje de WhatsApp).
+type LastClaim = {
+  folio: string
+  estado?: string
+  respuesta?: string
+  full?: ClaimDraft
+}
+
+// Mensaje para el botón "Enviar por WhatsApp". Con el registro completo (esta
+// sesión) se envía todo; restaurado del backend, solo pide seguimiento por folio.
+const whatsAppClaimUrl = (c: LastClaim) => {
+  let msg: string
+  if (c.full) {
+    msg =
+      `📝 *NUEVO REGISTRO — LIBRO DE RECLAMACIONES*\n\n` +
+      `📋 *Folio:* ${c.folio}\n` +
+      `👤 *Cliente:* ${c.full.nombre}\n` +
+      `📧 *Contacto:* ${c.full.contacto}\n` +
+      `🏷 *Tipo:* ${c.full.tipo}\n\n` +
+      `📄 *Detalle:*\n${c.full.descripcion}\n\n` +
+      `Atenderemos tu caso en un máximo de 24 horas hábiles.`
+  } else {
+    msg = `📋 *SEGUIMIENTO — LIBRO DE RECLAMACIONES*\n\nHice un registro con folio *${c.folio}* y quisiera seguimiento de mi caso.`
+  }
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
+}
+
 export const Reclamaciones: FC = () => {
   const [draft, setDraft] = useState<ClaimDraft>(EMPTY_DRAFT)
-  const [lastFolio, setLastFolio] = useState<string | null>(null)
+  // Confirmación del último registro, consultada al backend: al volver a la
+  // tienda se vuelve a ver sin depender de localStorage del dispositivo.
+  const [lastClaim, setLastClaim] = useState<LastClaim | null>(null)
+  const [claimRestored, setClaimRestored] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+
+  // Al montar, si ya existe algún registro en el backend y este no fue el que
+  // envió la sesión actual, se muestra la confirmación (folio + estado).
+  useEffect(() => {
+    if (lastClaim || claimRestored) return
+    fetch(`${ADMIN_API_BASE}/api/reclamaciones/ultima`)
+      .then((res) => res.json())
+      .then((data) => {
+        const u = data?.ultima
+        if (u && typeof u.folio === 'string' && u.folio) {
+          setClaimRestored(true)
+          setLastClaim({
+            folio: u.folio,
+            estado: typeof u.estado === 'string' ? u.estado : undefined,
+            respuesta: typeof u.respuesta === 'string' ? u.respuesta : undefined,
+          })
+        }
+      })
+      .catch(() => {
+        /* el backend está caído: la confirmación no se muestra */
+      })
+  }, [lastClaim, claimRestored])
 
   const register = async (e: FormEvent) => {
     e.preventDefault()
     setSubmitting(true)
     setError(null)
-    setLastFolio(null)
+    const payload: ClaimDraft = {
+      nombre: draft.nombre.trim(),
+      contacto: draft.contacto.trim(),
+      tipo: draft.tipo,
+      descripcion: draft.descripcion.trim(),
+    }
     try {
+      // 1) El panel de admin: el registro llega al backend (Libro de Reclamaciones).
       const res = await fetch(`${ADMIN_API_BASE}/api/reclamaciones`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nombre: draft.nombre.trim(),
-          contacto: draft.contacto.trim(),
-          tipo: draft.tipo,
-          descripcion: draft.descripcion.trim(),
-        }),
+        body: JSON.stringify(payload),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.success) {
         throw new Error(data.error || `No se pudo registrar el reclamo (código ${res.status}).`)
       }
-      setLastFolio(data.folio)
+      const last: LastClaim = { folio: String(data.folio ?? ''), full: payload }
+      setLastClaim(last)
       setDraft(EMPTY_DRAFT)
+
+      // 2) También al WhatsApp oficial para atención inmediata. Mismo patrón
+      //    que el Checkout (window.open con respaldo de ancla); si el backend
+      //    tardó y el navegador bloqueó el popup, el banner deja un botón
+      //    para abrirlo a mano.
+      const waUrl = whatsAppClaimUrl(last)
+      const waWin = window.open(waUrl, '_blank')
+      if (!waWin) {
+        const a = document.createElement('a')
+        a.href = waUrl
+        a.target = '_blank'
+        a.rel = 'noopener'
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+      }
     } catch (err) {
       setError(
         err instanceof Error
@@ -84,20 +156,48 @@ export const Reclamaciones: FC = () => {
           </p>
         </motion.div>
 
-        {/* Confirmación */}
-        {lastFolio && (
+        {/* Confirmación (persiste al volver a la tienda) */}
+        {lastClaim && (
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="mb-6 flex items-center gap-3 rounded-2xl bg-volt/10 p-4 ring-1 ring-volt/40"
+            className="mb-6 rounded-2xl bg-volt/10 p-4 ring-1 ring-volt/40"
           >
-            <CheckCircle className="h-6 w-6 shrink-0 text-volt" />
-            <div className="text-sm">
-              <p className="font-bold text-white">
-                Registro recibido · Folio <span className="text-volt">{lastFolio}</span>
-              </p>
-              <p className="text-zinc-400">Guarda tu folio. Nuestro equipo te contactará en un máximo de 24 horas hábiles.</p>
+            <div className="flex items-center gap-3">
+              <CheckCircle className="h-6 w-6 shrink-0 text-volt" />
+              <div className="min-w-0 flex-1 text-sm">
+                <p className="font-bold text-white">
+                  Registro recibido · Folio <span className="text-volt">{lastClaim.folio}</span>
+                </p>
+                {lastClaim.estado ? (
+                  <p className="text-zinc-400">
+                    Estado actual: <span className="text-volt">{lastClaim.estado}</span>
+                    {lastClaim.respuesta ? (
+                      <span className="block">Respuesta del equipo: {lastClaim.respuesta}</span>
+                    ) : null}
+                  </p>
+                ) : (
+                  <p className="text-zinc-400">
+                    Guarda tu folio. Nuestro equipo te contactará en un máximo de 24 horas hábiles.
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setLastClaim(null)}
+                aria-label="Cerrar confirmación"
+                className="rounded-lg p-1 text-zinc-500 transition hover:bg-white/5 hover:text-zinc-300"
+              >
+                ✕
+              </button>
             </div>
+            <button
+              type="button"
+              onClick={() => window.open(whatsAppClaimUrl(lastClaim), '_blank')}
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366]/15 px-4 py-2.5 text-sm font-bold text-[#25D366] ring-1 ring-[#25D366]/40 transition hover:bg-[#25D366]/25 active:scale-[0.99]"
+            >
+              <MessageCircle className="h-4 w-4" /> Enviar también por WhatsApp oficial
+            </button>
           </motion.div>
         )}
 
