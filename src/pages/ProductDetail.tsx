@@ -15,6 +15,8 @@ import {
   ArrowLeft,
   Heart,
   Box,
+  PictureInPicture2,
+  X,
 } from 'lucide-react'
 import { useProducts } from '../hooks/useProducts'
 import { CATEGORY_LABELS } from '../types'
@@ -59,6 +61,9 @@ const product = products.find(p => p.id === id)
   const [talla, setTalla] = useState<string | null>(null)
   const [variante, setVariante] = useState<string | null>(null)
   const [justAdded, setJustAdded] = useState(false)
+  const [showVideoOverlay, setShowVideoOverlay] = useState(false)
+  const [currentVideoSrc, setCurrentVideoSrc] = useState<string | null>(null)
+  const videoRef = useRef<HTMLVideoElement | null>(null)
   const addedTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const mobileScrollRef = useRef<HTMLDivElement | null>(null)
 
@@ -68,6 +73,8 @@ const product = products.find(p => p.id === id)
     setTalla(product?.tallas?.[0] ?? null)
     setVariante(product?.variantes?.[0] ?? null)
     setJustAdded(false)
+    setShowVideoOverlay(false)
+    setCurrentVideoSrc(null)
     mobileScrollRef.current?.scrollTo({ left: 0 })
     window.scrollTo(0, 0)
   }, [id]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -209,10 +216,39 @@ const product = products.find(p => p.id === id)
 
       <div className="mt-6 grid gap-10 lg:grid-cols-2">
         {/* ——— GALERÍA MULTI-ÁNGULO ——— */}
-        <div>
+        <div className="relative">
+          {/* Overlay de Video en PiP */}
+          <AnimatePresence>
+            {showVideoOverlay && currentVideoSrc && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                className="absolute inset-0 z-50 overflow-hidden rounded-2xl bg-black/90 ring-1 ring-white/10"
+              >
+                <video
+                  ref={videoRef}
+                  src={currentVideoSrc}
+                  autoPlay
+                  controls
+                  playsInline
+                  className="h-full w-full object-contain"
+                  onEnded={() => setShowVideoOverlay(false)}
+                />
+                <button
+                  onClick={() => setShowVideoOverlay(false)}
+                  className="absolute right-4 top-4 rounded-full bg-black/50 p-2 text-white hover:bg-black/70"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Galería de escritorio (inalterada; se oculta solo en móvil) */}
           <div className="hidden lg:block">
           <div className="group relative aspect-square overflow-hidden rounded-2xl bg-card ring-1 ring-line">
+            {/* ... resto del contenido ... */}
             <AnimatePresence mode="wait">
               {product.imagenes[imgIdx]?.endsWith('.mp4') ? (
                 <motion.div
@@ -221,7 +257,7 @@ const product = products.find(p => p.id === id)
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full w-full"
+                  className="relative h-full w-full"
                 >
                   <video
                     src={product.imagenes[imgIdx]}
@@ -231,6 +267,16 @@ const product = products.find(p => p.id === id)
                     playsInline
                     className="h-full w-full object-cover"
                   />
+                  {/* Botón flotante para ver en grande (PiP) */}
+                  <button
+                    onClick={() => {
+                      setCurrentVideoSrc(product.imagenes[imgIdx])
+                      setShowVideoOverlay(true)
+                    }}
+                    className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-black/60 px-4 py-2 text-xs font-bold text-white transition hover:bg-black/80"
+                  >
+                    <PictureInPicture2 className="h-4 w-4" /> Ver video completo
+                  </button>
                 </motion.div>
               ) : (
                 <motion.img
@@ -320,14 +366,25 @@ const product = products.find(p => p.id === id)
                     className="relative aspect-square w-full shrink-0 snap-center overflow-hidden rounded-2xl bg-card ring-1 ring-line"
                   >
                     {src.endsWith('.mp4') ? (
-                      <video
-                        src={src}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        className="h-full w-full object-cover"
-                      />
+                      <div className="relative h-full w-full">
+                        <video
+                          src={src}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="h-full w-full object-cover"
+                        />
+                        <button
+                          onClick={() => {
+                            setCurrentVideoSrc(src)
+                            setShowVideoOverlay(true)
+                          }}
+                          className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-[10px] font-bold text-white transition hover:bg-black/80"
+                        >
+                          <PictureInPicture2 className="h-3.5 w-3.5" /> Ampliar video
+                        </button>
+                      </div>
                     ) : (
                       <img
                         src={src}

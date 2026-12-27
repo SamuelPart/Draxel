@@ -46,8 +46,8 @@ export const useProducts = () => {
           tallas: Array.isArray(p.tallas) && p.tallas.length > 0 ? p.tallas : null,
           variantes: Array.isArray(p.variantes) && p.variantes.length > 0 ? p.variantes : null,
           imagenes: (Array.isArray(p.imagenes) && p.imagenes.length > 0)
-            ? ['/media/product-video.mp4', ...p.imagenes]
-            : ['/media/product-video.mp4', '/media/oneplus-buds.png'], // fallback
+            ? p.imagenes
+            : ['/media/oneplus-buds.png'], // fallback
           rating: Number(p.rating || 0),
           reviews: Number(p.reviews || 0),
           descripcion: p.descripcion || '',
