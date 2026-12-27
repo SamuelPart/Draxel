@@ -373,7 +373,7 @@ const product = products.find(p => p.id === id)
             )}
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-zinc-400">{product.descripcion}</p>
+          <p className="mt-5 whitespace-pre-line text-sm leading-relaxed text-zinc-400">{product.descripcion}</p>
 
           {/* Talla */}
           {product.tallas && (
