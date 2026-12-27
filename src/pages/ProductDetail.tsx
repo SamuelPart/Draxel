@@ -214,16 +214,36 @@ const product = products.find(p => p.id === id)
           <div className="hidden lg:block">
           <div className="group relative aspect-square overflow-hidden rounded-2xl bg-card ring-1 ring-line">
             <AnimatePresence mode="wait">
-              <motion.img
-                key={imgIdx}
-                src={product.imagenes[imgIdx]}
-                alt={`${product.nombre} — ángulo ${imgIdx + 1}`}
-                initial={{ opacity: 0, scale: 1.06 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
+              {product.imagenes[imgIdx]?.endsWith('.mp4') ? (
+                <motion.div
+                  key={imgIdx}
+                  initial={{ opacity: 0, scale: 1.06 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full w-full"
+                >
+                  <video
+                    src={product.imagenes[imgIdx]}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="h-full w-full object-cover"
+                  />
+                </motion.div>
+              ) : (
+                <motion.img
+                  key={imgIdx}
+                  src={product.imagenes[imgIdx]}
+                  alt={`${product.nombre} — ángulo ${imgIdx + 1}`}
+                  initial={{ opacity: 0, scale: 1.06 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+              )}
             </AnimatePresence>
 
             {/* Badges */}
@@ -271,7 +291,11 @@ const product = products.find(p => p.id === id)
                     i === imgIdx ? 'ring-acid' : 'ring-line opacity-60 hover:opacity-100'
                   }`}
                 >
-                  <img src={src} alt="" className="h-full w-full object-cover" />
+                  {src.endsWith('.mp4') ? (
+                    <video src={src} muted playsInline className="h-full w-full object-cover" />
+                  ) : (
+                    <img src={src} alt="" className="h-full w-full object-cover" />
+                  )}
                 </button>
               ))}
             </div>
@@ -295,11 +319,22 @@ const product = products.find(p => p.id === id)
                     key={src}
                     className="relative aspect-square w-full shrink-0 snap-center overflow-hidden rounded-2xl bg-card ring-1 ring-line"
                   >
-                    <img
-                      src={src}
-                      alt={`${product.nombre} — ángulo ${i + 1}`}
-                      className="h-full w-full object-cover"
-                    />
+                    {src.endsWith('.mp4') ? (
+                      <video
+                        src={src}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={src}
+                        alt={`${product.nombre} — ángulo ${i + 1}`}
+                        className="h-full w-full object-cover"
+                      />
+                    )}
                     {i === 0 && product.nuevo && (
                       <span className="absolute left-3 top-3 rounded-full bg-acid px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-ink">
                         Nuevo
