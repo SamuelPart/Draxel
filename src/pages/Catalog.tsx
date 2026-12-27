@@ -3,8 +3,8 @@ import type { FC } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Search, SlidersHorizontal, X, Check, ChevronDown } from 'lucide-react'
-import { PRODUCTS, CATEGORIES, getProduct } from '../data/products'
-import type { Category, Filters, SortOrder } from '../types'
+import { useProducts, ProductGridSkeleton, ProductsError } from '../hooks/useProducts'
+import type { Category, Filters, Product, SortOrder } from '../types'
 import { CATEGORY_LABELS } from '../types'
 import { useFiltersStore } from '../store/filters'
 import { ProductCard } from '../components/ProductCard'
@@ -13,12 +13,6 @@ import { GlitchText } from '../components/GlitchText'
 import { FilterSheet } from '../components/mobile/FilterSheet'
 import { useUIStore } from '../store/ui'
 
-const CATEGORIES_WITH_ALL: { id: Category | 'todas'; nombre: string }[] = [
-  { id: 'todas', nombre: 'Todo' },
-  ...CATEGORIES.map((c) => ({ id: c.id as Category | 'todas', nombre: c.nombre })),
-]
-
-/** Tallas posibles en todo el catálogo (ropa S–XL, zapatillas US 7–12). */
 const ALL_TALLAS = ['S', 'M', 'L', 'XL', 'US 7', 'US 8', 'US 9', 'US 10', 'US 12']
 
 const ORDER_LABELS: Record<SortOrder, string> = {
@@ -29,8 +23,8 @@ const ORDER_LABELS: Record<SortOrder, string> = {
 }
 
 /** Aplica la línea de filtros sobre la lista completa. */
-const applyFilters = (f: Filters): typeof PRODUCTS => {
-  let list = PRODUCTS
+const applyFilters = (f: Filters, products: Product[]): Product[] => {
+  let list = products
   if (f.categoria !== 'todas') list = list.filter((p) => p.categoria === f.categoria)
   if (f.soloDisponibles) list = list.filter((p) => p.disponible)
   if (f.tallas.length > 0)
@@ -43,7 +37,7 @@ const applyFilters = (f: Filters): typeof PRODUCTS => {
       (p) =>
         p.nombre.toLowerCase().includes(q) ||
         p.descripcion.toLowerCase().includes(q) ||
-        CATEGORY_LABELS[p.categoria].toLowerCase().includes(q),
+        (CATEGORY_LABELS[p.categoria] ?? p.categoria).toLowerCase().includes(q),
     )
   const sorted = [...list]
   switch (f.orden) {
@@ -74,6 +68,8 @@ const FilterControls: FC<{
   anyFilter: boolean
   onClear: () => void
   showCategorias?: boolean
+  categories: { id: Category | 'todas'; nombre: string }[]
+  products: Product[]
 }> = ({
   minText,
   maxText,
@@ -84,8 +80,11 @@ const FilterControls: FC<{
   anyFilter,
   onClear,
   showCategorias = true,
+  categories,
+  products,
 }) => {
   const { filters, toggleTalla, setPrecio, setSoloDisponibles, setBusqueda } = useFiltersStore()
+
   return (
     <>
       {/* Búsqueda instantánea */}
@@ -107,7 +106,7 @@ const FilterControls: FC<{
             <SlidersHorizontal className="h-3.5 w-3.5" /> Categoría
           </legend>
           <div className="space-y-1.5">
-            {CATEGORIES_WITH_ALL.map((c) => (
+            {categories.map((c) => (
               <button
                 key={c.id}
                 type="button"
@@ -121,8 +120,8 @@ const FilterControls: FC<{
                 {c.nombre}
                 <span className="text-[11px] opacity-60">
                   {c.id === 'todas'
-                    ? PRODUCTS.length
-                    : PRODUCTS.filter((p) => p.categoria === c.id).length}
+                    ? products.length
+                    : products.filter((p) => p.categoria === c.id).length}
                 </span>
               </button>
             ))}
@@ -240,6 +239,18 @@ export const Catalog: FC = () => {
     reset,
   } = useFiltersStore()
   const setQuickView = useUIStore((s) => s.setQuickView)
+  const { products, loading, error, refetch } = useProducts()
+
+  const categories: { id: Category | 'todas'; nombre: string }[] = useMemo(() => {
+    const found = new Map<Category, string>()
+    products.forEach((p) => {
+      if (!found.has(p.categoria)) found.set(p.categoria, CATEGORY_LABELS[p.categoria] ?? p.categoria)
+    })
+    return [
+      { id: 'todas' as const, nombre: 'Todo' },
+      ...[...found.entries()].map(([id, nombre]) => ({ id: id as Category | 'todas', nombre })),
+    ]
+  }, [products])
 
   const [minText, setMinText] = useState(filters.precioMin?.toString() ?? '')
   const [maxText, setMaxText] = useState(filters.precioMax?.toString() ?? '')
@@ -249,9 +260,10 @@ export const Catalog: FC = () => {
   // Sincroniza ?cat= del URL con el store (bento de Home y footer)
   useEffect(() => {
     const cat = (params.get('cat') as Category | null) ?? 'todas'
-    if (cat !== filters.categoria) setCategoria(getProduct(cat) ? cat : 'todas')
+    if (cat !== filters.categoria)
+      setCategoria(cat === 'todas' || products.some((p) => p.categoria === cat) ? cat : 'todas')
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params])
+  }, [params, products])
 
   const onCatChange = (c: Category | 'todas') => {
     setCategoria(c)
@@ -266,7 +278,7 @@ export const Catalog: FC = () => {
     setPrecio(Number.isNaN(min) ? null : min, Number.isNaN(max) ? null : max)
   }
 
-  const results = useMemo(() => applyFilters(filters), [filters])
+  const results = useMemo(() => applyFilters(filters, products), [filters, products])
   const activeTallaFilter = filters.tallas.length > 0
   const anyFilter =
     filters.categoria !== 'todas' || activeTallaFilter ||
@@ -296,7 +308,7 @@ export const Catalog: FC = () => {
       {/* ——— BARRA MÓVIL: chips de categoría + botón de filtros ——— */}
       <div className="mb-6 flex flex-col gap-3 lg:hidden">
         <div className="flex gap-2 overflow-x-auto pb-1">
-          {CATEGORIES_WITH_ALL.map((c) => (
+          {categories.map((c) => (
             <button
               key={c.id}
               type="button"
@@ -375,6 +387,8 @@ export const Catalog: FC = () => {
               setMaxText('')
               setParams({}, { replace: true })
             }}
+            categories={categories}
+            products={products}
           />
         </aside>
 
@@ -428,7 +442,11 @@ export const Catalog: FC = () => {
           </div>
 
           {/* AnimatePresence por resultado, reordenación layout */}
-          {results.length === 0 ? (
+          {loading ? (
+            <ProductGridSkeleton count={6} />
+          ) : error ? (
+            <ProductsError message={error} onRetry={refetch} />
+          ) : results.length === 0 ? (
             <motion.div
               key="vacio"
               initial={{ opacity: 0, y: 20 }}

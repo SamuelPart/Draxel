@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { FC } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
-import { getProduct } from '../data/products'
+import { useProducts } from '../hooks/useProducts'
 import { CATEGORY_LABELS } from '../types'
 import { useUIStore } from '../store/ui'
 import { useCartStore } from '../store/cart'
@@ -18,7 +18,8 @@ export const QuickView: FC = () => {
   const addItem = useCartStore((s) => s.addItem)
   const removeItem = useCartStore((s) => s.removeItem)
   const updateQty = useCartStore((s) => s.updateQty)
-  const product = getProduct(quickViewId ?? undefined)
+  const { products } = useProducts()
+const product = quickViewId ? products.find(p => p.id === quickViewId) : undefined
   const [img, setImg] = useState(0)
   const [talla, setTalla] = useState<string | null>(null)
   const [variante, setVariante] = useState<string | null>(null)
@@ -106,7 +107,7 @@ export const QuickView: FC = () => {
             <div className="flex flex-col gap-4 p-6 md:p-8">
               <div>
                 <p className="text-[11px] uppercase tracking-widest text-volt">
-                  {CATEGORY_LABELS[product.categoria]}
+                  {CATEGORY_LABELS[product.categoria] ?? product.categoria}
                 </p>
                 <h2 className="mt-1 font-display text-2xl font-bold text-white">{product.nombre}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-400">{product.descripcion}</p>

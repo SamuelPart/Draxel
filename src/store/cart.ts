@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import type { CartItem } from '../types'
-import { getProduct } from '../data/products'
+import { getProductFromCache } from '../hooks/useProducts'
 
 interface CartState {
   items: CartItem[]
@@ -48,6 +48,6 @@ export const useCartStore = create<CartState>((set) => ({
 
 // Selectores derivados (puros, para usar con useCartStore(s => s.items))
 export const cartSubtotal = (items: CartItem[]): number =>
-  items.reduce((acc, i) => acc + (getProduct(i.productId)?.precio ?? 0) * i.cantidad, 0)
+  items.reduce((acc, i) => acc + (getProductFromCache(i.productId)?.precio ?? 0) * i.cantidad, 0)
 
 export const cartCount = (items: CartItem[]): number => items.reduce((acc, i) => acc + i.cantidad, 0)

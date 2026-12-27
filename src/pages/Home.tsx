@@ -10,7 +10,9 @@ import { Reveal } from '../components/Reveal'
 import { ProductCard } from '../components/ProductCard'
 import { QuickView } from '../components/QuickView'
 import { useUIStore } from '../store/ui'
-import { PRODUCTS, CATEGORIES } from '../data/products'
+import { useProducts } from '../hooks/useProducts'
+import { ProductGridSkeleton, ProductsError } from '../components/ProductsState'
+import { CATEGORIES } from '../data/products'
 import { CATEGORY_LABELS } from '../types'
 import { Zap, Flame, Star, Headphones, Shirt, Footprints, Glasses, SquarePen } from 'lucide-react'
 
@@ -59,7 +61,8 @@ const CAT_ICONS: Record<string, ElementType> = {
 
 export const Home: FC = () => {
   const setQuickView = useUIStore((s) => s.setQuickView)
-  const drops = PRODUCTS.filter((p) => p.nuevo && p.disponible).slice(0, 4)
+  const { products, loading, error, refetch } = useProducts()
+  const drops = products.filter((p) => p.nuevo && p.disponible).slice(0, 4)
 
   /* ——— Hero: variantes A/B ——— */
   const heroPortalRef = useRef<HTMLDivElement>(null)
@@ -280,7 +283,7 @@ export const Home: FC = () => {
         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-4">
           {CATEGORIES.map((cat, i) => {
             const Icon = CAT_ICONS[cat.id] ?? SquarePen
-            const count = PRODUCTS.filter((p) => p.categoria === cat.id).length
+            const count = products.filter((p) => p.categoria === cat.id).length
             return (
               <Reveal key={cat.id} delay={i * 0.08}>
                 <Link
@@ -303,7 +306,7 @@ export const Home: FC = () => {
                       <h3 className="font-display text-lg font-bold text-white sm:text-2xl">{cat.nombre}</h3>
                       <p className="mt-1 text-xs text-zinc-400 sm:text-sm">{cat.descripcion}</p>
                       <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-acid md:opacity-0 md:transition md:group-hover:opacity-100">
-                        Explorar {count} productos
+                        Explorar {loading ? '…' : `${count} productos`}
                         <ArrowRight className="h-3.5 w-3.5" />
                       </p>
                     </div>
@@ -327,11 +330,28 @@ export const Home: FC = () => {
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-            {drops.map((p) => (
-              <ProductCard key={p.id} product={p} onQuickView={setQuickView} />
-            ))}
-          </div>
+          {loading ? (
+            <ProductGridSkeleton count={4} />
+          ) : error ? (
+            <ProductsError message={error} onRetry={refetch} />
+          ) : drops.length === 0 ? (
+            <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-line py-20 text-center">
+              <p className="font-display text-lg font-semibold text-white">Sin drops por ahora</p>
+              <p className="mt-1 text-sm text-zinc-400">Vuelve pronto o explora el catálogo completo.</p>
+              <Link
+                to="/tienda"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-acid px-5 py-2.5 text-sm font-bold text-ink transition hover:brightness-110"
+              >
+                Ver tienda <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+              {drops.map((p) => (
+                <ProductCard key={p.id} product={p} onQuickView={setQuickView} />
+              ))}
+            </div>
+          )}
 
           <Reveal className="mt-12 text-center">
             <Link

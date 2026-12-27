@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom'
 import { X, Minus, Plus, Trash2, ArrowRight, Truck, ShieldCheck, BadgePercent } from 'lucide-react'
 import { useUIStore } from '../store/ui'
 import { useCartStore, cartSubtotal, cartCount } from '../store/cart'
-import { getProduct } from '../data/products'
+import { getProductFromCache } from '../hooks/useProducts'
 import { formatPrice } from './ProductCard'
 
 export const FREE_SHIPPING_THRESHOLD = 200
@@ -103,7 +103,7 @@ export const CartDrawer: FC = () => {
                 <ul className="space-y-3">
                   <AnimatePresence initial={false}>
                     {items.map((i) => {
-                      const p = getProduct(i.productId)
+                      const p = getProductFromCache(i.productId)
                       if (!p) return null
                       const key = `${i.productId}__${i.talla ?? ''}__${i.variante ?? ''}`
                       return (

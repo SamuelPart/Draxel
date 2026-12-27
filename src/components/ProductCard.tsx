@@ -1,9 +1,10 @@
+import { useState } from 'react'
 import type { FC } from 'react'
-import { Heart, Eye, Plus } from 'lucide-react'
+import { Heart, Eye, Plus, Check } from 'lucide-react'
 import type { Product } from '../types'
 import { CATEGORY_LABELS } from '../types'
 import { useFavoritesStore } from '../store/favorites'
-import { useUIStore } from '../store/ui'
+import { useCartStore } from '../store/cart'
 
 export const formatPrice = (n: number) =>
   new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN', maximumFractionDigits: 0 }).format(n)
@@ -20,7 +21,17 @@ interface ProductCardProps {
 export const ProductCard: FC<ProductCardProps> = ({ product, onQuickView }) => {
   const isFav = useFavoritesStore((s) => s.ids.includes(product.id))
   const toggleFav = useFavoritesStore((s) => s.toggle)
-  const setQuickView = useUIStore((s) => s.setQuickView)
+  const addItem = useCartStore((s) => s.addItem)
+  const [added, setAdded] = useState(false)
+
+  const handleAdd = () => {
+    if (!product.disponible || added) return
+    addItem({ productId: product.id, talla: null, variante: null })
+    setAdded(true)
+    setTimeout(() => setAdded(false), 1500)
+  }
+
+  const secondImage = product.imagenes[1]
 
   return (
     <div className="group relative flex flex-col gap-2.5 rounded-2xl bg-[#15151a] p-2.5 sm:p-3.5">
@@ -30,8 +41,19 @@ export const ProductCard: FC<ProductCardProps> = ({ product, onQuickView }) => {
           src={product.imagenes[0]}
           alt={product.nombre}
           loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover"
+          className={`absolute inset-0 h-full w-full object-cover transition duration-300 ${
+            secondImage ? 'group-hover:opacity-0' : ''
+          } ${!product.disponible ? 'opacity-60 saturate-50' : ''}`}
         />
+        {secondImage && (
+          <img
+            src={secondImage}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-300 group-hover:opacity-100"
+          />
+        )}
 
         {/* Badges */}
         <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
@@ -45,7 +67,7 @@ export const ProductCard: FC<ProductCardProps> = ({ product, onQuickView }) => {
               Agotado
             </span>
           )}
-          {product.stock !== undefined && product.stock <= 5 && (
+          {product.disponible && product.stock !== undefined && product.stock <= 5 && (
             <span className="rounded-full bg-red-500/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white animate-pulse">
               ¡Casi agotado!
             </span>
@@ -70,11 +92,28 @@ export const ProductCard: FC<ProductCardProps> = ({ product, onQuickView }) => {
       <div className="flex gap-2">
         <button
           type="button"
-          onClick={() => setQuickView(product.id)}
-          aria-label="Añadir"
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-acid py-3 text-xs font-bold text-ink transition active:scale-95 sm:bg-white/90 sm:py-2.5 sm:text-sm sm:font-semibold sm:text-ink"
+          onClick={handleAdd}
+          disabled={!product.disponible || added}
+          aria-label={added ? 'Añadido al carrito' : 'Añadir al carrito'}
+          className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl py-3 text-xs font-bold transition sm:py-2.5 sm:text-sm sm:font-semibold ${
+            added
+              ? 'bg-volt text-ink active:scale-95'
+              : product.disponible
+                ? 'bg-acid text-ink active:scale-95 sm:bg-white/90 sm:text-ink'
+                : 'cursor-not-allowed bg-white/5 text-zinc-600 sm:bg-white/10'
+          }`}
         >
-          <Plus className="h-3.5 w-3.5" /> Añadir
+          {added ? (
+            <>
+              <Check className="h-3.5 w-3.5" /> Añadido
+            </>
+          ) : product.disponible ? (
+            <>
+              <Plus className="h-3.5 w-3.5" /> Añadir
+            </>
+          ) : (
+            'Agotado'
+          )}
         </button>
         <button
           type="button"

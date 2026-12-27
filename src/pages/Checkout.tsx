@@ -18,7 +18,7 @@ import {
 import { useCartStore, cartSubtotal, cartCount } from '../store/cart'
 import { useOrderStore } from '../store/orders'
 import { useAuthStore, authHeaders } from '../store/auth'
-import { getProduct } from '../data/products'
+import { getProductFromCache } from '../hooks/useProducts'
 import type { PaymentMethod } from '../types'
 import { PAYMENT_METHODS } from '../types'
 import { formatPrice } from '../components/ProductCard'
@@ -256,7 +256,7 @@ export const Checkout: FC = () => {
     const folio = `DRX-${new Date().getFullYear()}${String(Math.floor(100000 + Math.random() * 900000))}`
 
     const orderItems = items.map((i) => {
-      const p = getProduct(i.productId)
+      const p = getProductFromCache(i.productId)
       if (!p) return null
       return {
         productId: p.id,
@@ -347,7 +347,7 @@ export const Checkout: FC = () => {
     message += `📦 *Detalle del pedido:*\n`
 
     items.forEach((i, idx) => {
-      const p = getProduct(i.productId)
+      const p = getProductFromCache(i.productId)
       if (!p) return
       const variant = i.variante ? ` [${i.variante}]` : ''
       const talla = i.talla ? ` [Talla: ${i.talla}]` : ''
@@ -764,7 +764,7 @@ export const Checkout: FC = () => {
             <ul className="mt-5 space-y-3">
               <AnimatePresence initial={false}>
                 {items.map((i) => {
-                  const p = getProduct(i.productId)
+                  const p = getProductFromCache(i.productId)
                   if (!p) return null
                   return (
                     <motion.li
@@ -787,7 +787,7 @@ export const Checkout: FC = () => {
                         </p>
                       </div>
                       <span className="text-sm font-bold text-white">
-                        {formatPrice((getProduct(i.productId)?.precio ?? 0) * i.cantidad)}
+                        {formatPrice((getProductFromCache(i.productId)?.precio ?? 0) * i.cantidad)}
                       </span>
                     </motion.li>
                   )

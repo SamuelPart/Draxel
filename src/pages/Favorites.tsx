@@ -2,7 +2,7 @@ import type { FC } from 'react'
 import { Link } from 'react-router-dom'
 import { HeartCrack } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { PRODUCTS } from '../data/products'
+import { useProducts, ProductGridSkeleton, ProductsError } from '../hooks/useProducts'
 import { useFavoritesStore } from '../store/favorites'
 import { useUIStore } from '../store/ui'
 import { ProductCard } from '../components/ProductCard'
@@ -14,7 +14,32 @@ import { ProductCard } from '../components/ProductCard'
 export const Favorites: FC = () => {
   const ids = useFavoritesStore((s) => s.ids)
   const setQuickView = useUIStore((s) => s.setQuickView)
-  const favProducts = PRODUCTS.filter((p) => ids.includes(p.id))
+  const { products, loading, error, refetch } = useProducts()
+  const favProducts = products.filter((p) => ids.includes(p.id))
+
+  if (loading) {
+    return (
+      <section className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">
+        <div className="mb-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-volt">Tu colección</p>
+          <h1 className="mt-1 text-3xl font-bold md:text-4xl">Favoritos</h1>
+        </div>
+        <ProductGridSkeleton count={4} />
+      </section>
+    )
+  }
+
+  if (error) {
+    return (
+      <section className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">
+        <div className="mb-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-volt">Tu colección</p>
+          <h1 className="mt-1 text-3xl font-bold md:text-4xl">Favoritos</h1>
+        </div>
+        <ProductsError message={error} onRetry={refetch} />
+      </section>
+    )
+  }
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">

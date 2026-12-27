@@ -16,7 +16,7 @@ import {
   Heart,
   Box,
 } from 'lucide-react'
-import { PRODUCTS, getProduct } from '../data/products'
+import { useProducts } from '../hooks/useProducts'
 import { CATEGORY_LABELS } from '../types'
 import { useCartStore } from '../store/cart'
 import { useUIStore } from '../store/ui'
@@ -44,7 +44,8 @@ const RatingStars: FC<{ rating: number; reviews: number }> = ({ rating, reviews 
 
 export const ProductDetail: FC = () => {
   const { id } = useParams<{ id: string }>()
-  const product = getProduct(id)
+  const { products, loading, error, refetch } = useProducts()
+const product = products.find(p => p.id === id)
 
   const addItem = useCartStore((s) => s.addItem)
   const openCart = useUIStore((s) => s.openCart)
@@ -80,10 +81,57 @@ export const ProductDetail: FC = () => {
   const relacionados = useMemo(
     () =>
       product
-        ? PRODUCTS.filter((p) => p.categoria === product.categoria && p.id !== product.id).slice(0, 4)
+        ? products.filter((p) => p.categoria === product.categoria && p.id !== product.id).slice(0, 4)
         : [],
-    [product],
+    [product, products],
   )
+
+  // ——— Skeleton / error mientras la API responde ———
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-7xl px-5 pt-28">
+        <div className="grid gap-10 lg:grid-cols-2">
+          <div className="aspect-square animate-pulse rounded-2xl bg-card ring-1 ring-line" />
+          <div className="space-y-4 pt-2">
+            <div className="h-4 w-32 animate-pulse rounded bg-card" />
+            <div className="h-9 w-2/3 animate-pulse rounded bg-card" />
+            <div className="h-4 w-40 animate-pulse rounded bg-card" />
+            <div className="h-10 w-36 animate-pulse rounded bg-card" />
+            <div className="h-24 w-full animate-pulse rounded bg-card/60" />
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="mx-auto flex max-w-7xl flex-col items-center px-5 pb-24 pt-32 text-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-card ring-1 ring-line"
+        >
+          <Zap className="h-7 w-7 text-acid" />
+        </motion.div>
+        <h1 className="font-display text-3xl font-bold text-white">No pudimos cargar el producto</h1>
+        <p className="mt-2 max-w-md text-sm text-zinc-500">{error}</p>
+        <button
+          type="button"
+          onClick={refetch}
+          className="mt-8 rounded-xl bg-acid px-6 py-3 text-sm font-bold text-ink transition hover:opacity-90"
+        >
+          Reintentar
+        </button>
+        <Link
+          to="/tienda"
+          className="mt-4 text-xs text-zinc-500 underline underline-offset-4 transition hover:text-white"
+        >
+          Volver al catálogo
+        </Link>
+      </div>
+    )
+  }
 
   // ——— id desconocida → estado "no encontrado" ———
   if (!product) {
@@ -274,7 +322,7 @@ export const ProductDetail: FC = () => {
         </div>
         <div>
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-volt">
-            {CATEGORY_LABELS[product.categoria]}
+            {CATEGORY_LABELS[product.categoria] ?? product.categoria}
             {product.nuevo && <span className="text-acid">· Drop nuevo</span>}
           </div>
           <h1 className="mt-3 font-display text-4xl font-bold leading-tight text-white">
@@ -458,7 +506,7 @@ export const ProductDetail: FC = () => {
             <div>
               <p className="text-xs font-bold uppercase tracking-widest text-volt">Sigue el drop</p>
               <h2 className="mt-1 font-display text-3xl font-bold text-white">
-                Relacionados en {CATEGORY_LABELS[product.categoria].toLowerCase()}
+                Relacionados en {(CATEGORY_LABELS[product.categoria] ?? product.categoria).toLowerCase()}
               </h2>
             </div>
             <Link
