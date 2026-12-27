@@ -1,20 +1,23 @@
-import { useEffect } from 'react'
+import { useMemo, useEffect } from 'react'
 import type { FC } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { X, Minus, Plus, Trash2, ArrowRight, Truck, ShieldCheck, BadgePercent } from 'lucide-react'
+import { FREE_SHIPPING_THRESHOLD } from '../lib/config'
 import { useUIStore } from '../store/ui'
 import { useCartStore, cartSubtotal, cartCount } from '../store/cart'
 import { getProductFromCache } from '../hooks/useProducts'
+import { useProducts } from '../hooks/useProducts'
 import { formatPrice } from './ProductCard'
 
-export const FREE_SHIPPING_THRESHOLD = 200
 export const SHIPPING_FEE = 15
 
 export const CartDrawer: FC = () => {
   const open = useUIStore((s) => s.cartOpen)
   const closeCart = useUIStore((s) => s.closeCart)
+  const showToast = useUIStore((s) => s.showToast)
   const items = useCartStore((s) => s.items)
+  const addItem = useCartStore((s) => s.addItem)
   const updateQty = useCartStore((s) => s.updateQty)
   const removeItem = useCartStore((s) => s.removeItem)
 
@@ -24,6 +27,26 @@ export const CartDrawer: FC = () => {
   const shipping = items.length === 0 || freeShipping ? 0 : SHIPPING_FEE
   const discount = Math.round(subtotal * 0.05) // 5% por comprar
   const total = subtotal - discount + shipping
+
+  const { products } = useProducts()
+
+  // Categoría más frecuente en el carrito (por cantidad) para el upsell
+  const upsell = useMemo(() => {
+    const catCounts: Record<string, number> = {}
+    items.forEach((i) => {
+      const p = getProductFromCache(i.productId)
+      if (p) catCounts[p.categoria] = (catCounts[p.categoria] ?? 0) + i.cantidad
+    })
+    const topCat =
+      items.length > 0
+        ? Object.entries(catCounts).sort((a, b) => b[1] - a[1])[0]?.[0]
+        : undefined
+    const inCart = new Set(items.map((i) => i.productId))
+    const pool = items.length > 0
+      ? products.filter((p) => p.categoria === topCat && !inCart.has(p.id))
+      : products.filter((p) => p.nuevo && !inCart.has(p.id))
+    return pool.slice(0, 3)
+  }, [items, products])
 
   // Bloquea el scroll y cierra con Escape
   useEffect(() => {
@@ -74,6 +97,33 @@ export const CartDrawer: FC = () => {
                 <X className="h-5 w-5" />
               </button>
             </div>
+
+            {/* Free-shipping progress bar */}
+            {items.length > 0 && (
+              <div className="px-5 py-3">
+                <div className="flex items-center justify-between mb-1.5 text-xs font-semibold text-zinc-400">
+                  <span>
+                    {freeShipping ? '¡Envío gratis!' : `Envío gratis desde ${formatPrice(
+                      FREE_SHIPPING_THRESHOLD,
+                    )}`}
+                  </span>
+                  {!freeShipping && (
+                    <span className="text-acid">
+                      {formatPrice(Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal))} para completar
+                    </span>
+                  )}
+                </div>
+                <div className="h-2 overflow-hidden rounded-full bg-zinc-800">
+                  <motion.div
+                    className="h-full rounded-full transition-all duration-500 ease-out"
+                    style={{
+                      width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100)}%`,
+                      backgroundColor: freeShipping ? 'var(--color-acid)' : 'var(--color-volt)',
+                    }}
+                  />
+                </div>
+              </div>
+            )}
 
             {/* Items */}
             <div className="flex-1 overflow-y-auto px-5 py-4">
@@ -176,6 +226,47 @@ export const CartDrawer: FC = () => {
                 </ul>
               )}
             </div>
+
+            {/* Upsell */}
+            {upsell.length > 0 && items.length > 0 && (
+              <div className="border-t border-line px-5 py-4">
+                <p className="mb-2.5 text-[10px] uppercase tracking-widest text-zinc-500">
+                  Te podría interesar
+                </p>
+                <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-2">
+                  {upsell.map((p) => (
+                    <div
+                      key={p.id}
+                      className="shrink-0 w-48 flex flex-col gap-1.5 rounded-xl bg-card p-2 ring-1 ring-line"
+                    >
+                      <img
+                        src={p.imagenes[0]}
+                        alt={p.nombre}
+                        className="h-24 w-full rounded-lg object-cover bg-zinc-900"
+                      />
+                      <p className="line-clamp-1 text-[11px] font-semibold text-white">{p.nombre}</p>
+                      <div className="mt-auto flex items-baseline justify-between">
+                        <span className="font-display text-sm font-bold text-acid">
+                          {formatPrice(p.precio)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            addItem({ productId: p.id, talla: null, variante: null })
+                            showToast(`Añadido ${p.nombre} al carrito ✓`)
+                          }}
+                          className="grid h-7 w-7 place-items-center rounded-lg bg-acid text-ink hover:bg-white transition"
+                          aria-label={`Añadir ${p.nombre} al carrito`}
+                        >
+                          <Plus className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Resumen */}
             {items.length > 0 && (

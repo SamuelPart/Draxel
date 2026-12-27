@@ -10,10 +10,16 @@ import {
   CheckCircle
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { PageMeta } from '../components/PageMeta'
 
 export const Nosotros = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-ink to-zinc-950">
+      <PageMeta
+        title="Nosotros — DRAXEL"
+        description="Conoce a DRAXEL: streetwear premium con propósito, diseñado en Perú y producido con estándares globales."
+        path="/nosotros"
+      />
       {/* Hero Section */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-30" />

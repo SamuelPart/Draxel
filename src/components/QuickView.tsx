@@ -14,6 +14,7 @@ import { AddToCart } from './ui/prestige-add-to-cart'
 export const QuickView: FC = () => {
   const quickViewId = useUIStore((s) => s.quickViewId)
   const setQuickView = useUIStore((s) => s.setQuickView)
+  const showToast = useUIStore((s) => s.showToast)
   const items = useCartStore((s) => s.items)
   const addItem = useCartStore((s) => s.addItem)
   const removeItem = useCartStore((s) => s.removeItem)
@@ -50,6 +51,7 @@ const product = quickViewId ? products.find(p => p.id === quickViewId) : undefin
       removeItem(product.id, itemKey)
     } else if (next > currentQty) {
       addItem({ productId: product.id, talla: itemKey.talla, variante: itemKey.variante })
+      showToast(`Añadido ${product.nombre} al carrito ✓`)
     } else {
       updateQty(product.id, itemKey, next)
     }

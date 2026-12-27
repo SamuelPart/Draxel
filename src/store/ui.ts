@@ -7,6 +7,9 @@ interface UIState {
   openCart: () => void
   closeCart: () => void
   setQuickView: (id: string | null) => void
+  toast: string | null
+  showToast: (msg: string) => void
+  hideToast: () => void
 }
 
 export const useUIStore = create<UIState>((set) => ({
@@ -16,4 +19,7 @@ export const useUIStore = create<UIState>((set) => ({
   openCart: () => set({ cartOpen: true }),
   closeCart: () => set({ cartOpen: false }),
   setQuickView: (id) => set({ quickViewId: id }),
+  toast: null,
+  showToast: (msg) => set({ toast: msg }),
+  hideToast: () => set({ toast: null }),
 }))

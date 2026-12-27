@@ -8,6 +8,7 @@ import { useAuthStore } from '../store/auth'
 import { formatPrice } from '../components/ProductCard'
 import { ScanlineLoader } from '../components/ScanlineLoader'
 import { ADMIN_API_BASE } from '../lib/config'
+import { PageMeta } from '../components/PageMeta'
 
 export const MisPedidos: FC = () => {
   const orders = useOrderStore((s) => s.customerOrders())
@@ -88,6 +89,12 @@ export const MisPedidos: FC = () => {
 
   return (
     <div className="mx-auto max-w-5xl px-5 pb-24 pt-28 lg:pb-24">
+      <PageMeta
+        title="Mis pedidos — DRAXEL"
+        description="Consulta el estado de tus pedidos DRAXEL en tiempo real."
+        path="/mis-pedidos"
+        noindex
+      />
       <div className="flex items-center gap-3 mb-6">
         <button
           type="button"

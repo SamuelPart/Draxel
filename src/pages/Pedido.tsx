@@ -20,6 +20,7 @@ import { useAuthStore } from '../store/auth'
 import { formatPrice } from '../components/ProductCard'
 import { ScanlineLoader } from '../components/ScanlineLoader'
 import { ADMIN_API_BASE, WHATSAPP_NUMBER } from '../lib/config'
+import { PageMeta } from '../components/PageMeta'
 
 /** Etapas de la línea de tiempo tal como la ve el cliente (el estado `verificado` del
     backend se agrupa en "Pagado"). */
@@ -166,6 +167,12 @@ export const Pedido: FC = () => {
     const isNotFound = notFound && !localOrder
     return (
       <div className="mx-auto max-w-3xl px-5 pb-24 pt-28 lg:pb-24">
+        <PageMeta
+          title={`Seguimiento ${key} — DRAXEL`}
+          description="Seguimiento en vivo de tu pedido DRAXEL: línea de tiempo de pendiente a entregado."
+          path={`/pedido/${encodeURIComponent(key)}`}
+          noindex
+        />
         <div className="mb-6 flex items-center gap-3">
           <Link
             to="/mis-pedidos"
@@ -250,6 +257,12 @@ export const Pedido: FC = () => {
 
   return (
     <div className="mx-auto max-w-3xl px-5 pb-24 pt-28 lg:pb-24">
+      <PageMeta
+        title={`Seguimiento ${key} — DRAXEL`}
+        description="Seguimiento en vivo de tu pedido DRAXEL: línea de tiempo de pendiente a entregado."
+        path={`/pedido/${encodeURIComponent(key)}`}
+        noindex
+      />
       <div className="mb-6 flex items-center gap-3">
         <Link
           to="/mis-pedidos"

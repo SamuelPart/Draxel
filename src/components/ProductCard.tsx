@@ -138,7 +138,7 @@ export const ProductCard: FC<ProductCardProps> = ({ product, onQuickView }) => {
             {formatPrice(product.precio)}
           </p>
           <p className="text-[10px] text-zinc-500 sm:text-[11px]">
-            ★ {product.rating.toFixed(1)}
+            ★ {product.rating.toFixed(1)} ({product.reviews})
           </p>
         </div>
       </div>

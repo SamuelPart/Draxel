@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FC } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -10,6 +10,7 @@ import { useFiltersStore } from '../store/filters'
 import { ProductCard } from '../components/ProductCard'
 import { QuickView } from '../components/QuickView'
 import { GlitchText } from '../components/GlitchText'
+import { PageMeta } from '../components/PageMeta'
 import { FilterSheet } from '../components/mobile/FilterSheet'
 import { useUIStore } from '../store/ui'
 
@@ -236,10 +237,26 @@ export const Catalog: FC = () => {
     setCategoria,
     setPrecio,
     setOrden,
+    setBusqueda,
     reset,
   } = useFiltersStore()
   const setQuickView = useUIStore((s) => s.setQuickView)
   const { products, loading, error, refetch } = useProducts()
+
+  const searchQuery = (params.get('q') ?? '').trim()
+
+  // Sincroniza ?q= del URL (búsqueda del navbar) con el store de filtros.
+  // Solo actúa cuando `q` cambia (p. ej. al entrar con ?q= o al quitarlo):
+  // así no borra la búsqueda instantánea del sidebar al cambiar ?cat=.
+  const prevUrlQ = useRef('')
+  useEffect(() => {
+    const q = (params.get('q') ?? '').trim()
+    if (q !== prevUrlQ.current) {
+      prevUrlQ.current = q
+      setBusqueda(q)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params])
 
   const categories: { id: Category | 'todas'; nombre: string }[] = useMemo(() => {
     const found = new Map<Category, string>()
@@ -285,8 +302,18 @@ export const Catalog: FC = () => {
     filters.precioMin != null || filters.precioMax != null ||
     filters.soloDisponibles || filters.busqueda !== ''
 
+  const catalogTitle = searchQuery
+    ? `Resultados para «${searchQuery}» — DRAXEL`
+    : filters.categoria === 'todas'
+      ? 'Catálogo — DRAXEL'
+      : `${CATEGORY_LABELS[filters.categoria]} — Catálogo DRAXEL`
+  const catalogDesc = searchQuery
+    ? `${results.length} producto${results.length === 1 ? '' : 's'} para «${searchQuery}» en DRAXEL.`
+    : `Explora el catálogo de DRAXEL: gadgets, streetwear, sneakers y accesorios. ${products.length} drops disponibles.`
+
   return (
     <div className="mx-auto max-w-7xl px-5 pb-24 pt-28">
+      <PageMeta title={catalogTitle} description={catalogDesc} path={`/tienda${searchQuery ? `?q=${encodeURIComponent(searchQuery)}` : ''}`} />
       <AnimatePresence mode="wait">
         <motion.div
           key={filters.categoria}
@@ -302,6 +329,26 @@ export const Catalog: FC = () => {
               intensity="low"
             />
           </h1>
+          {searchQuery && (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <p className="text-sm text-zinc-400">
+                Resultados para <span className="font-bold text-white">«{searchQuery}»</span>{' '}
+                <span className="font-bold text-acid">({results.length})</span>
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  const next = new URLSearchParams(params)
+                  next.delete('q')
+                  setParams(next, { replace: true })
+                  setBusqueda('')
+                }}
+                className="flex items-center gap-1.5 text-xs font-bold text-zinc-400 transition hover:text-acid"
+              >
+                <X className="h-3.5 w-3.5" /> Limpiar búsqueda
+              </button>
+            </div>
+          )}
         </motion.div>
       </AnimatePresence>
 

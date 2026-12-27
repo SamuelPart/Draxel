@@ -6,6 +6,8 @@ const GLYPHS = '!<>-_\\/[]{}=+*^?#░▒▓█'
 /**
  * Efecto scramble: el texto "descifra" caracteres aleatorios hasta
  * revelar el destino. Dispara al entrar al viewport (o de inmediato).
+ * Cuando prefers-reduced-motion está activo, muestra el texto final
+ * directamente (sin descifrado animado).
  */
 export const ScrambleText: FC<{
   text: string
@@ -16,8 +18,21 @@ export const ScrambleText: FC<{
   const ref = useRef<HTMLSpanElement>(null)
   const [display, setDisplay] = useState(startInView ? text : '')
   const started = useRef(false)
+  const [reduceMotion, setReduceMotion] = useState(false)
 
   useEffect(() => {
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReduceMotion(mql.matches)
+    const onChange = () => setReduceMotion(mql.matches)
+    mql.addEventListener('change', onChange)
+    return () => mql.removeEventListener('change', onChange)
+  }, [])
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setDisplay(text)
+      return
+    }
     const run = () => {
       if (started.current) return
       started.current = true
@@ -66,7 +81,7 @@ export const ScrambleText: FC<{
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [text, startInView, durationMs])
+  }, [text, startInView, durationMs, reduceMotion])
 
   return (
     <span ref={ref} className={className} aria-label={text}>

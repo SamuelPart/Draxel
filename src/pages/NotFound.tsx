@@ -2,9 +2,15 @@ import type { FC } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Home, Store, Zap } from 'lucide-react'
+import { PageMeta } from '../components/PageMeta'
 
 export const NotFound: FC = () => (
   <div className="cyber-grid relative flex min-h-[70vh] items-center justify-center overflow-hidden px-5">
+    <PageMeta
+      title="Página no encontrada — DRAXEL"
+      description="Este drop no existe o ya se fue. Vuelve al inicio o explora el catálogo de DRAXEL."
+      noindex
+    />
     {/* Glow de fondo */}
     <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-acid/10 blur-[120px]" />
 

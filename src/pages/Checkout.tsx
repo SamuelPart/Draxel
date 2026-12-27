@@ -23,8 +23,9 @@ import type { PaymentMethod } from '../types'
 import { PAYMENT_METHODS } from '../types'
 import { formatPrice } from '../components/ProductCard'
 import DepotOrderButton from '../components/ui/depot-order-button'
-import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from '../components/CartDrawer'
-import { WHATSAPP_NUMBER, BCP_ACCOUNT, BCP_ACCOUNT_NAME, ADMIN_API_BASE } from '../lib/config'
+import { SHIPPING_FEE } from '../components/CartDrawer'
+import { FREE_SHIPPING_THRESHOLD, WHATSAPP_NUMBER, BCP_ACCOUNT, BCP_ACCOUNT_NAME, ADMIN_API_BASE } from '../lib/config'
+import { PageMeta } from '../components/PageMeta'
 
 /** Icono Oficial de WhatsApp en SVG */
 export const WhatsAppIcon: FC<{ className?: string }> = ({ className = 'h-5 w-5' }) => (
@@ -173,6 +174,7 @@ export const Checkout: FC = () => {
   const [form, setForm] = useState<FormData>(EMPTY_FORM)
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({})
   const [processing, setProcessing] = useState(false)
+  const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false)
 
   /* ——— Cuenta opcional al momento de pedir ——— */
   const authUser = useAuthStore((s) => s.user)
@@ -218,8 +220,15 @@ export const Checkout: FC = () => {
       yapePlin: true,
       transferencia: true,
     })
-    if (Object.keys(errors).length > 0 || count === 0) {
+    const validationErrors = validate(form)
+    if (Object.keys(validationErrors).length > 0 || count === 0) {
       submitStarted.current = false
+      // Focalizar el primer input con error
+      const firstErrorField = Object.keys(validationErrors)[0]
+      if (firstErrorField) {
+        const el = document.querySelector<HTMLElement>(`[name="${firstErrorField}"]`)
+        if (el) el.focus()
+      }
       return
     }
     /* ——— Cuenta opcional: registro rápido con los datos del formulario ———
@@ -408,6 +417,12 @@ export const Checkout: FC = () => {
   if (count === 0) {
     return (
       <div className="mx-auto flex max-w-7xl flex-col items-center px-5 pb-24 pt-32 text-center">
+        <PageMeta
+          title="Checkout Directo — DRAXEL"
+          description="Finaliza tu compra en DRAXEL: completa tus datos, elige tu método de pago (Yape, Plin o transferencia) y envía tu pedido por WhatsApp."
+          path="/checkout"
+          noindex
+        />
         <motion.div
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -430,6 +445,12 @@ export const Checkout: FC = () => {
   // ——— Formulario de checkout ———
   return (
     <div className="mx-auto max-w-6xl px-5 pb-36 pt-28 lg:pb-24">
+      <PageMeta
+        title="Checkout Directo — DRAXEL"
+        description="Finaliza tu compra en DRAXEL: completa tus datos, elige tu método de pago (Yape, Plin o transferencia) y envía tu pedido por WhatsApp."
+        path="/checkout"
+        noindex
+      />
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
@@ -442,6 +463,19 @@ export const Checkout: FC = () => {
             <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> Pedido Verificado
           </span>
         </h1>
+
+        {/* Pasos */}
+        <div className="mt-8 flex items-center gap-2 overflow-x-auto pb-2 sm:gap-4">
+          {['Datos', 'Pago', 'Revisar'].map((step, i) => (
+            <div key={step} className="flex flex-shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-widest sm:text-xs">
+              <span className={`flex h-6 w-6 items-center justify-center rounded-full ${i === 0 ? 'bg-acid text-ink' : 'bg-zinc-800 text-zinc-500'}`}>
+                {i + 1}
+              </span>
+              <span className={i === 0 ? 'text-white' : 'text-zinc-600'}>{step}</span>
+              {i < 2 && <div className="h-px w-6 bg-zinc-800" />}
+            </div>
+          ))}
+        </div>
       </motion.div>
 
       <form onSubmit={onSubmit} noValidate id="checkout-form" className="mt-8 grid gap-8 lg:grid-cols-[1fr_380px]">
@@ -463,6 +497,7 @@ export const Checkout: FC = () => {
                     value={form.nombre}
                     onChange={set('nombre')}
                     onBlur={blur('nombre')}
+                    name="nombre"
                     placeholder="Alex Rivera Gómez"
                     className={`${inputCls(isInvalid('nombre'))} pl-10`}
                   />
@@ -481,6 +516,7 @@ export const Checkout: FC = () => {
                     value={form.dni}
                     onChange={set('dni')}
                     onBlur={blur('dni')}
+                    name="dni"
                     placeholder="74581234"
                     className={`${inputCls(isInvalid('dni'))} pl-10`}
                   />
@@ -497,6 +533,7 @@ export const Checkout: FC = () => {
                     value={form.telefono}
                     onChange={set('telefono')}
                     onBlur={blur('telefono')}
+                    name="telefono"
                     placeholder="999 888 777"
                     className={`${inputCls(isInvalid('telefono'))} pl-10`}
                   />
@@ -513,6 +550,7 @@ export const Checkout: FC = () => {
                     value={form.email}
                     onChange={set('email')}
                     onBlur={blur('email')}
+                    name="email"
                     placeholder="alex@draxel.pe"
                     className={`${inputCls(isInvalid('email'))} pl-10`}
                   />
@@ -524,6 +562,7 @@ export const Checkout: FC = () => {
                   value={form.direccion}
                   onChange={set('direccion')}
                   onBlur={blur('direccion')}
+                  name="direccion"
                   placeholder="Av. La Mar 1024, Dpto 501"
                   className={inputCls(isInvalid('direccion'))}
                 />
@@ -534,6 +573,7 @@ export const Checkout: FC = () => {
                   value={form.distrito}
                   onChange={set('distrito')}
                   onBlur={blur('distrito')}
+                  name="distrito"
                   placeholder="Miraflores"
                   className={inputCls(isInvalid('distrito'))}
                 />
@@ -544,6 +584,7 @@ export const Checkout: FC = () => {
                   value={form.ciudad}
                   onChange={set('ciudad')}
                   onBlur={blur('ciudad')}
+                  name="ciudad"
                   className={inputCls(isInvalid('ciudad'))}
                 />
               </Field>
@@ -711,6 +752,7 @@ export const Checkout: FC = () => {
                       value={form.yapePlin}
                       onChange={set('yapePlin')}
                       onBlur={blur('yapePlin')}
+                      name="yapePlin"
                       placeholder="999 888 777"
                       className={inputCls(isInvalid('yapePlin'))}
                     />
@@ -744,6 +786,7 @@ export const Checkout: FC = () => {
                       value={form.transferencia}
                       onChange={set('transferencia')}
                       onBlur={blur('transferencia')}
+                      name="transferencia"
                       placeholder="Ej. 482910 o Transferencia BCP"
                       className={inputCls(isInvalid('transferencia'))}
                     />
@@ -885,6 +928,87 @@ export const Checkout: FC = () => {
           </div>
         </aside>
       </form>
+
+      {/* Resumen colapsable (solo móvil) */}
+      <div className="lg:hidden mt-8">
+        <button
+          onClick={() => setMobileSummaryOpen((o) => !o)}
+          className="flex items-center justify-between w-full px-5 py-4 rounded-2xl bg-panel ring-1 ring-line"
+        >
+          <div className="flex items-center gap-2">
+            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-acid text-ink text-xs font-black">
+              📦
+            </div>
+            <span className="font-display font-bold text-white">Resumen del pedido</span>
+          </div>
+          <ChevronLeft className={`h-4 w-4 shrink-0 transition-transform ${mobileSummaryOpen ? 'rotate-180' : ''}`} />
+        </button>
+        <AnimatePresence>
+          {mobileSummaryOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="mt-4 overflow-hidden rounded-2xl bg-card p-5 ring-1 ring-line"
+            >
+              <ul className="space-y-3 mb-5">
+                {items.map((i) => {
+                  const p = getProductFromCache(i.productId)
+                  if (!p) return null
+                  return (
+                    <motion.li
+                      key={`${i.productId}__${i.talla ?? ''}__${i.variante ?? ''}`}
+                      layout
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="flex items-center gap-3"
+                    >
+                      <img
+                        src={p.imagenes[0]}
+                        alt={p.nombre}
+                        className="h-12 w-12 shrink-0 rounded-lg object-cover ring-1 ring-line"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-medium text-white">{p.nombre}</p>
+                        <p className="truncate text-xs text-zinc-500">
+                          {[i.variante, i.talla].filter(Boolean).join(' · ')} · CANT {i.cantidad}
+                        </p>
+                      </div>
+                      <span className="text-sm font-bold text-white">
+                        {formatPrice((getProductFromCache(i.productId)?.precio ?? 0) * i.cantidad)}
+                      </span>
+                    </motion.li>
+                  )
+                })}
+              </ul>
+              <div className="space-y-2">
+                <div className="flex justify-between text-zinc-400 text-sm">
+                  <span>Subtotal</span>
+                  <span className="text-white">{formatPrice(subtotal)}</span>
+                </div>
+                <div className="flex justify-between text-zinc-400 text-sm">
+                  <span>Envío</span>
+                  {shipping === 0 ? (
+                    <span className="font-bold text-acid">Gratis</span>
+                  ) : (
+                    <span className="text-white">{formatPrice(shipping)}</span>
+                  )}
+                </div>
+                {subtotal < FREE_SHIPPING_THRESHOLD && (
+                  <p className="text-xs text-zinc-500">
+                    Te faltan {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} para envío gratis
+                  </p>
+                )}
+                <div className="flex items-baseline justify-between border-t border-line pt-4 mt-2">
+                  <span className="font-display font-bold text-white">Total</span>
+                  <span className="font-display text-xl font-bold text-acid">{formatPrice(total)}</span>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       {/* CTA fijo inferior (solo móvil) */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 glass lg:hidden">

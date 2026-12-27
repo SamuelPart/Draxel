@@ -2,11 +2,13 @@ import { useEffect } from 'react'
 import type { FC } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
+import { HelmetProvider } from 'react-helmet-async'
 import { useAuthStore } from './store/auth'
 import { Navbar } from './components/Navbar'
 import { Footer } from './components/Footer'
 import { WhatsAppButton } from './components/WhatsAppButton'
 import { CartDrawer } from './components/CartDrawer'
+import { Toaster } from './components/Toaster'
 import { Home } from './pages/Home'
 import { Catalog } from './pages/Catalog'
 import { ProductDetail } from './pages/ProductDetail'
@@ -86,8 +88,9 @@ const SessionGuard: FC = () => {
 }
 
 export const App: FC = () => (
-  <BrowserRouter>
-    <ScrollToTop />
+  <HelmetProvider>
+    <BrowserRouter>
+      <ScrollToTop />
     <SessionGuard />
     <div className="min-h-screen bg-ink text-white">
       <Navbar />
@@ -115,8 +118,10 @@ export const App: FC = () => (
       <PwaInstall />
       {/* Capas globales: drawer del carrito (lo abren Navbar y las páginas) */}
       <CartDrawer />
-    </div>
-  </BrowserRouter>
+      <Toaster />
+      </div>
+    </BrowserRouter>
+  </HelmetProvider>
 )
 
 export default App

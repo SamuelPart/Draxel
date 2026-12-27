@@ -22,6 +22,15 @@ export const GlitchText: FC<{
   const ref = useRef<HTMLSpanElement>(null)
   const [isGlitching, setIsGlitching] = useState(false)
   const [displayText, setDisplayText] = useState(text)
+  const [reduceMotion, setReduceMotion] = useState(false)
+
+  useEffect(() => {
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReduceMotion(mql.matches)
+    const onChange = () => setReduceMotion(mql.matches)
+    mql.addEventListener('change', onChange)
+    return () => mql.removeEventListener('change', onChange)
+  }, [])
 
   const GLITCH_OFFSETS = {
     low: { x: [0, -2, 2], y: [0, -1, 1] },
@@ -45,6 +54,10 @@ export const GlitchText: FC<{
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
+          if (reduceMotion) {
+            observer.disconnect()
+            return
+          }
           // Pequeño delay antes de aplicar el glitch
           setTimeout(() => {
             setIsGlitching(true)

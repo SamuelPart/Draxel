@@ -6,6 +6,7 @@ import { useProducts, ProductGridSkeleton, ProductsError } from '../hooks/usePro
 import { useFavoritesStore } from '../store/favorites'
 import { useUIStore } from '../store/ui'
 import { ProductCard } from '../components/ProductCard'
+import { PageMeta } from '../components/PageMeta'
 
 /**
  * Vista de favoritos: grid de 2 columnas (estilo app) en móvil y 4 en escritorio.
@@ -20,6 +21,12 @@ export const Favorites: FC = () => {
   if (loading) {
     return (
       <section className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">
+        <PageMeta
+          title="Favoritos — DRAXEL"
+          description="Tu colección de prendas DRAXEL favoritas."
+          path="/favoritos"
+          noindex
+        />
         <div className="mb-6">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-volt">Tu colección</p>
           <h1 className="mt-1 text-3xl font-bold md:text-4xl">Favoritos</h1>
@@ -32,6 +39,12 @@ export const Favorites: FC = () => {
   if (error) {
     return (
       <section className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">
+        <PageMeta
+          title="Favoritos — DRAXEL"
+          description="Tu colección de prendas DRAXEL favoritas."
+          path="/favoritos"
+          noindex
+        />
         <div className="mb-6">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-volt">Tu colección</p>
           <h1 className="mt-1 text-3xl font-bold md:text-4xl">Favoritos</h1>
@@ -43,6 +56,12 @@ export const Favorites: FC = () => {
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-10 md:px-6 md:py-14">
+      <PageMeta
+        title="Favoritos — DRAXEL"
+        description="Tu colección de prendas DRAXEL favoritas."
+        path="/favoritos"
+        noindex
+      />
       <div className="mb-6 flex items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-volt">Tu colección</p>

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://draxel-kappa.vercel.app/sitemap.xml
+
+Disallow: /admin
+Disallow: /checkout
+Disallow: /cuenta

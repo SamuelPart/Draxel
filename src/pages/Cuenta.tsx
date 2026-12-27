@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import { useAuthStore } from '../store/auth'
 import { ADMIN_API_BASE } from '../lib/config'
+import { PageMeta } from '../components/PageMeta'
 
 type Tab = 'login' | 'registro' | 'recuperar'
 
@@ -146,6 +147,12 @@ export const Cuenta: FC = () => {
   if (user) {
     return (
       <div className="mx-auto max-w-3xl px-5 pb-24 pt-28 lg:pb-24">
+        <PageMeta
+          title="Mi cuenta — DRAXEL"
+          description="Gestiona tu cuenta DRAXEL: inicia sesión, crea una o cambia tu contraseña."
+          path="/cuenta"
+          noindex
+        />
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -292,6 +299,12 @@ export const Cuenta: FC = () => {
   // --- Vista: sin sesión (login / registro) ---
   return (
     <div className="mx-auto max-w-md px-5 pb-24 pt-28 lg:pb-24">
+      <PageMeta
+        title="Mi cuenta — DRAXEL"
+        description="Gestiona tu cuenta DRAXEL: inicia sesión, crea una o cambia tu contraseña."
+        path="/cuenta"
+        noindex
+      />
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}

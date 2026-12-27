@@ -4,6 +4,9 @@ import type { FC } from 'react'
 /**
  * ScanlineLoader: una barra de progreso con una animación de escaneo
  * (línea horizontal que sube y baja) estilo interfaz de ciencia ficción.
+ * El ancho de la barra es estado esencial (no se gatea); solo los
+ * barridos decorativos (scanline/indeterminate) se desactivan con
+ * prefers-reduced-motion.
  */
 export const ScanlineLoader: FC<{
   progress?: number // 0-100
@@ -19,6 +22,15 @@ export const ScanlineLoader: FC<{
   isIndeterminate = false,
 }) => {
   const [dots, setDots] = useState('')
+  const [reduceMotion, setReduceMotion] = useState(false)
+
+  useEffect(() => {
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)')
+    setReduceMotion(mql.matches)
+    const onChange = () => setReduceMotion(mql.matches)
+    mql.addEventListener('change', onChange)
+    return () => mql.removeEventListener('change', onChange)
+  }, [])
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -70,12 +82,16 @@ export const ScanlineLoader: FC<{
         <div
           className={`absolute inset-y-0 left-0 transition-all duration-300 ease-out ${
             colorClasses[color]
-          } ${isIndeterminate ? 'animate-[indeterminate_1.5s_infinite_ease-in-out]' : ''}`}
+          } ${isIndeterminate && !reduceMotion ? 'animate-[indeterminate_1.5s_infinite_ease-in-out]' : ''}`}
           style={{ width: isIndeterminate ? '30%' : `${progress}%` }}
         >
           {/* Efecto de scanline (línea horizontal que se mueve) */}
           <div className="absolute inset-0 z-10 opacity-30">
-            <div className="h-full w-full bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.4)_50%,transparent_100%)] animate-[scanline_1s_linear_infinite]" />
+            <div
+              className={`h-full w-full bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.4)_50%,transparent_100%)] ${
+                !reduceMotion ? 'animate-[scanline_1s_linear_infinite]' : ''
+              }`}
+            />
           </div>
         </div>
 

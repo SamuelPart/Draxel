@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
-import type { FC } from 'react'
+import type { FC, FormEvent } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion'
 import { ShoppingCart, Search, Menu, X, Zap, ChevronRight, User } from 'lucide-react'
@@ -21,6 +21,27 @@ export const Navbar: FC = () => {
   const accountUser = useAuthStore((s) => s.user)
   const [scrolled, setScrolled] = useState(false)
   const [mobile, setMobile] = useState(false)
+  const [desktopQuery, setDesktopQuery] = useState('')
+  const [mobileQuery, setMobileQuery] = useState('')
+
+  // Búsqueda del navbar: entra → /tienda?q=<término>; vacío → /tienda
+  const goSearch = (query: string) => {
+    const q = query.trim()
+    navigate(q ? `/tienda?q=${encodeURIComponent(q)}` : '/tienda')
+  }
+
+  const onDesktopSearch = (e: FormEvent) => {
+    e.preventDefault()
+    goSearch(desktopQuery)
+    setDesktopQuery('')
+  }
+
+  const onMobileSearch = (e: FormEvent) => {
+    e.preventDefault()
+    goSearch(mobileQuery)
+    setMobileQuery('')
+    setMobile(false)
+  }
 
   // Bounce del carrito cuando cambia el total de artículos
   const cartCountTotal = cartCount(items)
@@ -80,12 +101,21 @@ export const Navbar: FC = () => {
               )}
             </NavLink>
           ))}
-          <Link
-            to="/tienda"
-            className="flex items-center gap-2 text-sm font-medium text-zinc-400 transition hover:text-white"
+          <form
+            onSubmit={onDesktopSearch}
+            role="search"
+            className="flex items-center gap-2 rounded-xl px-3 py-1.5 ring-1 ring-white/15 transition focus-within:ring-acid/40"
           >
-            <Search className="h-4 w-4" /> Buscar
-          </Link>
+            <Search className="h-4 w-4 shrink-0 text-zinc-400" />
+            <input
+              type="search"
+              value={desktopQuery}
+              onChange={(e) => setDesktopQuery(e.target.value)}
+              placeholder="Buscar drops…"
+              aria-label="Buscar en el catálogo"
+              className="w-36 bg-transparent text-sm text-zinc-400 outline-none transition placeholder:text-zinc-500 focus:text-white"
+            />
+          </form>
           {/* Enlace a la cuenta: con sesión muestra el nombre; sin sesión, "Ingresar" */}
           <Link
             to="/cuenta"
@@ -175,13 +205,19 @@ export const Navbar: FC = () => {
                   )}
                 </NavLink>
               ))}
-              <NavLink
-                to="/tienda"
-                onClick={() => setMobile(false)}
-                className="flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold text-zinc-300 transition active:bg-white/10"
-              >
-                Buscar <ChevronRight className="h-4 w-4 text-zinc-600" />
-              </NavLink>
+              <form onSubmit={onMobileSearch} role="search" className="px-4 py-2.5">
+                <div className="flex items-center gap-2.5 rounded-xl bg-card px-3.5 py-3.5 ring-1 ring-line focus-within:ring-volt">
+                  <Search className="h-4 w-4 shrink-0 text-zinc-500" />
+                  <input
+                    type="search"
+                    value={mobileQuery}
+                    onChange={(e) => setMobileQuery(e.target.value)}
+                    placeholder="Buscar drops…"
+                    aria-label="Buscar en el catálogo"
+                    className="w-full bg-transparent text-base font-semibold text-white outline-none placeholder:text-zinc-600"
+                  />
+                </div>
+              </form>
               <NavLink
                 to="/cuenta"
                 onClick={() => setMobile(false)}

@@ -23,6 +23,7 @@ import { useUIStore } from '../store/ui'
 import { useFavoritesStore } from '../store/favorites'
 import { ProductCard, formatPrice } from '../components/ProductCard'
 import { QuickView } from '../components/QuickView'
+import { PageMeta } from '../components/PageMeta'
 import { Reveal } from '../components/Reveal'
 
 /** Barra de rating (5 estrellas, llena/partial). */
@@ -137,6 +138,7 @@ const product = products.find(p => p.id === id)
   if (!product) {
     return (
       <div className="mx-auto flex max-w-7xl flex-col items-center px-5 pb-24 pt-32 text-center">
+        <PageMeta title="Producto no encontrado — DRAXEL" description="Este drop ya voló o el link está roto." path="/producto/no-encontrado" noindex />
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -164,8 +166,38 @@ const product = products.find(p => p.id === id)
     addedTimer.current = setTimeout(() => openCart(), 850)
   }
 
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.nombre,
+    description: product.descripcion,
+    image: ['https://draxel-kappa.vercel.app' + product.imagenes[0]],
+    offers: {
+      '@type': 'Offer',
+      price: product.precio,
+      priceCurrency: 'PEN',
+      availability: product.disponible
+        ? product.stock != null && product.stock === 0
+          ? 'https://schema.org/OutOfStock'
+          : 'https://schema.org/InStock'
+        : 'https://schema.org/OutOfStock',
+      url: `https://draxel-kappa.vercel.app/producto/${product.id}`,
+    },
+    aggregateRating:
+      product.reviews > 0
+        ? { '@type': 'AggregateRating', ratingValue: product.rating, reviewCount: product.reviews }
+        : undefined,
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-5 pb-[9.5rem] pt-28 md:pb-24">
+      <PageMeta
+        title={`${product.nombre} — DRAXEL`}
+        description={product.descripcion}
+        path={`/producto/${product.id}`}
+        image={`https://draxel-kappa.vercel.app${product.imagenes[0]}`}
+        jsonLd={productJsonLd}
+      />
       {/* Breadcrumb */}
       <div className="flex items-center gap-1.5 text-xs text-zinc-500">
         <Link to="/" className="transition hover:text-white">Inicio</Link>

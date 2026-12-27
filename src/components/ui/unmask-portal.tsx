@@ -2124,6 +2124,8 @@ function UnmaskPortal({
             aria-hidden='true'
             crossOrigin='anonymous'
             draggable={false}
+            loading="eager"
+            fetchPriority="high"
             className='pointer-events-none absolute inset-0 size-full object-contain'
             style={fade}
           />

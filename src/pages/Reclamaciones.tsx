@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { BookOpen, ShieldCheck, Send, CheckCircle, AlertTriangle, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { PageMeta } from '../components/PageMeta'
 import { ADMIN_API_BASE, WHATSAPP_NUMBER } from '../lib/config'
 
 type ClaimDraft = {
@@ -130,6 +131,11 @@ export const Reclamaciones: FC = () => {
 
   return (
     <div className="min-h-screen bg-ink pt-24 pb-16 px-5">
+      <PageMeta
+        title="Libro de Reclamaciones — DRAXEL"
+        description="Libro de Reclamaciones de DRAXEL: registra tu reclamo, sugerencia o consulta y recibe respuesta en 24 horas hábiles."
+        path="/reclamaciones"
+      />
       <div className="mx-auto max-w-3xl">
         {/* Encabezado */}
         <motion.div

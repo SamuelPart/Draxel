@@ -12,6 +12,7 @@ import { QuickView } from '../components/QuickView'
 import { useUIStore } from '../store/ui'
 import { useProducts } from '../hooks/useProducts'
 import { ProductGridSkeleton, ProductsError } from '../components/ProductsState'
+import { PageMeta } from '../components/PageMeta'
 import { CATEGORIES } from '../data/products'
 import { CATEGORY_LABELS } from '../types'
 import { Zap, Flame, Star, Headphones, Shirt, Footprints, Glasses, SquarePen } from 'lucide-react'
@@ -118,6 +119,12 @@ export const Home: FC = () => {
 
   return (
     <div className="pt-0">
+      <PageMeta
+        title="DRAXEL — Tech · Street · Sneakers"
+        description="DRAXEL — tienda de gadgets tecnológicos, streetwear, sneakers y accesorios. Drops de alto impacto con envío a todo el Perú."
+        path="/"
+        image="https://draxel-kappa.vercel.app/images/reveal.jpg"
+      />
       {/* ——— HERO: portal robot → humano full-bleed (filo a filo) ——— */}
       <section className="relative h-[640px] w-full overflow-hidden md:h-[760px]">
         {/* UnmaskPortal: el robot (máscara) se agrieta bajo el cursor y revela al humano */}
