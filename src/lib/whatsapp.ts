@@ -1,0 +1,33 @@
+import { CATEGORY_LABELS, type Product } from '../types'
+import { WHATSAPP_NUMBER } from './config'
+import { formatPEN } from './utils'
+
+export interface ConsultSelection {
+  talla: string | null
+  color: string | null
+  variante: string | null
+}
+
+/** Mensaje de consulta: producto, categoría, precio y la combinación elegida. */
+export function buildConsultMessage(product: Product, sel: ConsultSelection): string {
+  const detalles = [
+    sel.talla && `Talla ${sel.talla}`,
+    sel.color && `Color ${sel.color}`,
+    sel.variante && sel.variante,
+  ].filter(Boolean)
+  return [
+    'Hola DRAXEL, quisiera consultar por este producto:',
+    '',
+    `• ${product.nombre}`,
+    `  Categoría: ${CATEGORY_LABELS[product.categoria]}`,
+    `  Precio: ${formatPEN(product.precio)}`,
+    detalles.length ? `  Selección: ${detalles.join(' · ')}` : null,
+    '',
+    '¿Me confirman disponibilidad y envío?',
+  ]
+    .filter((l): l is string => l !== null)
+    .join('\n')
+}
+
+export const whatsappUrl = (message: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
