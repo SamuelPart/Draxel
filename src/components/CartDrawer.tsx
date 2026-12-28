@@ -66,7 +66,7 @@ export const CartDrawer: FC = () => {
         <>
           {/* Backdrop */}
           <motion.div
-            className="fixed inset-0 z-50 bg-ink/70 backdrop-blur-sm"
+            className="fixed inset-0 z-50 bg-paper/70 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -85,14 +85,14 @@ export const CartDrawer: FC = () => {
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-line px-5 py-4">
-              <h2 className="font-display text-lg font-bold text-white">
-                Carrito <span className="text-acid">({count})</span>
+              <h2 className="font-display text-lg font-bold text-ink">
+                Carrito <span className="text-accent">({count})</span>
               </h2>
               <button
                 type="button"
                 onClick={closeCart}
                 aria-label="Cerrar carrito"
-                className="grid h-9 w-9 place-items-center rounded-lg text-zinc-400 transition hover:bg-white/10 hover:text-white"
+                className="grid h-9 w-9 place-items-center rounded-lg text-stone-600 transition hover:bg-accent-soft hover:text-ink"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -101,24 +101,24 @@ export const CartDrawer: FC = () => {
             {/* Free-shipping progress bar */}
             {items.length > 0 && (
               <div className="px-5 py-3">
-                <div className="flex items-center justify-between mb-1.5 text-xs font-semibold text-zinc-400">
+                <div className="flex items-center justify-between mb-1.5 text-xs font-semibold text-stone-600">
                   <span>
                     {freeShipping ? '¡Envío gratis!' : `Envío gratis desde ${formatPrice(
                       FREE_SHIPPING_THRESHOLD,
                     )}`}
                   </span>
                   {!freeShipping && (
-                    <span className="text-acid">
+                    <span className="text-accent">
                       {formatPrice(Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal))} para completar
                     </span>
                   )}
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-zinc-800">
+                <div className="h-2 overflow-hidden rounded-full bg-stone-200">
                   <motion.div
                     className="h-full rounded-full transition-all duration-500 ease-out"
                     style={{
                       width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100)}%`,
-                      backgroundColor: freeShipping ? 'var(--color-acid)' : 'var(--color-volt)',
+                      backgroundColor: freeShipping ? 'var(--color-accent)' : 'var(--color-accent)',
                     }}
                   />
                 </div>
@@ -135,16 +135,16 @@ export const CartDrawer: FC = () => {
                     transition={{ type: 'spring', stiffness: 300 }}
                     className="grid h-16 w-16 place-items-center rounded-full bg-card ring-1 ring-line"
                   >
-                    <Trash2 className="h-6 w-6 text-zinc-500" />
+                    <Trash2 className="h-6 w-6 text-stone-500" />
                   </motion.span>
-                  <p className="font-display text-base font-semibold text-white">Tu carrito está vacío</p>
-                  <p className="max-w-[220px] text-sm text-zinc-500">
-                    Agrega drops desde la tienda y aparecen aquí.
+                  <p className="font-display text-base font-semibold text-ink">Tu carrito está vacío</p>
+                  <p className="max-w-[220px] text-sm text-stone-500">
+                    Agrega piezas desde la tienda y aparecen aquí.
                   </p>
                   <Link
                     to="/tienda"
                     onClick={closeCart}
-                    className="mt-2 rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-acid"
+                    className="mt-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-bold text-paper transition hover:bg-accent"
                   >
                     Ver tienda
                   </Link>
@@ -174,9 +174,9 @@ export const CartDrawer: FC = () => {
                           <div className="flex flex-1 flex-col">
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <p className="text-sm font-semibold text-white">{p.nombre}</p>
+                                <p className="text-sm font-semibold text-ink">{p.nombre}</p>
                                 {(i.talla || i.variante) && (
-                                  <p className="text-xs text-zinc-500">
+                                  <p className="text-xs text-stone-500">
                                     {[i.variante, i.talla].filter(Boolean).join(' · ')}
                                   </p>
                                 )}
@@ -185,36 +185,36 @@ export const CartDrawer: FC = () => {
                                 type="button"
                                 onClick={() => removeItem(i.productId, { talla: i.talla, variante: i.variante })}
                                 aria-label="Eliminar"
-                                className="text-zinc-500 transition hover:text-acid"
+                                className="text-stone-500 transition hover:text-accent"
                               >
                                 <Trash2 className="h-4 w-4" />
                               </button>
                             </div>
                             <div className="mt-auto flex items-center justify-between pt-2">
-                              <div className="flex items-center gap-1 rounded-lg bg-ink ring-1 ring-line">
+                              <div className="flex items-center gap-1 rounded-lg bg-paper ring-1 ring-line">
                                 <button
                                   type="button"
                                   onClick={() =>
                                     updateQty(i.productId, { talla: i.talla, variante: i.variante }, i.cantidad - 1)
                                   }
                                   aria-label="Menos"
-                                  className="grid h-7 w-7 place-items-center rounded-l-lg transition hover:bg-white/10"
+                                  className="grid h-7 w-7 place-items-center rounded-l-lg transition hover:bg-accent-soft"
                                 >
                                   <Minus className="h-3.5 w-3.5" />
                                 </button>
-                                <span className="w-6 text-center text-xs font-bold text-white">{i.cantidad}</span>
+                                <span className="w-6 text-center text-xs font-bold text-ink">{i.cantidad}</span>
                                 <button
                                   type="button"
                                   onClick={() =>
                                     updateQty(i.productId, { talla: i.talla, variante: i.variante }, i.cantidad + 1)
                                   }
                                   aria-label="Más"
-                                  className="grid h-7 w-7 place-items-center rounded-r-lg transition hover:bg-white/10"
+                                  className="grid h-7 w-7 place-items-center rounded-r-lg transition hover:bg-accent-soft"
                                 >
                                   <Plus className="h-3.5 w-3.5" />
                                 </button>
                               </div>
-                              <p className="font-display text-sm font-bold text-acid">
+                              <p className="font-display text-sm font-bold text-accent">
                                 {formatPrice(p.precio * i.cantidad)}
                               </p>
                             </div>
@@ -230,7 +230,7 @@ export const CartDrawer: FC = () => {
             {/* Upsell */}
             {upsell.length > 0 && items.length > 0 && (
               <div className="border-t border-line px-5 py-4">
-                <p className="mb-2.5 text-[10px] uppercase tracking-widest text-zinc-500">
+                <p className="mb-2.5 text-[10px] uppercase tracking-widest text-stone-500">
                   Te podría interesar
                 </p>
                 <div className="flex gap-3 overflow-x-auto scrollbar-hide pb-2">
@@ -242,11 +242,11 @@ export const CartDrawer: FC = () => {
                       <img
                         src={p.imagenes[0]}
                         alt={p.nombre}
-                        className="h-24 w-full rounded-lg object-cover bg-zinc-900"
+                        className="h-24 w-full rounded-lg object-cover bg-stone-100"
                       />
-                      <p className="line-clamp-1 text-[11px] font-semibold text-white">{p.nombre}</p>
+                      <p className="line-clamp-1 text-[11px] font-semibold text-ink">{p.nombre}</p>
                       <div className="mt-auto flex items-baseline justify-between">
-                        <span className="font-display text-sm font-bold text-acid">
+                        <span className="font-display text-sm font-bold text-accent">
                           {formatPrice(p.precio)}
                         </span>
                         <button
@@ -256,7 +256,7 @@ export const CartDrawer: FC = () => {
                             addItem({ productId: p.id, talla: null, variante: null })
                             showToast(`Añadido ${p.nombre} al carrito ✓`)
                           }}
-                          className="grid h-7 w-7 place-items-center rounded-lg bg-acid text-ink hover:bg-white transition"
+                          className="grid h-7 w-7 place-items-center rounded-lg bg-accent text-white hover:bg-ink transition"
                           aria-label={`Añadir ${p.nombre} al carrito`}
                         >
                           <Plus className="h-3 w-3" />
@@ -273,13 +273,13 @@ export const CartDrawer: FC = () => {
               <div className="border-t border-line px-5 py-4">
                 {!freeShipping && (
                   <div className="mb-3">
-                    <div className="mb-1.5 flex items-center justify-between text-xs text-zinc-400">
+                    <div className="mb-1.5 flex items-center justify-between text-xs text-stone-600">
                       <span>Te faltan {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} para envío gratis</span>
-                      <Truck className="h-3.5 w-3.5 text-volt" />
+                      <Truck className="h-3.5 w-3.5 text-accent" />
                     </div>
                     <div className="h-1.5 overflow-hidden rounded-full bg-card">
                       <motion.div
-                        className="h-full rounded-full bg-volt"
+                        className="h-full rounded-full bg-accent"
                         initial={false}
                         animate={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100)}%` }}
                         transition={{ duration: 0.4 }}
@@ -288,34 +288,34 @@ export const CartDrawer: FC = () => {
                   </div>
                 )}
                 <dl className="space-y-1.5 text-sm">
-                  <div className="flex justify-between text-zinc-400">
+                  <div className="flex justify-between text-stone-600">
                     <dt>Subtotal</dt>
                     <dd>{formatPrice(subtotal)}</dd>
                   </div>
-                  <div className="flex justify-between text-zinc-400">
+                  <div className="flex justify-between text-stone-600">
                     <dt className="flex items-center gap-1">
-                      <BadgePercent className="h-3.5 w-3.5 text-acid" /> Descuento (5%)
+                      <BadgePercent className="h-3.5 w-3.5 text-accent" /> Descuento (5%)
                     </dt>
-                    <dd className="text-acid">−{formatPrice(discount)}</dd>
+                    <dd className="text-accent">−{formatPrice(discount)}</dd>
                   </div>
-                  <div className="flex justify-between text-zinc-400">
+                  <div className="flex justify-between text-stone-600">
                     <dt className="flex items-center gap-1">
-                      <Truck className="h-3.5 w-3.5 text-zinc-500" /> Envío
+                      <Truck className="h-3.5 w-3.5 text-stone-500" /> Envío
                     </dt>
-                    <dd>{shipping === 0 ? <span className="text-acid">Gratis</span> : formatPrice(shipping)}</dd>
+                    <dd>{shipping === 0 ? <span className="text-accent">Gratis</span> : formatPrice(shipping)}</dd>
                   </div>
-                  <div className="flex justify-between border-t border-line pt-2 font-display text-base font-bold text-white">
+                  <div className="flex justify-between border-t border-line pt-2 font-display text-base font-bold text-ink">
                     <dt>Total</dt>
-                    <dd className="text-acid">{formatPrice(total)}</dd>
+                    <dd className="text-accent">{formatPrice(total)}</dd>
                   </div>
                 </dl>
-                <div className="mt-3 flex items-center gap-2 text-xs text-zinc-500">
-                  <ShieldCheck className="h-3.5 w-3.5 text-volt" /> Pago seguro · Devoluciones en 30 días
+                <div className="mt-3 flex items-center gap-2 text-xs text-stone-500">
+                  <ShieldCheck className="h-3.5 w-3.5 text-accent" /> Pago seguro · Devoluciones en 30 días
                 </div>
                 <Link
                   to="/checkout"
                   onClick={closeCart}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-acid py-3.5 font-display text-sm font-bold text-ink transition hover:brightness-110"
+                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3.5 font-display text-sm font-bold text-white transition hover:brightness-110"
                 >
                   Ir al checkout <ArrowRight className="h-4 w-4" />
                 </Link>

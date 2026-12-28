@@ -9,7 +9,6 @@ import { CATEGORY_LABELS } from '../types'
 import { useFiltersStore } from '../store/filters'
 import { ProductCard } from '../components/ProductCard'
 import { QuickView } from '../components/QuickView'
-import { GlitchText } from '../components/GlitchText'
 import { PageMeta } from '../components/PageMeta'
 import { FilterSheet } from '../components/mobile/FilterSheet'
 import { useUIStore } from '../store/ui'
@@ -90,20 +89,20 @@ const FilterControls: FC<{
     <>
       {/* Búsqueda instantánea */}
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
         <input
           type="search"
           value={filters.busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
           placeholder="Buscar en el catálogo…"
-          className="w-full rounded-xl bg-card py-3 pl-10 pr-3.5 text-sm text-white ring-1 ring-line outline-none transition placeholder:text-zinc-600 focus:ring-volt"
+          className="w-full rounded-xl bg-card py-3 pl-10 pr-3.5 text-sm text-ink ring-1 ring-line outline-none transition placeholder:text-stone-400 focus:ring-accent"
         />
       </div>
 
       {showCategorias && (
         /* Categorías */
         <fieldset>
-          <legend className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-zinc-500">
+          <legend className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-stone-500">
             <SlidersHorizontal className="h-3.5 w-3.5" /> Categoría
           </legend>
           <div className="space-y-1.5">
@@ -114,8 +113,8 @@ const FilterControls: FC<{
                 onClick={() => onCatChange(c.id)}
                 className={`flex w-full items-center justify-between rounded-lg px-3.5 py-2.5 text-left text-sm transition ${
                   filters.categoria === c.id
-                    ? 'bg-acid font-bold text-ink'
-                    : 'text-zinc-400 ring-1 ring-line hover:bg-white/5 hover:text-white'
+                    ? 'bg-accent font-bold text-white'
+                    : 'text-stone-600 ring-1 ring-line hover:bg-ink/5 hover:text-ink'
                 }`}
               >
                 {c.nombre}
@@ -132,7 +131,7 @@ const FilterControls: FC<{
 
       {/* Precio */}
       <fieldset>
-        <legend className="mb-3 text-xs font-bold uppercase tracking-widest text-zinc-500">
+        <legend className="mb-3 text-xs font-bold uppercase tracking-widest text-stone-500">
           Precio (S/)
         </legend>
         <div className="flex items-center gap-2">
@@ -144,9 +143,9 @@ const FilterControls: FC<{
             onBlur={onApplyPrecio}
             onKeyDown={(e) => e.key === 'Enter' && onApplyPrecio()}
             placeholder="Mín"
-            className="w-full rounded-lg bg-card px-3 py-2.5 text-sm text-white ring-1 ring-line outline-none focus:ring-volt"
+            className="w-full rounded-lg bg-card px-3 py-2.5 text-sm text-ink ring-1 ring-line outline-none focus:ring-accent"
           />
-          <span className="text-zinc-600">–</span>
+          <span className="text-stone-400">–</span>
           <input
             type="number"
             min={0}
@@ -155,7 +154,7 @@ const FilterControls: FC<{
             onBlur={onApplyPrecio}
             onKeyDown={(e) => e.key === 'Enter' && onApplyPrecio()}
             placeholder="Máx"
-            className="w-full rounded-lg bg-card px-3 py-2.5 text-sm text-white ring-1 ring-line outline-none focus:ring-volt"
+            className="w-full rounded-lg bg-card px-3 py-2.5 text-sm text-ink ring-1 ring-line outline-none focus:ring-accent"
           />
         </div>
         {(filters.precioMin != null || filters.precioMax != null) && (
@@ -166,7 +165,7 @@ const FilterControls: FC<{
               onMinText('')
               onMaxText('')
             }}
-            className="mt-2 text-xs font-medium text-volt hover:underline"
+            className="mt-2 text-xs font-medium text-accent hover:underline"
           >
             Quitar rango
           </button>
@@ -175,7 +174,7 @@ const FilterControls: FC<{
 
       {/* Tallas */}
       <fieldset>
-        <legend className="mb-3 text-xs font-bold uppercase tracking-widest text-zinc-500">Talla</legend>
+        <legend className="mb-3 text-xs font-bold uppercase tracking-widest text-stone-500">Talla</legend>
         <div className="flex flex-wrap gap-1.5">
           {ALL_TALLAS.map((t) => (
             <button
@@ -185,8 +184,8 @@ const FilterControls: FC<{
               aria-pressed={filters.tallas.includes(t)}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 filters.tallas.includes(t)
-                  ? 'bg-acid text-ink'
-                  : 'text-zinc-400 ring-1 ring-line hover:bg-white/5 hover:text-white'
+                  ? 'bg-accent text-white'
+                  : 'text-stone-600 ring-1 ring-line hover:bg-ink/5 hover:text-ink'
               }`}
             >
               {t}
@@ -197,7 +196,7 @@ const FilterControls: FC<{
 
       {/* Disponibilidad */}
       <label className="flex cursor-pointer items-center justify-between rounded-xl bg-card p-3.5 ring-1 ring-line">
-        <span className="text-sm font-medium text-zinc-300">Solo disponibles</span>
+        <span className="text-sm font-medium text-stone-700">Solo disponibles</span>
         <input
           type="checkbox"
           checked={filters.soloDisponibles}
@@ -205,7 +204,7 @@ const FilterControls: FC<{
           className="peer sr-only"
         />
         <span
-          className="relative h-5.5 w-10 shrink-0 rounded-full bg-line transition peer-checked:bg-acid"
+          className="relative h-5.5 w-10 shrink-0 rounded-full bg-line transition peer-checked:bg-accent"
           style={{ height: 22, width: 40 }}
         >
           <span
@@ -221,7 +220,7 @@ const FilterControls: FC<{
         <button
           type="button"
           onClick={onClear}
-          className="flex items-center gap-1.5 text-xs font-bold text-zinc-400 transition hover:text-acid"
+          className="flex items-center gap-1.5 text-xs font-bold text-stone-600 transition hover:text-accent"
         >
           <X className="h-3.5 w-3.5" /> Limpiar filtros
         </button>
@@ -309,7 +308,7 @@ export const Catalog: FC = () => {
       : `${CATEGORY_LABELS[filters.categoria]} — Catálogo DRAXEL`
   const catalogDesc = searchQuery
     ? `${results.length} producto${results.length === 1 ? '' : 's'} para «${searchQuery}» en DRAXEL.`
-    : `Explora el catálogo de DRAXEL: gadgets, streetwear, sneakers y accesorios. ${products.length} drops disponibles.`
+    : `Explora la colección de DRAXEL: tecnología, moda, calzado y accesorios. ${products.length} piezas disponibles.`
 
   return (
     <div className="mx-auto max-w-7xl px-5 pb-24 pt-28">
@@ -322,18 +321,16 @@ export const Catalog: FC = () => {
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="text-xs font-bold uppercase tracking-widest text-volt">Catálogo</p>
-          <h1 className="mt-2 font-display text-4xl font-bold text-white">
-            <GlitchText
-              text={filters.categoria === 'todas' ? 'Todo el drop' : CATEGORY_LABELS[filters.categoria]}
-              intensity="low"
-            />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-accent">Colección</p>
+          <h1 className="mt-3 font-display text-5xl font-light leading-none text-ink md:text-6xl">
+            {filters.categoria === 'todas' ? 'Todas las piezas' : CATEGORY_LABELS[filters.categoria]}
           </h1>
+          <div className="hairline mt-8" aria-hidden="true" />
           {searchQuery && (
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <p className="text-sm text-zinc-400">
-                Resultados para <span className="font-bold text-white">«{searchQuery}»</span>{' '}
-                <span className="font-bold text-acid">({results.length})</span>
+              <p className="text-sm text-stone-600">
+                Resultados para <span className="font-bold text-ink">«{searchQuery}»</span>{' '}
+                <span className="font-bold text-accent">({results.length})</span>
               </p>
               <button
                 type="button"
@@ -343,7 +340,7 @@ export const Catalog: FC = () => {
                   setParams(next, { replace: true })
                   setBusqueda('')
                 }}
-                className="flex items-center gap-1.5 text-xs font-bold text-zinc-400 transition hover:text-acid"
+                className="flex items-center gap-1.5 text-xs font-bold text-stone-600 transition hover:text-accent"
               >
                 <X className="h-3.5 w-3.5" /> Limpiar búsqueda
               </button>
@@ -362,8 +359,8 @@ export const Catalog: FC = () => {
               onClick={() => onCatChange(c.id)}
               className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${
                 filters.categoria === c.id
-                  ? 'bg-acid text-ink'
-                  : 'bg-card text-zinc-300 ring-1 ring-line'
+                  ? 'bg-accent text-white'
+                  : 'bg-card text-stone-700 ring-1 ring-line'
               }`}
             >
               {c.nombre}
@@ -375,11 +372,11 @@ export const Catalog: FC = () => {
             type="button"
             onClick={() => setMobileFiltersOpen(true)}
             aria-expanded={mobileFiltersOpen}
-            className="flex items-center gap-2 rounded-lg bg-card px-3.5 py-2.5 text-xs font-bold text-zinc-300 ring-1 ring-line transition hover:text-white"
+            className="flex items-center gap-2 rounded-lg bg-card px-3.5 py-2.5 text-xs font-bold text-stone-700 ring-1 ring-line transition hover:text-ink"
           >
             <SlidersHorizontal className="h-3.5 w-3.5" />
             Filtros
-            {anyFilter && <span className="h-1.5 w-1.5 rounded-full bg-acid" aria-hidden="true" />}
+            {anyFilter && <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />}
           </button>
           {anyFilter && (
             <button
@@ -390,7 +387,7 @@ export const Catalog: FC = () => {
                 setMaxText('')
                 setParams({}, { replace: true })
               }}
-              className="flex items-center gap-1.5 text-xs font-bold text-zinc-400 transition hover:text-acid"
+              className="flex items-center gap-1.5 text-xs font-bold text-stone-600 transition hover:text-accent"
             >
               <X className="h-3.5 w-3.5" /> Limpiar
             </button>
@@ -443,15 +440,15 @@ export const Catalog: FC = () => {
         <section>
           {/* Barra de orden */}
           <div className="mb-5 flex items-center justify-between gap-3">
-            <p className="text-sm text-zinc-500">
-              <span className="font-display text-base font-bold text-white">{results.length}</span> productos
+            <p className="text-sm text-stone-500">
+              <span className="font-display text-base font-bold text-ink">{results.length}</span> productos
             </p>
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setOrdenOpen((o) => !o)}
                 aria-expanded={ordenOpen}
-                className="flex items-center gap-2 rounded-lg bg-card px-3.5 py-2.5 text-xs font-bold text-zinc-300 ring-1 ring-line transition hover:text-white"
+                className="flex items-center gap-2 rounded-lg bg-card px-3.5 py-2.5 text-xs font-bold text-stone-700 ring-1 ring-line transition hover:text-ink"
               >
                 {ORDER_LABELS[filters.orden]}
                 <ChevronDown className={`h-3.5 w-3.5 transition ${ordenOpen ? 'rotate-180' : ''}`} />
@@ -473,8 +470,8 @@ export const Catalog: FC = () => {
                             setOrden(o)
                             setOrdenOpen(false)
                           }}
-                          className={`flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-medium transition hover:bg-white/5 ${
-                            filters.orden === o ? 'text-acid' : 'text-zinc-400'
+                          className={`flex w-full items-center justify-between px-3.5 py-2.5 text-left text-xs font-medium transition hover:bg-ink/5 ${
+                            filters.orden === o ? 'text-accent' : 'text-stone-600'
                           }`}
                         >
                           {ORDER_LABELS[o]}
@@ -500,11 +497,11 @@ export const Catalog: FC = () => {
               animate={{ opacity: 1, y: 0 }}
               className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-line py-24 text-center"
             >
-              <p className="font-display text-lg font-bold text-white">Sin resultados</p>
-              <p className="mt-1 text-sm text-zinc-500">Prueba con otros filtros o limpia la búsqueda.</p>
+              <p className="font-display text-lg font-bold text-ink">Sin resultados</p>
+              <p className="mt-1 text-sm text-stone-500">Prueba con otros filtros o limpia la búsqueda.</p>
             </motion.div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 xl:grid-cols-3">
               <AnimatePresence mode="popLayout" initial={false}>
                 {results.map((p) => (
                   <motion.div

@@ -12,13 +12,13 @@ export const ScanlineLoader: FC<{
   progress?: number // 0-100
   label?: string
   className?: string
-  color?: 'acid' | 'volt' | 'white'
+  color?: 'accent' | 'accent' | 'white'
   isIndeterminate?: boolean
 }> = ({
   progress = 0,
   label = 'SYSTEM LOADING',
   className = '',
-  color = 'acid',
+  color = 'accent',
   isIndeterminate = false,
 }) => {
   const [dots, setDots] = useState('')
@@ -40,21 +40,18 @@ export const ScanlineLoader: FC<{
   }, [])
 
   const colorClasses = {
-    acid: 'bg-acid shadow-[0_0_15px_rgba(204,255,0,0.4)]',
-    volt: 'bg-volt shadow-[0_0_15px_rgba(0,240,255,0.4)]',
-    white: 'bg-white shadow-[0_0_15px_rgba(255,255,255,0.4)]',
+    accent: 'bg-accent shadow-md',
+    white: 'bg-white shadow-md',
   }
 
   const textColorClasses = {
-    acid: 'text-acid',
-    volt: 'text-volt',
-    white: 'text-white',
+    accent: 'text-accent',
+    white: 'text-ink',
   }
 
   const borderColorClasses = {
-    acid: 'border-acid/20',
-    volt: 'border-volt/20',
-    white: 'border-white/20',
+    accent: 'border-accent/20',
+    white: 'border-ink/20',
   }
 
   return (
@@ -68,7 +65,7 @@ export const ScanlineLoader: FC<{
           <span className="inline-block w-6">{dots}</span>
         </span>
         {!isIndeterminate && (
-          <span className="font-display text-[10px] font-bold text-zinc-500 tabular-nums">
+          <span className="font-display text-[10px] font-bold text-stone-500 tabular-nums">
             {Math.round(progress)}%
           </span>
         )}
@@ -76,7 +73,7 @@ export const ScanlineLoader: FC<{
 
       {/* Contenedor de la barra */}
       <div
-        className={`relative h-2 overflow-hidden rounded-full border bg-ink ${borderColorClasses[color]}`}
+        className={`relative h-2 overflow-hidden rounded-full border bg-paper ${borderColorClasses[color]}`}
       >
         {/* Barra de progreso */}
         <div

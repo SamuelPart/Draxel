@@ -75,13 +75,13 @@ export const BcpLogo: FC<{ className?: string }> = ({ className = 'h-7 w-7' }) =
 
 const PAYMENT_ICONS: Record<PaymentMethod, FC<{ className?: string }>> = {
   yape: () => (
-    <img src="/images/yape.jpg" alt="Yape" className="h-8 w-8 rounded-lg object-contain ring-1 ring-white/20" />
+    <img src="/images/yape.jpg" alt="Yape" className="h-8 w-8 rounded-lg object-contain ring-1 ring-ink/20" />
   ),
   plin: () => (
-    <img src="/images/plin.jpg" alt="Plin" className="h-8 w-8 rounded-lg object-contain ring-1 ring-white/20" />
+    <img src="/images/plin.jpg" alt="Plin" className="h-8 w-8 rounded-lg object-contain ring-1 ring-ink/20" />
   ),
   transferencia: () => (
-    <img src="/images/bcp.jpg" alt="BCP" className="h-8 w-8 rounded-lg object-contain ring-1 ring-white/20" />
+    <img src="/images/bcp.jpg" alt="BCP" className="h-8 w-8 rounded-lg object-contain ring-1 ring-ink/20" />
   ),
 }
 
@@ -141,7 +141,7 @@ const Field: FC<{
   children: ReactNode
 }> = ({ label, error, className = '', children }) => (
   <div className={className}>
-    <label className="block text-[11px] font-bold uppercase tracking-widest text-zinc-500">
+    <label className="block text-[11px] font-bold uppercase tracking-widest text-stone-500">
       {label}
     </label>
     {children}
@@ -161,8 +161,8 @@ const Field: FC<{
 )
 
 const inputCls = (invalid: boolean) =>
-  `mt-1.5 w-full rounded-lg bg-card px-3.5 py-3 text-sm text-white outline-none ring-1 transition placeholder:text-zinc-700 ${
-    invalid ? 'ring-red-500/70' : 'ring-line focus:ring-volt'
+  `mt-1.5 w-full rounded-lg bg-card px-3.5 py-3 text-sm text-ink outline-none ring-1 transition placeholder:text-stone-300 ${
+    invalid ? 'ring-red-500/70' : 'ring-line focus:ring-accent'
   }`
 
 export const Checkout: FC = () => {
@@ -428,13 +428,13 @@ export const Checkout: FC = () => {
           animate={{ opacity: 1, scale: 1 }}
           className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-card ring-1 ring-line"
         >
-          <X className="h-8 w-8 text-zinc-500" />
+          <X className="h-8 w-8 text-stone-500" />
         </motion.div>
-        <h1 className="font-display text-3xl font-bold text-white">Tu carrito está vacío</h1>
-        <p className="mt-2 text-sm text-zinc-500">Agrega algún drop antes de realizar tu pedido.</p>
+        <h1 className="font-display text-3xl font-bold text-ink">Tu carrito está vacío</h1>
+        <p className="mt-2 text-sm text-stone-500">Agrega alguna pieza antes de realizar tu pedido.</p>
         <Link
           to="/tienda"
-          className="mt-8 flex items-center gap-2 rounded-xl bg-acid px-6 py-3 text-sm font-bold text-ink transition hover:opacity-90"
+          className="mt-8 flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-white transition hover:opacity-90"
         >
           <ChevronLeft className="h-4 w-4 rotate-180" /> Volver a la tienda
         </Link>
@@ -456,10 +456,10 @@ export const Checkout: FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       >
-        <p className="text-xs font-bold uppercase tracking-widest text-volt">Checkout Directo</p>
-        <h1 className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-2xl font-bold text-white sm:text-4xl">
+        <p className="text-xs font-bold uppercase tracking-widest text-accent">Checkout Directo</p>
+        <h1 className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-2xl font-bold text-ink sm:text-4xl">
           Finalizar por WhatsApp
-          <span className="flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-zinc-400 ring-1 ring-line">
+          <span className="flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-stone-600 ring-1 ring-line">
             <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> Pedido Verificado
           </span>
         </h1>
@@ -468,11 +468,11 @@ export const Checkout: FC = () => {
         <div className="mt-8 flex items-center gap-2 overflow-x-auto pb-2 sm:gap-4">
           {['Datos', 'Pago', 'Revisar'].map((step, i) => (
             <div key={step} className="flex flex-shrink-0 items-center gap-2 text-[10px] font-bold uppercase tracking-widest sm:text-xs">
-              <span className={`flex h-6 w-6 items-center justify-center rounded-full ${i === 0 ? 'bg-acid text-ink' : 'bg-zinc-800 text-zinc-500'}`}>
+              <span className={`flex h-6 w-6 items-center justify-center rounded-full ${i === 0 ? 'bg-accent text-white' : 'bg-stone-200 text-stone-500'}`}>
                 {i + 1}
               </span>
-              <span className={i === 0 ? 'text-white' : 'text-zinc-600'}>{step}</span>
-              {i < 2 && <div className="h-px w-6 bg-zinc-800" />}
+              <span className={i === 0 ? 'text-ink' : 'text-stone-400'}>{step}</span>
+              {i < 2 && <div className="h-px w-6 bg-stone-200" />}
             </div>
           ))}
         </div>
@@ -483,14 +483,14 @@ export const Checkout: FC = () => {
         <div className="space-y-8">
           {/* Datos de envío e identidad */}
           <section className="rounded-2xl bg-panel p-6 ring-1 ring-line">
-            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-white">
-              <MapPin className="text-acid" style={{ width: 18, height: 18 }} />
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
+              <MapPin className="text-accent" style={{ width: 18, height: 18 }} />
               Datos de identidad y envío
             </h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <Field label="Nombre y Apellidos completos" error={isInvalid('nombre') ? errors.nombre : undefined} className="sm:col-span-2">
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-500">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-stone-500">
                     <User className="h-4 w-4" />
                   </span>
                   <input
@@ -506,7 +506,7 @@ export const Checkout: FC = () => {
 
               <Field label="DNI (8 dígitos)" error={isInvalid('dni') ? errors.dni : undefined}>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-500">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-stone-500">
                     <FileText className="h-4 w-4" />
                   </span>
                   <input
@@ -525,7 +525,7 @@ export const Checkout: FC = () => {
 
               <Field label="Teléfono / Celular" error={isInvalid('telefono') ? errors.telefono : undefined}>
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-500">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-stone-500">
                     <Phone className="h-4 w-4" />
                   </span>
                   <input
@@ -542,7 +542,7 @@ export const Checkout: FC = () => {
 
               <Field label="Correo electrónico" error={isInvalid('email') ? errors.email : undefined} className="sm:col-span-2">
                 <div className="relative">
-                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-zinc-500">
+                  <span className="absolute inset-y-0 left-0 flex items-center pl-3.5 text-stone-500">
                     <Mail className="h-4 w-4" />
                   </span>
                   <input
@@ -593,24 +593,24 @@ export const Checkout: FC = () => {
 
           {/* Cuenta: asociar el pedido a una cuenta (opcional) */}
           <section className="rounded-2xl bg-panel p-6 ring-1 ring-line">
-            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-white">
-              <KeyRound className="text-acid" style={{ width: 18, height: 18 }} />
-              Mi cuenta <span className="text-xs font-normal text-zinc-500">(opcional)</span>
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
+              <KeyRound className="text-accent" style={{ width: 18, height: 18 }} />
+              Mi cuenta <span className="text-xs font-normal text-stone-500">(opcional)</span>
             </h2>
             {authUser ? (
-              <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-acid/10 p-4 ring-1 ring-acid/40">
-                <Check className="h-4 w-4 shrink-0 text-acid" />
+              <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-accent/10 p-4 ring-1 ring-accent/40">
+                <Check className="h-4 w-4 shrink-0 text-accent" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-bold text-white">
-                    Este pedido se asociará a <span className="text-acid">{authUser.email}</span>
+                  <p className="text-sm font-bold text-ink">
+                    Este pedido se asociará a <span className="text-accent">{authUser.email}</span>
                   </p>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-stone-600">
                     Verás su estado en vivo en el seguimiento y en «Mis pedidos».
                   </p>
                 </div>
                 <Link
                   to="/mis-pedidos"
-                  className="text-[11px] font-bold uppercase tracking-widest text-volt transition hover:text-white"
+                  className="text-[11px] font-bold uppercase tracking-widest text-accent transition hover:text-ink"
                 >
                   Mis pedidos
                 </Link>
@@ -625,11 +625,11 @@ export const Checkout: FC = () => {
                       setAssociate(e.target.checked)
                       setAccountNote(null)
                     }}
-                    className="mt-0.5 h-4 w-4 accent-acid"
+                    className="mt-0.5 h-4 w-4 accent-accent"
                   />
-                  <span className="text-sm text-zinc-300">
-                    <span className="font-bold text-white">Asociar este pedido a mi cuenta</span>
-                    <span className="block text-xs text-zinc-500">
+                  <span className="text-sm text-stone-700">
+                    <span className="font-bold text-ink">Asociar este pedido a mi cuenta</span>
+                    <span className="block text-xs text-stone-500">
                       Créala en segundos con el nombre y correo que ya llenaste: podrás ver el
                       estado de tu pedido en tiempo real sin escribirnos por WhatsApp.
                     </span>
@@ -660,19 +660,19 @@ export const Checkout: FC = () => {
                           <input
                             type="checkbox"
                             id="checkout-legal-check"
-                            className="mt-0.5 h-4 w-4 flex-shrink-0 accent-acid"
+                            className="mt-0.5 h-4 w-4 flex-shrink-0 accent-accent"
                           />
-                          <span className="text-xs text-zinc-400 leading-relaxed">
+                          <span className="text-xs text-stone-600 leading-relaxed">
                             Acepto los{' '}
-                            <Link to="/terminos" target="_blank" className="text-acid underline underline-offset-2">
+                            <Link to="/terminos" target="_blank" className="text-accent underline underline-offset-2">
                               Términos y Condiciones
                             </Link>{' '}
                             , la{' '}
-                            <Link to="/privacidad" target="_blank" className="text-acid underline underline-offset-2">
+                            <Link to="/privacidad" target="_blank" className="text-accent underline underline-offset-2">
                               Política de Privacidad
                             </Link>{' '}
                             y la{' '}
-                            <Link to="/cookies" target="_blank" className="text-acid underline underline-offset-2">
+                            <Link to="/cookies" target="_blank" className="text-accent underline underline-offset-2">
                               Política de Cookies
                             </Link>
                             .
@@ -693,11 +693,11 @@ export const Checkout: FC = () => {
 
           {/* Pago */}
           <section className="rounded-2xl bg-panel p-6 ring-1 ring-line">
-            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-white">
-              <Lock className="text-acid" style={{ width: 18, height: 18 }} />
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-ink">
+              <Lock className="text-accent" style={{ width: 18, height: 18 }} />
               Método de pago (Soles / PEN)
             </h2>
-            <p className="mt-1 text-xs text-zinc-400">
+            <p className="mt-1 text-xs text-stone-600">
               Selecciona tu medio de pago para coordinar la verificación inmediata en nuestro WhatsApp oficial.
             </p>
 
@@ -714,20 +714,20 @@ export const Checkout: FC = () => {
                     aria-pressed={active}
                     className={`relative flex flex-col items-center gap-2.5 rounded-xl p-3.5 transition ${
                       active
-                        ? 'bg-acid/10 ring-2 ring-acid shadow-lg shadow-acid/10'
-                        : 'bg-card ring-1 ring-line hover:ring-volt/50'
+                        ? 'bg-accent/10 ring-2 ring-accent shadow-lg shadow-accent/10'
+                        : 'bg-card ring-1 ring-line hover:ring-accent/50'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="metodo-check"
-                        className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-acid"
+                        className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-accent"
                       >
                         <Check className="h-3 w-3 text-ink" />
                       </motion.span>
                     )}
                     <IconComponent className="h-8 w-8 transition transform group-hover:scale-105" />
-                    <span className={`text-xs font-bold text-center ${active ? 'text-white' : 'text-zinc-400'}`}>
+                    <span className={`text-xs font-bold text-center ${active ? 'text-ink' : 'text-stone-600'}`}>
                       {label}
                     </span>
                   </button>
@@ -757,8 +757,8 @@ export const Checkout: FC = () => {
                       className={inputCls(isInvalid('yapePlin'))}
                     />
                   </Field>
-                  <div className="rounded-xl bg-card p-4 text-sm leading-relaxed text-zinc-400 ring-1 ring-line">
-                    Al hacer clic en <span className="text-white font-bold">Enviar pedido por WhatsApp</span>, se abrirá el chat con el resumen, tu DNI y tu número. Podrás adjuntar tu captura de <span className="text-acid font-bold uppercase">{form.metodo}</span> para validación instantánea.
+                  <div className="rounded-xl bg-card p-4 text-sm leading-relaxed text-stone-600 ring-1 ring-line">
+                    Al hacer clic en <span className="text-ink font-bold">Enviar pedido por WhatsApp</span>, se abrirá el chat con el resumen, tu DNI y tu número. Podrás adjuntar tu captura de <span className="text-accent font-bold uppercase">{form.metodo}</span> para validación instantánea.
                   </div>
                 </motion.div>
               )}
@@ -772,13 +772,13 @@ export const Checkout: FC = () => {
                   transition={{ duration: 0.25 }}
                   className="mt-5 space-y-4"
                 >
-                  <div className="rounded-xl bg-card p-4 text-sm leading-relaxed text-zinc-300 ring-1 ring-line space-y-2">
-                    <p className="font-bold text-white">Datos oficiales BCP:</p>
-                    <p>Banco: <span className="text-volt">BCP Soles</span></p>
-                    <p>Cuenta: <span className="font-mono text-volt font-bold">{BCP_ACCOUNT}</span></p>
-                    <p>Titular: <span className="text-white">{BCP_ACCOUNT_NAME}</span></p>
-                    <p className="text-xs text-zinc-400 pt-1">
-                      Monto exacto a transferir: <span className="text-acid font-bold">{formatPrice(total)}</span>
+                  <div className="rounded-xl bg-card p-4 text-sm leading-relaxed text-stone-700 ring-1 ring-line space-y-2">
+                    <p className="font-bold text-ink">Datos oficiales BCP:</p>
+                    <p>Banco: <span className="text-accent">BCP Soles</span></p>
+                    <p>Cuenta: <span className="font-mono text-accent font-bold">{BCP_ACCOUNT}</span></p>
+                    <p>Titular: <span className="text-ink">{BCP_ACCOUNT_NAME}</span></p>
+                    <p className="text-xs text-stone-600 pt-1">
+                      Monto exacto a transferir: <span className="text-accent font-bold">{formatPrice(total)}</span>
                     </p>
                   </div>
                   <Field label="Número de operación / voucher (Opcional)" error={isInvalid('transferencia') ? errors.transferencia : undefined}>
@@ -800,8 +800,8 @@ export const Checkout: FC = () => {
         {/* ——— RESUMEN DEL PEDIDO ——— */}
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-2xl bg-panel p-6 ring-1 ring-line">
-            <h2 className="font-display text-lg font-bold text-white">
-              Resumen <span className="text-sm font-normal text-zinc-500">· {count} {count === 1 ? 'producto' : 'productos'}</span>
+            <h2 className="font-display text-lg font-bold text-ink">
+              Resumen <span className="text-sm font-normal text-stone-500">· {count} {count === 1 ? 'producto' : 'productos'}</span>
             </h2>
 
             <ul className="mt-5 space-y-3">
@@ -824,12 +824,12 @@ export const Checkout: FC = () => {
                         className="h-14 w-14 shrink-0 rounded-lg object-cover ring-1 ring-line"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-white">{p.nombre}</p>
-                        <p className="truncate text-xs text-zinc-500">
+                        <p className="truncate text-sm font-medium text-ink">{p.nombre}</p>
+                        <p className="truncate text-xs text-stone-500">
                           {[i.variante, i.talla].filter(Boolean).join(' · ')} · CANT {i.cantidad}
                         </p>
                       </div>
-                      <span className="text-sm font-bold text-white">
+                      <span className="text-sm font-bold text-ink">
                         {formatPrice((getProductFromCache(i.productId)?.precio ?? 0) * i.cantidad)}
                       </span>
                     </motion.li>
@@ -839,30 +839,30 @@ export const Checkout: FC = () => {
             </ul>
 
             <div className="mt-6 space-y-2.5 border-t border-line pt-5 text-sm">
-              <div className="flex justify-between text-zinc-400">
+              <div className="flex justify-between text-stone-600">
                 <span>Subtotal</span>
-                <span className="text-white">{formatPrice(subtotal)}</span>
+                <span className="text-ink">{formatPrice(subtotal)}</span>
               </div>
-              <div className="flex justify-between text-zinc-400">
+              <div className="flex justify-between text-stone-600">
                 <span>Envío</span>
                 {shipping === 0 ? (
-                  <span className="font-bold text-acid">Gratis</span>
+                  <span className="font-bold text-accent">Gratis</span>
                 ) : (
-                  <span className="text-white">{formatPrice(shipping)}</span>
+                  <span className="text-ink">{formatPrice(shipping)}</span>
                 )}
               </div>
               {subtotal < FREE_SHIPPING_THRESHOLD && (
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-stone-500">
                   Te faltan {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} para envío gratis
                 </p>
               )}
               <div className="flex items-baseline justify-between border-t border-line pt-4">
-                <span className="font-display text-base font-bold text-white">Total</span>
+                <span className="font-display text-base font-bold text-ink">Total</span>
                 <motion.span
                   key={total}
                   initial={{ opacity: 0, scale: 1.15 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="font-display text-2xl font-bold text-acid"
+                  className="font-display text-2xl font-bold text-accent"
                 >
                   {formatPrice(total)}
                 </motion.span>
@@ -900,7 +900,7 @@ export const Checkout: FC = () => {
               }}
             />
 
-            <p className="mt-4 text-center text-[11px] leading-relaxed text-zinc-600">
+            <p className="mt-4 text-center text-[11px] leading-relaxed text-stone-400">
               Al hacer clic serás dirigido directamente a nuestro WhatsApp oficial con tu DNI y resumen de compra.
             </p>
 
@@ -911,17 +911,17 @@ export const Checkout: FC = () => {
                   <ShieldCheck className="h-5 w-5 text-green-500" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase text-white">Pago Seguro</p>
-                  <p className="text-[9px] text-zinc-500">SSL 256-bit AES</p>
+                  <p className="text-[10px] font-black uppercase text-ink">Pago Seguro</p>
+                  <p className="text-[9px] text-stone-500">SSL 256-bit AES</p>
                 </div>
               </div>
               <div className="flex flex-col items-center gap-2 text-center">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-volt/10 ring-1 ring-volt/20">
-                  <Check className="h-5 w-5 text-volt" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 ring-1 ring-accent/20">
+                  <Check className="h-5 w-5 text-accent" />
                 </div>
                 <div>
-                  <p className="text-[10px] font-black uppercase text-white">Verificado</p>
-                  <p className="text-[9px] text-zinc-500">Draxel Official</p>
+                  <p className="text-[10px] font-black uppercase text-ink">Verificado</p>
+                  <p className="text-[9px] text-stone-500">Draxel Official</p>
                 </div>
               </div>
             </div>
@@ -936,10 +936,10 @@ export const Checkout: FC = () => {
           className="flex items-center justify-between w-full px-5 py-4 rounded-2xl bg-panel ring-1 ring-line"
         >
           <div className="flex items-center gap-2">
-            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-acid text-ink text-xs font-black">
+            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-white text-xs font-black">
               📦
             </div>
-            <span className="font-display font-bold text-white">Resumen del pedido</span>
+            <span className="font-display font-bold text-ink">Resumen del pedido</span>
           </div>
           <ChevronLeft className={`h-4 w-4 shrink-0 transition-transform ${mobileSummaryOpen ? 'rotate-180' : ''}`} />
         </button>
@@ -970,12 +970,12 @@ export const Checkout: FC = () => {
                         className="h-12 w-12 shrink-0 rounded-lg object-cover ring-1 ring-line"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-medium text-white">{p.nombre}</p>
-                        <p className="truncate text-xs text-zinc-500">
+                        <p className="truncate text-sm font-medium text-ink">{p.nombre}</p>
+                        <p className="truncate text-xs text-stone-500">
                           {[i.variante, i.talla].filter(Boolean).join(' · ')} · CANT {i.cantidad}
                         </p>
                       </div>
-                      <span className="text-sm font-bold text-white">
+                      <span className="text-sm font-bold text-ink">
                         {formatPrice((getProductFromCache(i.productId)?.precio ?? 0) * i.cantidad)}
                       </span>
                     </motion.li>
@@ -983,26 +983,26 @@ export const Checkout: FC = () => {
                 })}
               </ul>
               <div className="space-y-2">
-                <div className="flex justify-between text-zinc-400 text-sm">
+                <div className="flex justify-between text-stone-600 text-sm">
                   <span>Subtotal</span>
-                  <span className="text-white">{formatPrice(subtotal)}</span>
+                  <span className="text-ink">{formatPrice(subtotal)}</span>
                 </div>
-                <div className="flex justify-between text-zinc-400 text-sm">
+                <div className="flex justify-between text-stone-600 text-sm">
                   <span>Envío</span>
                   {shipping === 0 ? (
-                    <span className="font-bold text-acid">Gratis</span>
+                    <span className="font-bold text-accent">Gratis</span>
                   ) : (
-                    <span className="text-white">{formatPrice(shipping)}</span>
+                    <span className="text-ink">{formatPrice(shipping)}</span>
                   )}
                 </div>
                 {subtotal < FREE_SHIPPING_THRESHOLD && (
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-stone-500">
                     Te faltan {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} para envío gratis
                   </p>
                 )}
                 <div className="flex items-baseline justify-between border-t border-line pt-4 mt-2">
-                  <span className="font-display font-bold text-white">Total</span>
-                  <span className="font-display text-xl font-bold text-acid">{formatPrice(total)}</span>
+                  <span className="font-display font-bold text-ink">Total</span>
+                  <span className="font-display text-xl font-bold text-accent">{formatPrice(total)}</span>
                 </div>
               </div>
             </motion.div>
@@ -1011,19 +1011,19 @@ export const Checkout: FC = () => {
       </div>
 
       {/* CTA fijo inferior (solo móvil) */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/10 glass lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/10 glass lg:hidden">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-stone-500">
               Total · {count} {count === 1 ? 'item' : 'items'}
             </p>
-            <p className="font-display text-xl font-bold text-acid">{formatPrice(total)}</p>
+            <p className="font-display text-xl font-bold text-accent">{formatPrice(total)}</p>
           </div>
           <button
             type="submit"
             form="checkout-form"
             disabled={processing}
-            className="flex items-center gap-2 rounded-xl bg-acid px-6 py-3 text-xs font-black uppercase tracking-widest text-ink transition active:scale-95 disabled:opacity-50"
+            className="flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-xs font-black uppercase tracking-widest text-white transition active:scale-95 disabled:opacity-50"
           >
             <WhatsAppIcon className="h-4 w-4 text-ink" />
             Enviar Pedido

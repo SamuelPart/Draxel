@@ -73,7 +73,7 @@ export const Cuenta: FC = () => {
   }, [token, user])
 
   const inputCls =
-    'w-full rounded-xl bg-ink/60 ring-1 ring-line px-4 py-3 text-sm font-medium text-white placeholder:text-zinc-600 outline-none focus:ring-acid/60 transition'
+    'w-full rounded-xl bg-paper/60 ring-1 ring-line px-4 py-3 text-sm font-medium text-ink placeholder:text-stone-400 outline-none focus:ring-accent/60 transition'
 
   const submitLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -159,14 +159,14 @@ export const Cuenta: FC = () => {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="rounded-2xl bg-card ring-1 ring-line overflow-hidden">
-            <div className="p-5 border-b border-white/5">
+            <div className="p-5 border-b border-ink/5">
               <div className="flex items-center gap-4">
-                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-acid text-ink text-xl font-black">
+                <span className="grid h-14 w-14 place-items-center rounded-2xl bg-accent text-white text-xl font-black">
                   {user.nombre.trim().charAt(0).toUpperCase() || 'U'}
                 </span>
                 <div className="min-w-0">
-                  <h1 className="font-display text-lg font-bold text-white truncate">{user.nombre}</h1>
-                  <p className="text-sm text-zinc-400 truncate">{user.email}</p>
+                  <h1 className="font-display text-lg font-bold text-ink truncate">{user.nombre}</h1>
+                  <p className="text-sm text-stone-600 truncate">{user.email}</p>
                 </div>
                 <span className="ml-auto flex items-center gap-1.5 rounded-full bg-green-900/30 border border-green-500/40 px-2.5 py-1 text-[11px] font-bold text-green-300">
                   <ShieldCheck className="h-3.5 w-3.5" />
@@ -178,22 +178,22 @@ export const Cuenta: FC = () => {
             <div className="p-5 grid gap-3">
               <Link
                 to="/mis-pedidos"
-                className="flex items-center gap-3 rounded-xl bg-white/5 ring-1 ring-line px-4 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
+                className="flex items-center gap-3 rounded-xl bg-ink/5 ring-1 ring-line px-4 py-3.5 text-sm font-bold text-ink transition hover:bg-accent-soft"
               >
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-acid text-ink">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-white">
                   <Package className="h-4.5 w-4.5" />
                 </span>
                 Ver mis pedidos
-                <span className="ml-auto text-xs text-zinc-500">
+                <span className="ml-auto text-xs text-stone-500">
                   {new Date().toLocaleDateString('es-PE')}
                 </span>
               </Link>
 
               {/* Cambiar contraseña */}
-              <div className="rounded-xl bg-white/5 ring-1 ring-line p-4">
+              <div className="rounded-xl bg-ink/5 ring-1 ring-line p-4">
                 <div className="flex items-center gap-2 mb-3">
-                  <KeyRound className="h-4 w-4 text-acid" />
-                  <h2 className="text-sm font-bold text-white">Cambiar contraseña</h2>
+                  <KeyRound className="h-4 w-4 text-accent" />
+                  <h2 className="text-sm font-bold text-ink">Cambiar contraseña</h2>
                 </div>
                 {passOk ? (
                   <p className="text-xs text-green-300 flex items-center gap-1.5">
@@ -207,7 +207,7 @@ export const Cuenta: FC = () => {
                       placeholder="Contraseña actual"
                       value={curPass}
                       onChange={(e) => setCurPass(e.target.value)}
-                      className="w-full rounded-xl bg-ink/60 ring-1 ring-line px-4 py-2.5 text-sm font-medium text-white placeholder:text-zinc-600 outline-none focus:ring-acid/60 transition"
+                      className="w-full rounded-xl bg-paper/60 ring-1 ring-line px-4 py-2.5 text-sm font-medium text-ink placeholder:text-stone-400 outline-none focus:ring-accent/60 transition"
                     />
                     <input
                       type="password"
@@ -215,7 +215,7 @@ export const Cuenta: FC = () => {
                       placeholder="Nueva contraseña (mínimo 6 caracteres)"
                       value={newPass}
                       onChange={(e) => setNewPass(e.target.value)}
-                      className="w-full rounded-xl bg-ink/60 ring-1 ring-line px-4 py-2.5 text-sm font-medium text-white placeholder:text-zinc-600 outline-none focus:ring-acid/60 transition"
+                      className="w-full rounded-xl bg-paper/60 ring-1 ring-line px-4 py-2.5 text-sm font-medium text-ink placeholder:text-stone-400 outline-none focus:ring-accent/60 transition"
                     />
                     {passMsg && !passOk && (
                       <p className="text-xs text-red-300 flex items-center gap-1.5">
@@ -225,7 +225,7 @@ export const Cuenta: FC = () => {
                     <button
                       type="submit"
                       disabled={busy || !curPass || newPass.length < 6}
-                      className="flex items-center justify-center gap-2 rounded-xl bg-white/10 ring-1 ring-line px-4 py-2.5 text-xs font-black uppercase tracking-widest text-white transition hover:bg-white/20 disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="flex items-center justify-center gap-2 rounded-xl bg-accent-soft ring-1 ring-line px-4 py-2.5 text-xs font-black uppercase tracking-widest text-ink transition hover:bg-paper/20 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {busy ? <LoaderCircle className="h-3.5 w-3.5 animate-spin" /> : <KeySquare className="h-3.5 w-3.5" />}
                       Actualizar
@@ -248,7 +248,7 @@ export const Cuenta: FC = () => {
                   </p>
                 ) : (
                   <div className="grid gap-3">
-                    <p className="text-xs text-zinc-400 leading-relaxed">
+                    <p className="text-xs text-stone-600 leading-relaxed">
                       Al solicitarla, un administrador revisará y eliminará tu cuenta definitivamente.
                       Tus pedidos se conservarán sin tu cuenta.
                     </p>
@@ -257,7 +257,7 @@ export const Cuenta: FC = () => {
                       placeholder="Motivo (opcional)"
                       value={delReason}
                       onChange={(e) => setDelReason(e.target.value)}
-                      className="w-full rounded-xl bg-ink/60 ring-1 ring-line px-4 py-2.5 text-sm font-medium text-white placeholder:text-zinc-600 outline-none focus:ring-acid/60 transition resize-none"
+                      className="w-full rounded-xl bg-paper/60 ring-1 ring-line px-4 py-2.5 text-sm font-medium text-ink placeholder:text-stone-400 outline-none focus:ring-accent/60 transition resize-none"
                     />
                     {delMsg && (
                       <p className="text-xs text-red-300 flex items-center gap-1.5">
@@ -280,12 +280,12 @@ export const Cuenta: FC = () => {
               <button
                 type="button"
                 onClick={logout}
-                className="flex items-center justify-center gap-2 rounded-xl bg-white/5 ring-1 ring-line px-4 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
+                className="flex items-center justify-center gap-2 rounded-xl bg-ink/5 ring-1 ring-line px-4 py-3.5 text-sm font-bold text-ink transition hover:bg-accent-soft"
               >
                 <LogOut className="h-4 w-4" />
                 Cerrar sesión
               </button>
-              <p className="text-xs text-zinc-500 leading-relaxed">
+              <p className="text-xs text-stone-500 leading-relaxed">
                 Tus pedidos se guardan en tu cuenta: verás su estado real en «Mis pedidos» y en el seguimiento en vivo.
                 Si tienes dudas, escríbenos por WhatsApp desde cualquier pantalla.
               </p>
@@ -310,30 +310,30 @@ export const Cuenta: FC = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       >
-        <h1 className="font-display text-2xl font-bold text-white text-center">Mi cuenta</h1>
-        <p className="mt-2 text-center text-sm text-zinc-400">
+        <h1 className="font-display text-2xl font-bold text-ink text-center">Mi cuenta</h1>
+        <p className="mt-2 text-center text-sm text-stone-600">
           Inicia sesión o crea tu cuenta para seguir el estado real de tus pedidos.
         </p>
 
         <div className="mt-6 rounded-2xl bg-card ring-1 ring-line overflow-hidden">
           {/* Security Badge */}
-          <div className="flex items-center justify-between gap-4 p-5 border-b border-white/5">
+          <div className="flex items-center justify-between gap-4 p-5 border-b border-ink/5">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-500/10 ring-1 ring-green-500/20">
                 <ShieldCheck className="h-5 w-5 text-green-500" />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">Sesión segura</p>
-                <p className="text-xs text-zinc-500">Conexión SSL cifrada</p>
+                <p className="text-sm font-bold text-ink">Sesión segura</p>
+                <p className="text-xs text-stone-500">Conexión SSL cifrada</p>
               </div>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-volt/10 ring-1 ring-volt/20">
-              <Lock className="h-5 w-5 text-volt" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 ring-1 ring-accent/20">
+              <Lock className="h-5 w-5 text-accent" />
             </div>
           </div>
 
           {/* Tabs */}
-          <div className="grid grid-cols-3 border-b border-white/5">
+          <div className="grid grid-cols-3 border-b border-ink/5">
             <button
               type="button"
               onClick={() => {
@@ -341,7 +341,7 @@ export const Cuenta: FC = () => {
                 clearError()
               }}
               className={`flex items-center justify-center gap-1.5 px-2 py-3.5 text-[13px] font-bold transition ${
-                tab === 'login' ? 'text-acid bg-acid/10' : 'text-zinc-500 hover:text-zinc-300'
+                tab === 'login' ? 'text-accent bg-accent/10' : 'text-stone-500 hover:text-stone-700'
               }`}
             >
               <LogIn className="h-4 w-4" /> Ingresar
@@ -353,7 +353,7 @@ export const Cuenta: FC = () => {
                 clearError()
               }}
               className={`flex items-center justify-center gap-1.5 px-2 py-3.5 text-[13px] font-bold transition ${
-                tab === 'registro' ? 'text-acid bg-acid/10' : 'text-zinc-500 hover:text-zinc-300'
+                tab === 'registro' ? 'text-accent bg-accent/10' : 'text-stone-500 hover:text-stone-700'
               }`}
             >
               <UserPlus className="h-4 w-4" /> Crear cuenta
@@ -367,7 +367,7 @@ export const Cuenta: FC = () => {
                 setResetOk(false)
               }}
               className={`flex items-center justify-center gap-1.5 px-2 py-3.5 text-[13px] font-bold transition ${
-                tab === 'recuperar' ? 'text-acid bg-acid/10' : 'text-zinc-500 hover:text-zinc-300'
+                tab === 'recuperar' ? 'text-accent bg-accent/10' : 'text-stone-500 hover:text-stone-700'
               }`}
             >
               <KeyRound className="h-4 w-4" /> Recuperar
@@ -403,7 +403,7 @@ export const Cuenta: FC = () => {
                 <button
                   type="submit"
                   disabled={busy || !email || !password}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-acid px-5 py-3.5 text-sm font-black uppercase tracking-widest text-ink transition hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-sm font-black uppercase tracking-widest text-white transition hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {busy ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <LogIn className="h-4 w-4" />}
                   Ingresar
@@ -418,7 +418,7 @@ export const Cuenta: FC = () => {
                   </div>
                 ) : (
                   <>
-                    <p className="text-xs text-zinc-500 leading-relaxed">
+                    <p className="text-xs text-stone-500 leading-relaxed">
                       Si olvidaste tu contraseña, pide a nuestros administradores un código de 6 dígitos
                       (por WhatsApp o en tienda, indicando tu correo) y canjéalo aquí junto con tu nueva
                       contraseña. El código es válido por 24 h.
@@ -458,7 +458,7 @@ export const Cuenta: FC = () => {
                       type="button"
                       onClick={submitRecover}
                       disabled={busy || !email || code.length !== 6 || password.length < 6}
-                      className="flex items-center justify-center gap-2 rounded-xl bg-acid px-5 py-3.5 text-sm font-black uppercase tracking-widest text-ink transition hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-sm font-black uppercase tracking-widest text-white transition hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       {busy ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <KeySquare className="h-4 w-4" />}
                       Restablecer contraseña
@@ -498,12 +498,12 @@ export const Cuenta: FC = () => {
                       type="checkbox"
                       checked={aceptaTerminos}
                       onChange={(e) => setAceptaTerminos(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 flex-shrink-0 accent-acid"
+                      className="mt-0.5 h-4 w-4 flex-shrink-0 accent-accent"
                       required
                     />
-                    <span className="text-xs text-zinc-400 leading-relaxed">
+                    <span className="text-xs text-stone-600 leading-relaxed">
                       He leído y acepto los{' '}
-                      <Link to="/terminos" target="_blank" className="text-acid underline underline-offset-2">
+                      <Link to="/terminos" target="_blank" className="text-accent underline underline-offset-2">
                         Términos y Condiciones
                       </Link>{' '}
                       de compra.
@@ -514,12 +514,12 @@ export const Cuenta: FC = () => {
                       type="checkbox"
                       checked={aceptaPrivacidad}
                       onChange={(e) => setAceptaPrivacidad(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 flex-shrink-0 accent-acid"
+                      className="mt-0.5 h-4 w-4 flex-shrink-0 accent-accent"
                       required
                     />
-                    <span className="text-xs text-zinc-400 leading-relaxed">
+                    <span className="text-xs text-stone-600 leading-relaxed">
                       He leído y acepto la{' '}
-                      <Link to="/privacidad" target="_blank" className="text-acid underline underline-offset-2">
+                      <Link to="/privacidad" target="_blank" className="text-accent underline underline-offset-2">
                         Política de Privacidad
                       </Link>{' '}
                       y el tratamiento de mis datos personales.
@@ -530,12 +530,12 @@ export const Cuenta: FC = () => {
                       type="checkbox"
                       checked={aceptaCookies}
                       onChange={(e) => setAceptaCookies(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 flex-shrink-0 accent-acid"
+                      className="mt-0.5 h-4 w-4 flex-shrink-0 accent-accent"
                       required
                     />
-                    <span className="text-xs text-zinc-400 leading-relaxed">
+                    <span className="text-xs text-stone-600 leading-relaxed">
                       He leído y acepto la{' '}
-                      <Link to="/cookies" target="_blank" className="text-acid underline underline-offset-2">
+                      <Link to="/cookies" target="_blank" className="text-accent underline underline-offset-2">
                         Política de Cookies
                       </Link>
                       .
@@ -545,7 +545,7 @@ export const Cuenta: FC = () => {
                 <button
                   type="submit"
                   disabled={busy || !nombre || !email || password.length < 6 || !aceptaTerminos || !aceptaPrivacidad || !aceptaCookies}
-                  className="flex items-center justify-center gap-2 rounded-xl bg-acid px-5 py-3.5 text-sm font-black uppercase tracking-widest text-ink transition hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3.5 text-sm font-black uppercase tracking-widest text-white transition hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {busy ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
                   Crear mi cuenta
@@ -554,7 +554,7 @@ export const Cuenta: FC = () => {
             )}
 
             {token === null && !user && (
-              <p className="mt-4 text-center text-xs text-zinc-600">
+              <p className="mt-4 text-center text-xs text-stone-400">
                 ¿Acabaste de pedir sin cuenta? Crea una con el mismo correo del pedido y podrás ver su estado real.
               </p>
             )}
@@ -563,8 +563,8 @@ export const Cuenta: FC = () => {
             <div className="mt-6 flex items-center justify-center gap-3 rounded-xl bg-green-500/5 p-4 border border-green-500/20">
               <ShieldCheck className="h-5 w-5 text-green-500" />
               <div className="text-center">
-                <p className="text-[10px] font-bold text-white">Protegido por Draxel</p>
-                <p className="text-[9px] text-zinc-500">Tu información está segura</p>
+                <p className="text-[10px] font-bold text-ink">Protegido por Draxel</p>
+                <p className="text-[9px] text-stone-500">Tu información está segura</p>
               </div>
             </div>
           </div>

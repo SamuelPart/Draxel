@@ -68,7 +68,7 @@ export const FilterSheet: FC<FilterSheetProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-ink/70 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-paper/70 backdrop-blur-[2px]"
             onClick={onClose}
             aria-hidden="true"
           />
@@ -99,15 +99,15 @@ export const FilterSheet: FC<FilterSheetProps> = ({
             {/* Encabezado */}
             <div className="flex shrink-0 items-center justify-between px-5 pb-3 pt-2">
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-4 w-4 text-acid" aria-hidden="true" />
-                <h2 className="font-display text-lg font-bold text-white">Filtros</h2>
-                {anyFilter && <span className="h-2 w-2 rounded-full bg-acid" aria-hidden="true" />}
+                <SlidersHorizontal className="h-4 w-4 text-accent" aria-hidden="true" />
+                <h2 className="font-display text-lg font-bold text-ink">Filtros</h2>
+                {anyFilter && <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Cerrar filtros"
-                className="grid h-9 w-9 place-items-center rounded-full bg-card text-zinc-400 ring-1 ring-line transition hover:text-white active:scale-95"
+                className="grid h-9 w-9 place-items-center rounded-full bg-card text-stone-600 ring-1 ring-line transition hover:text-ink active:scale-95"
               >
                 <X size={18} aria-hidden="true" />
               </button>
@@ -117,21 +117,21 @@ export const FilterSheet: FC<FilterSheetProps> = ({
             <div className="-mx-5 min-h-0 flex-1 space-y-5 overflow-y-auto px-5 pb-4">
               {/* Búsqueda */}
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500" />
                 <input
                   type="search"
                   inputMode="search"
                   value={filters.busqueda}
                   onChange={(e) => setBusqueda(e.target.value)}
                   placeholder="Buscar en el catálogo…"
-                  className="w-full rounded-xl bg-card py-3 pl-10 pr-3.5 text-sm text-white ring-1 ring-line outline-none transition placeholder:text-zinc-600 focus:ring-volt"
+                  className="w-full rounded-xl bg-card py-3 pl-10 pr-3.5 text-sm text-ink ring-1 ring-line outline-none transition placeholder:text-stone-400 focus:ring-accent"
                   onPointerDown={(e) => e.stopPropagation()}
                 />
               </div>
 
               {/* Precio */}
               <fieldset>
-                <legend className="mb-3 text-xs font-bold uppercase tracking-widest text-zinc-500">
+                <legend className="mb-3 text-xs font-bold uppercase tracking-widest text-stone-500">
                   Precio (S/)
                 </legend>
                 <div className="flex items-center gap-2">
@@ -144,9 +144,9 @@ export const FilterSheet: FC<FilterSheetProps> = ({
                     onBlur={onApplyPrecio}
                     onKeyDown={(e) => e.key === 'Enter' && onApplyPrecio()}
                     placeholder="Mín"
-                    className="w-full rounded-lg bg-card px-3 py-3 text-sm text-white ring-1 ring-line outline-none focus:ring-volt"
+                    className="w-full rounded-lg bg-card px-3 py-3 text-sm text-ink ring-1 ring-line outline-none focus:ring-accent"
                   />
-                  <span className="text-zinc-600">–</span>
+                  <span className="text-stone-400">–</span>
                   <input
                     type="number"
                     min={0}
@@ -156,14 +156,14 @@ export const FilterSheet: FC<FilterSheetProps> = ({
                     onBlur={onApplyPrecio}
                     onKeyDown={(e) => e.key === 'Enter' && onApplyPrecio()}
                     placeholder="Máx"
-                    className="w-full rounded-lg bg-card px-3 py-3 text-sm text-white ring-1 ring-line outline-none focus:ring-volt"
+                    className="w-full rounded-lg bg-card px-3 py-3 text-sm text-ink ring-1 ring-line outline-none focus:ring-accent"
                   />
                 </div>
                 {(filters.precioMin != null || filters.precioMax != null) && (
                   <button
                     type="button"
                     onClick={clearPrecio}
-                    className="mt-2 text-xs font-medium text-volt"
+                    className="mt-2 text-xs font-medium text-accent"
                   >
                     Quitar rango
                   </button>
@@ -172,7 +172,7 @@ export const FilterSheet: FC<FilterSheetProps> = ({
 
               {/* Tallas */}
               <fieldset>
-                <legend className="mb-3 text-xs font-bold uppercase tracking-widest text-zinc-500">
+                <legend className="mb-3 text-xs font-bold uppercase tracking-widest text-stone-500">
                   Talla
                 </legend>
                 <div className="flex flex-wrap gap-1.5">
@@ -184,8 +184,8 @@ export const FilterSheet: FC<FilterSheetProps> = ({
                       aria-pressed={filters.tallas.includes(t)}
                       className={`rounded-lg px-3.5 py-2.5 text-xs font-bold transition active:scale-95 ${
                         filters.tallas.includes(t)
-                          ? 'bg-acid text-ink'
-                          : 'text-zinc-400 ring-1 ring-line active:bg-white/5'
+                          ? 'bg-accent text-white'
+                          : 'text-stone-600 ring-1 ring-line active:bg-ink/5'
                       }`}
                     >
                       {t}
@@ -196,7 +196,7 @@ export const FilterSheet: FC<FilterSheetProps> = ({
 
               {/* Disponibilidad */}
               <label className="flex cursor-pointer items-center justify-between rounded-xl bg-card p-4 ring-1 ring-line">
-                <span className="text-sm font-medium text-zinc-300">Solo disponibles</span>
+                <span className="text-sm font-medium text-stone-700">Solo disponibles</span>
                 <input
                   type="checkbox"
                   checked={filters.soloDisponibles}
@@ -204,7 +204,7 @@ export const FilterSheet: FC<FilterSheetProps> = ({
                   className="peer sr-only"
                 />
                 <span
-                  className="relative shrink-0 rounded-full bg-line transition peer-checked:bg-acid"
+                  className="relative shrink-0 rounded-full bg-line transition peer-checked:bg-accent"
                   style={{ height: 22, width: 40 }}
                 >
                   <span
@@ -223,7 +223,7 @@ export const FilterSheet: FC<FilterSheetProps> = ({
                     onClear()
                     onClose()
                   }}
-                  className="flex items-center gap-1.5 text-xs font-bold text-zinc-400 transition hover:text-acid"
+                  className="flex items-center gap-1.5 text-xs font-bold text-stone-600 transition hover:text-accent"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" /> Limpiar filtros
                 </button>
@@ -235,7 +235,7 @@ export const FilterSheet: FC<FilterSheetProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex h-12 w-full items-center justify-center rounded-xl bg-acid font-display text-sm font-bold text-ink shadow-[0_0_24px_rgba(204,255,0,0.35)] transition active:scale-[0.98]"
+                className="flex h-12 w-full items-center justify-center rounded-xl bg-accent font-display text-sm font-bold text-white shadow-md transition active:scale-[0.98]"
               >
                 Ver {resultCount} producto{resultCount === 1 ? '' : 's'}
               </button>

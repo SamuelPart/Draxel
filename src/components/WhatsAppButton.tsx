@@ -42,10 +42,10 @@ export const WhatsAppButton: FC = () => {
             className="absolute inset-0 -z-10 rounded-full bg-[#25d366]/20 blur-xl"
           />
           <span className="relative flex h-full w-full items-center justify-center rounded-full bg-[#25d366] shadow-[0_8px_28px_rgba(37,211,102,0.45)] transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
-            <MessageCircle size={26} className="text-white" strokeWidth={2.2} aria-hidden="true" />
+            <MessageCircle size={26} className="text-ink" strokeWidth={2.2} aria-hidden="true" />
           </span>
           {/* Tooltip */}
-          <span className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-lg border border-line bg-card/95 px-3 py-1.5 text-xs font-medium text-white opacity-0 backdrop-blur transition-opacity duration-200 group-hover:opacity-100 md:group-hover:-mr-3">
+          <span className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-lg border border-line bg-card/95 px-3 py-1.5 text-xs font-medium text-ink opacity-0 backdrop-blur transition-opacity duration-200 group-hover:opacity-100 md:group-hover:-mr-3">
             ¿Dudas? Escríbenos
           </span>
         </motion.a>

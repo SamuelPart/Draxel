@@ -61,7 +61,7 @@ const product = quickViewId ? products.find(p => p.id === quickViewId) : undefin
     <AnimatePresence>
       {product && (
         <motion.div
-          className="fixed inset-0 z-50 grid place-items-center bg-ink/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 grid place-items-center bg-paper/80 p-4 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -73,7 +73,7 @@ const product = quickViewId ? products.find(p => p.id === quickViewId) : undefin
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.94, opacity: 0, y: 20 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-3xl glass ring-1 ring-white/10 md:grid-cols-2 md:overflow-hidden"
+            className="grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-3xl glass ring-1 ring-ink/10 md:grid-cols-2 md:overflow-hidden"
           >
             {/* Galería */}
             <div className="relative">
@@ -90,7 +90,7 @@ const product = quickViewId ? products.find(p => p.id === quickViewId) : undefin
                     aria-label={`Imagen ${i + 1}`}
                     onClick={() => setImg(i)}
                     className={`h-2 rounded-full transition-all ${
-                      i === img ? 'w-6 bg-acid' : 'w-2 bg-white/30'
+                      i === img ? 'w-6 bg-accent' : 'w-2 bg-paper/30'
                     }`}
                   />
                 ))}
@@ -98,7 +98,7 @@ const product = quickViewId ? products.find(p => p.id === quickViewId) : undefin
               <button
                 type="button"
                 onClick={() => setQuickView(null)}
-                className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-ink/60 backdrop-blur"
+                className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-paper/60 backdrop-blur"
                 aria-label="Cerrar"
               >
                 <X className="h-4 w-4" />
@@ -108,25 +108,25 @@ const product = quickViewId ? products.find(p => p.id === quickViewId) : undefin
             {/* Info */}
             <div className="flex flex-col gap-4 p-6 md:p-8">
               <div>
-                <p className="text-[11px] uppercase tracking-widest text-volt">
+                <p className="text-[11px] uppercase tracking-widest text-accent">
                   {CATEGORY_LABELS[product.categoria] ?? product.categoria}
                 </p>
-                <h2 className="mt-1 font-display text-2xl font-bold text-white">{product.nombre}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{product.descripcion}</p>
+                <h2 className="mt-1 font-display text-2xl font-bold text-ink">{product.nombre}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-stone-600">{product.descripcion}</p>
               </div>
 
               <div className="flex items-baseline gap-3">
-                <span className="font-display text-3xl font-bold text-acid">
+                <span className="font-display text-3xl font-bold text-accent">
                   {formatPrice(product.precio)}
                 </span>
-                <span className="text-xs text-zinc-500">
+                <span className="text-xs text-stone-500">
                   ★ {product.rating.toFixed(1)} · {product.reviews} reseñas
                 </span>
               </div>
 
               {product.tallas && (
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-600">
                     Talla
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -137,8 +137,8 @@ const product = quickViewId ? products.find(p => p.id === quickViewId) : undefin
                         onClick={() => setTalla(t)}
                         className={`min-w-10 rounded-lg px-3 py-2 text-xs font-semibold ring-1 transition ${
                           talla === t
-                            ? 'bg-acid text-ink ring-acid'
-                            : 'text-zinc-300 ring-white/15 hover:ring-white/40'
+                            ? 'bg-accent text-white ring-accent'
+                            : 'text-stone-700 ring-ink/15 hover:ring-ink/40'
                         }`}
                       >
                         {t}
@@ -150,7 +150,7 @@ const product = quickViewId ? products.find(p => p.id === quickViewId) : undefin
 
               {product.variantes && (
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-600">
                     {product.categoria === 'gadgets' ? 'Color / Capacidad' : 'Variante'}
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -161,8 +161,8 @@ const product = quickViewId ? products.find(p => p.id === quickViewId) : undefin
                         onClick={() => setVariante(v)}
                         className={`rounded-lg px-3 py-2 text-xs font-semibold ring-1 transition ${
                           variante === v
-                            ? 'bg-volt text-ink ring-volt'
-                            : 'text-zinc-300 ring-white/15 hover:ring-white/40'
+                            ? 'bg-accent text-white ring-accent'
+                            : 'text-stone-700 ring-ink/15 hover:ring-ink/40'
                         }`}
                       >
                         {v}
@@ -183,7 +183,7 @@ const product = quickViewId ? products.find(p => p.id === quickViewId) : undefin
                 <Link
                   to={`/producto/${product.id}`}
                   onClick={() => setQuickView(null)}
-                  className="rounded-xl px-5 py-3.5 text-sm font-semibold ring-1 ring-white/15 transition hover:bg-white/10"
+                  className="rounded-xl px-5 py-3.5 text-sm font-semibold ring-1 ring-ink/15 transition hover:bg-accent-soft"
                 >
                   Ver detalle
                 </Link>

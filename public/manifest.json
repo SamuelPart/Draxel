@@ -1,11 +1,11 @@
 {
-  "name": "DRAXEL — Tech · Street · Sneakers",
+  "name": "DRAXEL — Colección",
   "short_name": "DRAXEL",
-  "description": "DRAXEL — tienda de gadgets tecnológicos, streetwear, sneakers y accesorios. Drops de alto impacto.",
+  "description": "DRAXEL — selección curada de tecnología, moda y calzado.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#09090b",
-  "theme_color": "#ccff00",
+  "background_color": "#f7f4ef",
+  "theme_color": "#1c1a17",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -15,10 +15,10 @@ export const ProductGridSkeleton: FC<{ count?: number }> = ({ count = 4 }) => (
 
 export const ProductsError: FC<{ message: string; onRetry: () => void }> = ({ message, onRetry }) => (
   <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-line p-12 text-center">
-    <p className="text-sm text-zinc-400">{message}</p>
+    <p className="text-sm text-stone-600">{message}</p>
     <button
       onClick={onRetry}
-      className="mt-4 rounded-full bg-acid px-5 py-2 text-xs font-bold text-ink transition hover:scale-105"
+      className="mt-4 rounded-full bg-accent px-5 py-2 text-xs font-bold text-white transition hover:scale-105"
     >
       Reintentar
     </button>

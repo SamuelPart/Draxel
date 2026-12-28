@@ -26,7 +26,7 @@ export const AdminOrders: FC = () => {
       case 'enviado': return 'bg-indigo-900/30 border border-indigo-500/40 text-indigo-300'
       case 'entregado': return 'bg-green-900/30 border border-green-500/40 text-green-300'
       case 'cancelado': return 'bg-red-900/30 border border-red-500/40 text-red-300'
-      default: return 'bg-zinc-900/30 border border-zinc-600/50 text-zinc-400'
+      default: return 'bg-stone-100/30 border border-stone-400/50 text-stone-600'
     }
   }
 
@@ -37,19 +37,19 @@ export const AdminOrders: FC = () => {
           <button
             type="button"
             onClick={() => window.history.back()}
-            className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-white transition hover:bg-white/10"
+            className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-ink transition hover:bg-accent-soft"
           >
             <ArrowLeft className="h-4 w-4" />
             Volver
           </button>
-          <h1 className="font-display text-xl font-bold text-white">Administrar pedidos</h1>
+          <h1 className="font-display text-xl font-bold text-ink">Administrar pedidos</h1>
         </div>
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-card ring-1 ring-line">
-            <Package className="h-10 w-10 text-zinc-500" />
+            <Package className="h-10 w-10 text-stone-500" />
           </div>
-          <h2 className="text-lg font-bold text-white">No hay pedidos aún</h2>
-          <p className="mt-2 text-sm text-zinc-400">
+          <h2 className="text-lg font-bold text-ink">No hay pedidos aún</h2>
+          <p className="mt-2 text-sm text-stone-600">
             Cuando un cliente complete su compra, aparecerá aquí para que verifiques el pago y autorices el envío.
           </p>
         </div>
@@ -64,24 +64,24 @@ export const AdminOrders: FC = () => {
           <button
             type="button"
             onClick={() => window.history.back()}
-            className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-white transition hover:bg-white/10"
+            className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-ink transition hover:bg-accent-soft"
           >
             <ArrowLeft className="h-4 w-4" />
             Volver
           </button>
-          <h1 className="font-display text-xl font-bold text-white">Administrar pedidos</h1>
+          <h1 className="font-display text-xl font-bold text-ink">Administrar pedidos</h1>
         </div>
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-white transition hover:bg-white/10"
+          className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-ink transition hover:bg-accent-soft"
         >
           <RefreshCw className="h-4 w-4" /> Actualizar
         </button>
       </div>
 
-      <p className="mb-6 text-sm text-zinc-400">
-        Total de pedidos: <span className="text-white font-bold">{orders.length}</span>
+      <p className="mb-6 text-sm text-stone-600">
+        Total de pedidos: <span className="text-ink font-bold">{orders.length}</span>
       </p>
 
       <div className="space-y-4">
@@ -94,69 +94,69 @@ export const AdminOrders: FC = () => {
               exit={{ opacity: 0, height: 0 }}
               className="rounded-2xl bg-card ring-1 ring-line overflow-hidden border"
             >
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 border-b border-white/5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 border-b border-ink/5">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Folio</p>
-                  <p className="font-mono text-sm font-bold text-white">{order.folio}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-stone-500">Folio</p>
+                  <p className="font-mono text-sm font-bold text-ink">{order.folio}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Fecha</p>
-                  <p className="text-sm text-zinc-400">{new Date(order.createdAt).toLocaleString('es-PE')}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-stone-500">Fecha</p>
+                  <p className="text-sm text-stone-600">{new Date(order.createdAt).toLocaleString('es-PE')}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Cliente</p>
-                  <p className="text-sm text-white truncate">{order.customer.nombre}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-stone-500">Cliente</p>
+                  <p className="text-sm text-ink truncate">{order.customer.nombre}</p>
                 </div>
                 <div className="sm:col-span-2 text-right">
-                  <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Total</p>
-                  <p className="text-sm font-bold text-acid">{formatPrice(order.total)}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-stone-500">Total</p>
+                  <p className="text-sm font-bold text-accent">{formatPrice(order.total)}</p>
                 </div>
               </div>
 
-              <div className="p-4 border-b border-white/5 bg-white/3">
+              <div className="p-4 border-b border-ink/5 bg-paper/3">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
                   <div>
-                    <p className="text-xs text-zinc-500 uppercase">DNI</p>
-                    <p className="text-zinc-300">{order.customer.dni}</p>
+                    <p className="text-xs text-stone-500 uppercase">DNI</p>
+                    <p className="text-stone-700">{order.customer.dni}</p>
                   </div>
                   <div>
-                    <p className="text-xs text-zinc-500 uppercase">Método</p>
-                    <p className="text-zinc-300">{order.paymentMethod}</p>
+                    <p className="text-xs text-stone-500 uppercase">Método</p>
+                    <p className="text-stone-700">{order.paymentMethod}</p>
                   </div>
                   <div className="sm:col-span-2">
-                    <p className="text-xs text-zinc-500 uppercase">Dirección</p>
-                    <p className="text-zinc-300 truncate">
+                    <p className="text-xs text-stone-500 uppercase">Dirección</p>
+                    <p className="text-stone-700 truncate">
                       {order.customer.direccion}, {order.customer.distrito}, {order.customer.ciudad}
                     </p>
                   </div>
                   {order.paymentReference && (
                     <div className="sm:col-span-2">
-                      <p className="text-xs text-zinc-500 uppercase">Referencia / Yape-Plin</p>
-                      <p className="text-zinc-300 break-all">{order.paymentReference}</p>
+                      <p className="text-xs text-stone-500 uppercase">Referencia / Yape-Plin</p>
+                      <p className="text-stone-700 break-all">{order.paymentReference}</p>
                     </div>
                   )}
                 </div>
               </div>
 
-              <div className="p-4 border-b border-white/5">
-                <p className="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">
+              <div className="p-4 border-b border-ink/5">
+                <p className="text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">
                   Productos ({order.items.length})
                 </p>
                 <div className="grid gap-2">
                   {order.items.map((item) => (
                     <div
                       key={`${item.productId}-${item.talla}-${item.variante}`}
-                      className="flex items-center gap-2 rounded-lg bg-white/5 px-3 py-2 border border-white/5"
+                      className="flex items-center gap-2 rounded-lg bg-ink/5 px-3 py-2 border border-ink/5"
                     >
-                      <span className="text-xs text-zinc-400">x{item.cantidad}</span>
-                      <span className="flex-1 text-sm text-white truncate">{item.nombre}</span>
+                      <span className="text-xs text-stone-600">x{item.cantidad}</span>
+                      <span className="flex-1 text-sm text-ink truncate">{item.nombre}</span>
                       {item.talla && (
-                        <span className="text-xs text-zinc-500">T: {item.talla}</span>
+                        <span className="text-xs text-stone-500">T: {item.talla}</span>
                       )}
                       {item.variante && (
-                        <span className="text-xs text-zinc-500">{item.variante}</span>
+                        <span className="text-xs text-stone-500">{item.variante}</span>
                       )}
-                      <span className="text-sm font-bold text-white">
+                      <span className="text-sm font-bold text-ink">
                         {formatPrice(item.precio * item.cantidad)}
                       </span>
                     </div>
@@ -165,11 +165,11 @@ export const AdminOrders: FC = () => {
               </div>
 
               <div className="px-4 pb-4 flex items-center gap-3">
-                <span className="text-xs font-bold text-zinc-500 uppercase">Estado:</span>
+                <span className="text-xs font-bold text-stone-500 uppercase">Estado:</span>
                 <select
                   value={order.status}
                   onChange={(e) => updateStatus(order.folio, e.target.value as import('../store/orders').OrderStatus)}
-                  className="flex-1 rounded-xl bg-zinc-900/50 border border-zinc-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-acid transition"
+                  className="flex-1 rounded-xl bg-stone-100/50 border border-stone-300 px-3 py-2 text-sm text-ink focus:outline-none focus:border-accent transition"
                 >
                   {STATUS_OPTIONS.map((s) => (
                     <option key={s.value} value={s.value}>
@@ -196,7 +196,7 @@ export const AdminOrders: FC = () => {
 
               <Link
                 to={`/mis-pedidos?folio=${order.folio}`}
-                className="px-4 pb-3 text-xs text-zinc-400 hover:text-white transition underline"
+                className="px-4 pb-3 text-xs text-stone-600 hover:text-ink transition underline"
               >
                 Ver como cliente
               </Link>

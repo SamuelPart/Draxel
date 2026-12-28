@@ -28,7 +28,7 @@ export const Favorites: FC = () => {
           noindex
         />
         <div className="mb-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-volt">Tu colección</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">Tu colección</p>
           <h1 className="mt-1 text-3xl font-bold md:text-4xl">Favoritos</h1>
         </div>
         <ProductGridSkeleton count={4} />
@@ -46,7 +46,7 @@ export const Favorites: FC = () => {
           noindex
         />
         <div className="mb-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-volt">Tu colección</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">Tu colección</p>
           <h1 className="mt-1 text-3xl font-bold md:text-4xl">Favoritos</h1>
         </div>
         <ProductsError message={error} onRetry={refetch} />
@@ -64,24 +64,24 @@ export const Favorites: FC = () => {
       />
       <div className="mb-6 flex items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-volt">Tu colección</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">Tu colección</p>
           <h1 className="mt-1 text-3xl font-bold md:text-4xl">Favoritos</h1>
-          <p className="mt-1 text-sm text-white/50">{favProducts.length} producto{favProducts.length === 1 ? '' : 's'}</p>
+          <p className="mt-1 text-sm text-ink/50">{favProducts.length} producto{favProducts.length === 1 ? '' : 's'}</p>
         </div>
       </div>
 
       {favProducts.length === 0 ? (
         <div className="glass flex flex-col items-center gap-3 rounded-3xl border border-line px-6 py-16 text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-card text-volt">
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-card text-accent">
             <HeartCrack size={26} aria-hidden="true" />
           </span>
           <h2 className="text-lg font-semibold">Aún no tienes favoritos</h2>
-          <p className="max-w-xs text-sm text-white/50">
+          <p className="max-w-xs text-sm text-ink/50">
             Toca el corazón en cualquier producto para guardarlo aquí.
           </p>
           <Link
             to="/tienda"
-            className="mt-2 inline-flex h-11 items-center rounded-full bg-acid px-5 text-sm font-bold text-ink shadow-[0_0_24px_rgba(204,255,0,0.35)]"
+            className="mt-2 inline-flex h-11 items-center rounded-full bg-accent px-5 text-sm font-bold text-white shadow-md"
           >
             Ver tienda
           </Link>

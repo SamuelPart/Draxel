@@ -60,7 +60,7 @@ export function SplineScene({ scene, className }: SplineSceneProps) {
         <Suspense
           fallback={
             <div className="flex h-full w-full items-center justify-center">
-              <ScanlineLoader isIndeterminate color="acid" label="SYSTEM LOADING" className="max-w-[240px]" />
+              <ScanlineLoader isIndeterminate color="accent" label="SYSTEM LOADING" className="max-w-[240px]" />
             </div>
           }
         >

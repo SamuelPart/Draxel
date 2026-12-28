@@ -9,7 +9,7 @@ import { useUIStore } from '../../store/ui'
 const Badge: FC<{ count: number }> = ({ count }) =>
   count > 0 ? (
     <span
-      className="absolute -top-1 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-acid px-1 text-[10px] font-bold text-ink shadow-[0_0_10px_rgba(204,255,0,0.5)]"
+      className="absolute -top-1 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white shadow-md"
       aria-hidden="true"
     >
       {count}
@@ -37,7 +37,7 @@ export const BottomNav: FC = () => {
           to="/"
           aria-label="Inicio"
           className={`relative flex h-12 w-16 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-medium transition-colors ${
-            active('/') ? 'text-acid' : 'text-white/55 hover:text-white/80'
+            active('/') ? 'text-accent' : 'text-ink/55 hover:text-ink/80'
           }`}
         >
           <Home size={22} strokeWidth={active('/') ? 2.4 : 1.8} aria-hidden="true" />
@@ -49,7 +49,7 @@ export const BottomNav: FC = () => {
           to="/tienda"
           aria-label="Tienda"
           className={`relative flex h-12 w-16 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-medium transition-colors ${
-            active('/tienda') ? 'text-acid' : 'text-white/55 hover:text-white/80'
+            active('/tienda') ? 'text-accent' : 'text-ink/55 hover:text-ink/80'
           }`}
         >
           <Store size={22} strokeWidth={active('/tienda') ? 2.4 : 1.8} aria-hidden="true" />
@@ -61,7 +61,7 @@ export const BottomNav: FC = () => {
           type="button"
           onClick={openCart}
           aria-label={`Carrito, ${cartCount(items)} artículos`}
-          className="relative flex h-12 w-16 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-medium text-white/55 transition-colors active:text-white"
+          className="relative flex h-12 w-16 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-medium text-ink/55 transition-colors active:text-ink"
         >
           <span className="relative">
             <ShoppingCart size={22} strokeWidth={1.8} aria-hidden="true" />
@@ -75,7 +75,7 @@ export const BottomNav: FC = () => {
           to="/favoritos"
           aria-label={`Favoritos, ${favCount}`}
           className={`relative flex h-12 w-16 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-medium transition-colors ${
-            active('/favoritos') ? 'text-acid' : 'text-white/55 hover:text-white/80'
+            active('/favoritos') ? 'text-accent' : 'text-ink/55 hover:text-ink/80'
           }`}
         >
           <span className="relative">
@@ -90,7 +90,7 @@ export const BottomNav: FC = () => {
           to="/mis-pedidos"
           aria-label="Mis pedidos"
           className={`relative flex h-12 w-16 flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-medium transition-colors ${
-            active('/mis-pedidos') ? 'text-acid' : 'text-white/55 hover:text-white/80'
+            active('/mis-pedidos') ? 'text-accent' : 'text-ink/55 hover:text-ink/80'
           }`}
         >
           <span className="relative">
@@ -107,7 +107,7 @@ export const BottomNav: FC = () => {
             animate={{ scaleX: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="pointer-events-none absolute -top-px left-1/2 h-0.5 w-16 -translate-x-1/2 rounded-full bg-acid shadow-[0_0_12px_rgba(204,255,0,0.6)]"
+            className="pointer-events-none absolute -top-px left-1/2 h-0.5 w-16 -translate-x-1/2 rounded-full bg-accent shadow-md"
           />
         </AnimatePresence>
       </div>

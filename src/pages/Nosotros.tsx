@@ -14,7 +14,7 @@ import { PageMeta } from '../components/PageMeta'
 
 export const Nosotros = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-ink to-zinc-950">
+    <div className="min-h-screen bg-gradient-to-b from-paper to-stone-50">
       <PageMeta
         title="Nosotros — DRAXEL"
         description="Conoce a DRAXEL: streetwear premium con propósito, diseñado en Perú y producido con estándares globales."
@@ -31,23 +31,23 @@ export const Nosotros = () => {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="text-center"
           >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-volt/10 border border-volt/20 px-4 py-2">
-              <Zap className="h-4 w-4 text-volt" />
-              <span className="text-xs font-bold uppercase tracking-widest text-volt">Desde 2024</span>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-accent/10 border border-accent/20 px-4 py-2">
+              <Zap className="h-4 w-4 text-accent" />
+              <span className="text-xs font-bold uppercase tracking-widest text-accent">Desde 2024</span>
             </div>
 
-            <h1 className="font-display text-5xl font-bold text-white sm:text-6xl lg:text-7xl">
+            <h1 className="font-display text-5xl font-bold text-ink sm:text-6xl lg:text-7xl">
               DRAXEL
             </h1>
 
-            <p className="mt-6 max-w-2xl mx-auto text-lg text-zinc-400">
+            <p className="mt-6 max-w-2xl mx-auto text-lg text-stone-600">
               Streetwear premium con propósito. Cada prenda cuenta una historia de innovación,
               calidad y expresión personal.
             </p>
 
             <Link
               to="/tienda"
-              className="mt-10 inline-flex items-center gap-2 rounded-xl bg-acid px-8 py-4 text-sm font-black uppercase tracking-widest text-ink transition hover:opacity-90 hover:scale-105"
+              className="mt-10 inline-flex items-center gap-2 rounded-xl bg-accent px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition hover:opacity-90 hover:scale-105"
             >
               Explorar el catálogo
               <ArrowRight className="h-4 w-4" />
@@ -57,7 +57,7 @@ export const Nosotros = () => {
       </section>
 
       {/* Mission */}
-      <section className="border-y border-white/5 bg-white/[0.02]">
+      <section className="border-y border-ink/5 bg-white/[0.02]">
         <div className="mx-auto max-w-7xl px-5 py-20">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -66,10 +66,10 @@ export const Nosotros = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+              <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">
                 Nuestra misión
               </h2>
-              <p className="mt-6 text-lg text-zinc-400 leading-relaxed">
+              <p className="mt-6 text-lg text-stone-600 leading-relaxed">
                 Crear piezas que van más allá de la moda. Cada diseño DRAXEL es una declaración
                 de identidad, diseñada en Perú y producida con estándares globales de calidad.
               </p>
@@ -92,11 +92,11 @@ export const Nosotros = () => {
                   key={item.label}
                   className="rounded-2xl bg-card p-6 ring-1 ring-line"
                 >
-                  <item.icon className="mb-3 h-8 w-8 text-acid" />
-                  <h3 className="text-sm font-bold uppercase tracking-widest text-white">
+                  <item.icon className="mb-3 h-8 w-8 text-accent" />
+                  <h3 className="text-sm font-bold uppercase tracking-widest text-ink">
                     {item.label}
                   </h3>
-                  <p className="mt-2 text-xs text-zinc-500">{item.desc}</p>
+                  <p className="mt-2 text-xs text-stone-500">{item.desc}</p>
                 </div>
               ))}
             </motion.div>
@@ -107,10 +107,10 @@ export const Nosotros = () => {
       {/* Values */}
       <section className="mx-auto max-w-7xl px-5 py-24">
         <div className="text-center mb-16">
-          <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">
             Nuestros valores
           </h2>
-          <p className="mt-4 text-zinc-400">Lo que nos define</p>
+          <p className="mt-4 text-stone-600">Lo que nos define</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
@@ -118,7 +118,7 @@ export const Nosotros = () => {
             {
               icon: Users,
               title: 'Comunidad',
-              desc: 'Conectamos a amantes del streetwear a través de cada drop. Tu voz importa.'
+              desc: 'Conectamos a amantes de la moda a través de cada colección. Tu voz importa.'
             },
             {
               icon: ShieldCheck,
@@ -137,36 +137,36 @@ export const Nosotros = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="group rounded-2xl bg-card p-8 ring-1 ring-line transition hover:ring-volt/50 hover:shadow-[0_0_30px_rgba(0,240,255,0.1)]"
+              className="group rounded-2xl bg-card p-8 ring-1 ring-line transition hover:ring-accent/50 hover:shadow-md"
             >
-              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-volt/10 ring-1 ring-volt/20">
-                <value.icon className="h-8 w-8 text-volt" />
+              <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/10 ring-1 ring-accent/20">
+                <value.icon className="h-8 w-8 text-accent" />
               </div>
 
-              <h3 className="mb-4 text-xl font-bold text-white">{value.title}</h3>
-              <p className="text-zinc-400 leading-relaxed">{value.desc}</p>
+              <h3 className="mb-4 text-xl font-bold text-ink">{value.title}</h3>
+              <p className="text-stone-600 leading-relaxed">{value.desc}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
       {/* Stats */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-volt/10 to-acid/10 py-20">
+      <section className="relative overflow-hidden bg-gradient-to-r from-accent/10 to-accent/10 py-20">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xKSIvPjwvc3ZnPg==')] opacity-40" />
 
         <div className="relative mx-auto max-w-7xl px-5">
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {[
               { value: '500+', label: 'Clientes felices' },
-              { value: '50+', label: 'Drops lanzados' },
+              { value: '50+', label: 'Colecciones lanzadas' },
               { value: '25+', label: 'Países' },
               { value: '100%', label: 'Garantía' }
             ].map((stat) => (
               <div key={stat.label} className="text-center">
-                <p className="font-display text-4xl font-bold text-white sm:text-5xl">
+                <p className="font-display text-4xl font-bold text-ink sm:text-5xl">
                   {stat.value}
                 </p>
-                <p className="mt-2 text-sm font-bold uppercase tracking-widest text-volt">
+                <p className="mt-2 text-sm font-bold uppercase tracking-widest text-accent">
                   {stat.label}
                 </p>
               </div>
@@ -178,10 +178,10 @@ export const Nosotros = () => {
       {/* Trust */}
       <section className="mx-auto max-w-7xl px-5 py-24">
         <div className="text-center mb-16">
-          <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">
             Por qué elegirnos
           </h2>
-          <p className="mt-4 text-zinc-400">Confianza garantizada</p>
+          <p className="mt-4 text-stone-600">Confianza garantizada</p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -201,10 +201,10 @@ export const Nosotros = () => {
               transition={{ duration: 0.4, delay: idx * 0.05 }}
               className="flex items-center gap-3 rounded-xl bg-card p-5 ring-1 ring-line"
             >
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-acid/10 ring-1 ring-acid/20">
-                <CheckCircle className="h-3.5 w-3.5 text-acid" />
+              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-accent/10 ring-1 ring-accent/20">
+                <CheckCircle className="h-3.5 w-3.5 text-accent" />
               </div>
-              <span className="text-sm font-bold text-zinc-300">{item.check}</span>
+              <span className="text-sm font-bold text-stone-700">{item.check}</span>
             </motion.div>
           ))}
         </div>
@@ -216,21 +216,21 @@ export const Nosotros = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-volt to-acid p-12 text-center sm:p-16"
+          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-accent p-12 text-center sm:p-16"
         >
           <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xKSIvPjwvc3ZnPg==')] opacity-20" />
 
           <div className="relative">
-            <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold text-ink sm:text-4xl">
               ¿Listo para unirte?
             </h2>
-            <p className="mt-4 max-w-lg mx-auto text-white/80">
-              Únete a la comunidad DRAXEL y recibe acceso anticipado a drops exclusivos.
+            <p className="mt-4 max-w-lg mx-auto text-ink/80">
+              Únete a la comunidad DRAXEL y recibe acceso anticipado a piezas exclusivas.
             </p>
 
             <Link
               to="/tienda"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-ink px-8 py-4 text-sm font-black uppercase tracking-widest text-white transition hover:opacity-90 hover:scale-105"
+              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-paper px-8 py-4 text-sm font-black uppercase tracking-widest text-ink transition hover:opacity-90 hover:scale-105"
             >
               Comprar ahora
               <ArrowRight className="h-4 w-4" />
@@ -240,28 +240,28 @@ export const Nosotros = () => {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/5 py-12">
+      <footer className="border-t border-ink/5 py-12">
         <div className="mx-auto max-w-7xl px-5">
           <div className="flex flex-col items-center gap-6 text-center">
             <div className="flex items-center gap-2">
-              <Zap className="h-6 w-6 text-volt" />
-              <span className="font-display text-2xl font-bold text-white">DRAXEL</span>
+              <Zap className="h-6 w-6 text-accent" />
+              <span className="font-display text-2xl font-bold text-ink">DRAXEL</span>
             </div>
 
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-stone-500">
               Streetwear premium desde Perú, para el mundo.
             </p>
 
-            <div className="flex items-center gap-6 text-xs text-zinc-500">
-              <Link to="/terminos" className="transition hover:text-white">Términos</Link>
-              <Link to="/privacidad" className="transition hover:text-white">Privacidad</Link>
-              <Link to="/reclamaciones" className="flex items-center gap-1.5 text-zinc-400 transition hover:text-white">
+            <div className="flex items-center gap-6 text-xs text-stone-500">
+              <Link to="/terminos" className="transition hover:text-ink">Términos</Link>
+              <Link to="/privacidad" className="transition hover:text-ink">Privacidad</Link>
+              <Link to="/reclamaciones" className="flex items-center gap-1.5 text-stone-600 transition hover:text-ink">
                 <span>Libro de Reclamaciones</span>
                 <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">Perú</span>
               </Link>
             </div>
 
-            <p className="text-xs text-zinc-600">
+            <p className="text-xs text-stone-400">
               © 2024 DRAXEL. Todos los derechos reservados.
             </p>
           </div>

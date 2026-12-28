@@ -127,10 +127,10 @@ export const Reclamaciones: FC = () => {
   }
 
   const field =
-    'w-full rounded-xl bg-card px-4 py-3 text-sm text-white outline-none ring-1 ring-line transition focus:ring-volt'
+    'w-full rounded-xl bg-card px-4 py-3 text-sm text-ink outline-none ring-1 ring-line transition focus:ring-accent'
 
   return (
-    <div className="min-h-screen bg-ink pt-24 pb-16 px-5">
+    <div className="min-h-screen bg-paper pt-24 pb-16 px-5">
       <PageMeta
         title="Libro de Reclamaciones — DRAXEL"
         description="Libro de Reclamaciones de DRAXEL: registra tu reclamo, sugerencia o consulta y recibe respuesta en 24 horas hábiles."
@@ -145,17 +145,17 @@ export const Reclamaciones: FC = () => {
           className="mb-8"
         >
           <div className="mb-4 flex items-center gap-3">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-acid/10 ring-1 ring-acid/40">
-              <BookOpen className="h-6 w-6 text-acid" />
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent/10 ring-1 ring-accent/40">
+              <BookOpen className="h-6 w-6 text-accent" />
             </span>
             <div>
-              <h1 className="font-display text-3xl font-black tracking-tight text-white">Libro de Reclamaciones</h1>
-              <p className="text-sm text-zinc-400">Atención al cliente · DRAXEL</p>
+              <h1 className="font-display text-3xl font-black tracking-tight text-ink">Libro de Reclamaciones</h1>
+              <p className="text-sm text-stone-600">Atención al cliente · DRAXEL</p>
             </div>
           </div>
-          <p className="max-w-xl text-sm leading-relaxed text-zinc-400">
-            Este libro cumple con el <strong className="text-white">D.Leg. N.º 21678</strong> y la
-            <strong className="text-white"> Ley de Defensa del Consumidor (N.º 29571)</strong>. Puedes presentar
+          <p className="max-w-xl text-sm leading-relaxed text-stone-600">
+            Este libro cumple con el <strong className="text-ink">D.Leg. N.º 21678</strong> y la
+            <strong className="text-ink"> Ley de Defensa del Consumidor (N.º 29571)</strong>. Puedes presentar
             reclamos, sugerencias o consultas de forma presencial, por correo o a través de este formulario.
             Todos los registros se atienden de 9:00 a.m. a 6:00 p.m. (horario de Lima) y guardan constancia
             numérica para su seguimiento.
@@ -167,23 +167,23 @@ export const Reclamaciones: FC = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="mb-6 rounded-2xl bg-volt/10 p-4 ring-1 ring-volt/40"
+            className="mb-6 rounded-2xl bg-accent/10 p-4 ring-1 ring-accent/40"
           >
             <div className="flex items-center gap-3">
-              <CheckCircle className="h-6 w-6 shrink-0 text-volt" />
+              <CheckCircle className="h-6 w-6 shrink-0 text-accent" />
               <div className="min-w-0 flex-1 text-sm">
-                <p className="font-bold text-white">
-                  Registro recibido · Folio <span className="text-volt">{lastClaim.folio}</span>
+                <p className="font-bold text-ink">
+                  Registro recibido · Folio <span className="text-accent">{lastClaim.folio}</span>
                 </p>
                 {lastClaim.estado ? (
-                  <p className="text-zinc-400">
-                    Estado actual: <span className="text-volt">{lastClaim.estado}</span>
+                  <p className="text-stone-600">
+                    Estado actual: <span className="text-accent">{lastClaim.estado}</span>
                     {lastClaim.respuesta ? (
                       <span className="block">Respuesta del equipo: {lastClaim.respuesta}</span>
                     ) : null}
                   </p>
                 ) : (
-                  <p className="text-zinc-400">
+                  <p className="text-stone-600">
                     Guarda tu folio. Nuestro equipo te contactará en un máximo de 24 horas hábiles.
                   </p>
                 )}
@@ -192,7 +192,7 @@ export const Reclamaciones: FC = () => {
                 type="button"
                 onClick={() => setLastClaim(null)}
                 aria-label="Cerrar confirmación"
-                className="rounded-lg p-1 text-zinc-500 transition hover:bg-white/5 hover:text-zinc-300"
+                className="rounded-lg p-1 text-stone-500 transition hover:bg-ink/5 hover:text-stone-700"
               >
                 ✕
               </button>
@@ -216,8 +216,8 @@ export const Reclamaciones: FC = () => {
           >
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
             <div className="text-sm">
-              <p className="font-bold text-white">No pudimos registrar tu caso</p>
-              <p className="text-zinc-400">{error}</p>
+              <p className="font-bold text-ink">No pudimos registrar tu caso</p>
+              <p className="text-stone-600">{error}</p>
             </div>
           </motion.div>
         )}
@@ -226,7 +226,7 @@ export const Reclamaciones: FC = () => {
         <form onSubmit={register} className="grid gap-4 rounded-2xl bg-panel p-6 ring-1 ring-line">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="grid gap-1.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">Nombre completo</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-600">Nombre completo</span>
               <input
                 required
                 value={draft.nombre}
@@ -236,7 +236,7 @@ export const Reclamaciones: FC = () => {
               />
             </label>
             <label className="grid gap-1.5">
-              <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">Correo o WhatsApp</span>
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-600">Correo o WhatsApp</span>
               <input
                 required
                 value={draft.contacto}
@@ -247,7 +247,7 @@ export const Reclamaciones: FC = () => {
             </label>
           </div>
           <label className="grid gap-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">Tipo de registro</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-stone-600">Tipo de registro</span>
             <select
               value={draft.tipo}
               onChange={(e) => setDraft((d) => ({ ...d, tipo: e.target.value }))}
@@ -260,7 +260,7 @@ export const Reclamaciones: FC = () => {
             </select>
           </label>
           <label className="grid gap-1.5">
-            <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">Describe tu caso</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-stone-600">Describe tu caso</span>
             <textarea
               required
               rows={5}
@@ -271,13 +271,13 @@ export const Reclamaciones: FC = () => {
             />
           </label>
           <div className="flex items-center justify-between gap-3">
-            <p className="flex items-center gap-1.5 text-xs text-zinc-500">
-              <ShieldCheck className="h-3.5 w-3.5 text-volt" /> Datos protegidos — Ver política
+            <p className="flex items-center gap-1.5 text-xs text-stone-500">
+              <ShieldCheck className="h-3.5 w-3.5 text-accent" /> Datos protegidos — Ver política
             </p>
             <button
               type="submit"
               disabled={submitting}
-              className="flex items-center gap-2 rounded-xl bg-acid px-6 py-3 text-sm font-bold text-ink transition hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-white transition hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? 'Enviando…' : 'Registrar'} {submitting ? '' : <Send className="h-4 w-4" />}
             </button>
@@ -285,13 +285,13 @@ export const Reclamaciones: FC = () => {
         </form>
 
         {/* Registro público */}
-        <p className="mt-6 text-center text-sm text-zinc-500">
+        <p className="mt-6 text-center text-sm text-stone-500">
           Más información en nuestras páginas legales:
-          <Link to="/terminos" className="ml-1 text-volt underline-offset-2 hover:underline">Términos</Link>
-          <span className="mx-1.5 text-zinc-700">·</span>
-          <Link to="/privacidad" className="text-volt underline-offset-2 hover:underline">Privacidad</Link>
-          <span className="mx-1.5 text-zinc-700">·</span>
-          <Link to="/cookies" className="text-volt underline-offset-2 hover:underline">Cookies</Link>
+          <Link to="/terminos" className="ml-1 text-accent underline-offset-2 hover:underline">Términos</Link>
+          <span className="mx-1.5 text-stone-300">·</span>
+          <Link to="/privacidad" className="text-accent underline-offset-2 hover:underline">Privacidad</Link>
+          <span className="mx-1.5 text-stone-300">·</span>
+          <Link to="/cookies" className="text-accent underline-offset-2 hover:underline">Cookies</Link>
         </p>
       </div>
     </div>

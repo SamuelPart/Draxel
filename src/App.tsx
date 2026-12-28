@@ -92,7 +92,7 @@ export const App: FC = () => (
     <BrowserRouter>
       <ScrollToTop />
     <SessionGuard />
-    <div className="min-h-screen bg-ink text-white">
+    <div className="min-h-screen bg-paper text-ink">
       <Navbar />
       <AnimatedRoutes />
       <Footer />
@@ -100,11 +100,11 @@ export const App: FC = () => (
         location="bottom"
         buttonText="Aceptar"
         cookieName="draxelCookieConsent"
-        style={{ background: "#222", color: "#fff", fontSize: "14px" }}
-        buttonStyle={{ color: "#000", background: "#f8e71c", fontSize: "14px", fontWeight: "bold", borderRadius: "5px" }}
+        style={{ background: "#1c1a17", color: "#f7f4ef", fontSize: "14px" }}
+        buttonStyle={{ color: "#ffffff", background: "#8a6a3c", fontSize: "14px", fontWeight: "bold", borderRadius: "5px" }}
         expires={150}
       >
-        Utilizamos cookies para mejorar tu experiencia. Al navegar, aceptas nuestra <a href="/privacidad" style={{ color: "#f8e71c" }}>Política de Privacidad</a>.
+        Utilizamos cookies para mejorar tu experiencia. Al navegar, aceptas nuestra <a href="/privacidad" style={{ color: "#d9bf8f" }}>Política de Privacidad</a>.
       </CookieConsent>
       {/* Espaciador para que el Footer no quede oculto tras la barra inferior (solo móvil) */}
       <div className="h-16 md:hidden" aria-hidden="true" />

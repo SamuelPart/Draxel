@@ -99,14 +99,14 @@ export const MisPedidos: FC = () => {
         <button
           type="button"
           onClick={() => window.history.back()}
-          className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-white transition hover:bg-white/10"
+          className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-ink transition hover:bg-accent-soft"
         >
           <ArrowLeft className="h-4 w-4" />
           Volver
         </button>
-        <h1 className="font-display text-xl font-bold text-white">Mis pedidos</h1>
+        <h1 className="font-display text-xl font-bold text-ink">Mis pedidos</h1>
         {authUser && (
-          <span className="ml-auto text-xs text-zinc-500 truncate max-w-40">
+          <span className="ml-auto text-xs text-stone-500 truncate max-w-40">
             {authUser.nombre}
           </span>
         )}
@@ -123,19 +123,19 @@ export const MisPedidos: FC = () => {
       {!loggedIn && !loading && (
         <div className="mb-6 rounded-2xl bg-card ring-1 ring-line p-5">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-acid/15 text-acid">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-accent/15 text-accent">
               <User className="h-5.5 w-5.5" />
             </span>
             <div className="flex-1">
-              <h2 className="text-sm font-bold text-white">Tu cuenta te da más</h2>
-              <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+              <h2 className="text-sm font-bold text-ink">Tu cuenta te da más</h2>
+              <p className="mt-1 text-xs leading-relaxed text-stone-600">
                 Crea tu cuenta (gratis) o inicia sesión para ver el estado real de cada pedido:
                 verificado, en camino, entregado… y solo los tuyos.
               </p>
             </div>
             <Link
               to="/cuenta"
-              className="shrink-0 flex items-center justify-center gap-2 rounded-xl bg-acid px-4 py-2.5 text-xs font-black uppercase tracking-wider text-ink transition hover:opacity-90"
+              className="shrink-0 flex items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-xs font-black uppercase tracking-wider text-white transition hover:opacity-90"
             >
               <User className="h-4 w-4" />
               {apiError ? 'Ingresar' : 'Crear cuenta'}
@@ -146,7 +146,7 @@ export const MisPedidos: FC = () => {
 
       {showLoading ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <ScanlineLoader isIndeterminate color="acid" label="RECUPERANDO PEDIDOS" className="max-w-xs" />
+          <ScanlineLoader isIndeterminate color="accent" label="RECUPERANDO PEDIDOS" className="max-w-xs" />
         </div>
       ) : displayOrders.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
@@ -155,15 +155,15 @@ export const MisPedidos: FC = () => {
             animate={{ opacity: 1, scale: 1 }}
             className="mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-card ring-1 ring-line"
           >
-            <Package className="h-10 w-10 text-zinc-500" />
+            <Package className="h-10 w-10 text-stone-500" />
           </motion.div>
-          <h2 className="text-lg font-bold text-white">Todavía no tienes pedidos</h2>
-          <p className="mt-2 text-sm text-zinc-400">
+          <h2 className="text-lg font-bold text-ink">Todavía no tienes pedidos</h2>
+          <p className="mt-2 text-sm text-stone-600">
             Realiza tu primera compra y aquí verás el estado de cada pedido.
           </p>
           <Link
             to="/tienda"
-            className="mt-8 flex items-center gap-2 rounded-xl bg-acid px-6 py-3 text-sm font-bold text-ink transition hover:opacity-90"
+            className="mt-8 flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-bold text-white transition hover:opacity-90"
           >
             Ir a la tienda
           </Link>
@@ -178,28 +178,28 @@ export const MisPedidos: FC = () => {
               exit={{ opacity: 0, height: 0 }}
               className="rounded-2xl bg-card ring-1 ring-line overflow-hidden"
             >
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 border-b border-white/5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 border-b border-ink/5">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Folio</p>
-                  <p className="font-mono text-sm font-bold text-white">{order.folio}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-stone-500">Folio</p>
+                  <p className="font-mono text-sm font-bold text-ink">{order.folio}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Fecha</p>
-                  <p className="text-sm text-zinc-400">{new Date(order.createdAt).toLocaleDateString('es-PE')}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-stone-500">Fecha</p>
+                  <p className="text-sm text-stone-600">{new Date(order.createdAt).toLocaleDateString('es-PE')}</p>
                 </div>
                 <div className="sm:col-span-2">
-                  <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Método de pago</p>
-                  <p className="text-sm text-zinc-400">{order.paymentMethod}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-stone-500">Método de pago</p>
+                  <p className="text-sm text-stone-600">{order.paymentMethod}</p>
                 </div>
                 <div className="sm:col-span-2 text-right">
-                  <p className="text-xs font-bold uppercase tracking-widest text-zinc-500">Total</p>
-                  <p className="text-sm font-bold text-white">{formatPrice(order.total)}</p>
+                  <p className="text-xs font-bold uppercase tracking-widest text-stone-500">Total</p>
+                  <p className="text-sm font-bold text-ink">{formatPrice(order.total)}</p>
                 </div>
               </div>
 
-              <div className="p-4 border-b border-white/5 bg-white/3">
+              <div className="p-4 border-b border-ink/5 bg-paper/3">
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-bold text-zinc-500 uppercase">Estado del pedido</span>
+                  <span className="text-xs font-bold text-stone-500 uppercase">Estado del pedido</span>
                   <span
                     className={`flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-bold ${
                       order.status === 'pendiente'
@@ -242,11 +242,11 @@ export const MisPedidos: FC = () => {
                 {/* Stepper visual */}
                 <div className="relative mt-2 flex justify-between">
                   {/* Línea de fondo */}
-                  <div className="absolute top-4 left-0 h-0.5 w-full bg-zinc-800" />
+                  <div className="absolute top-4 left-0 h-0.5 w-full bg-stone-200" />
 
                   {/* Línea de progreso activa */}
                   <div
-                    className="absolute top-4 left-0 h-0.5 bg-volt transition-all duration-500"
+                    className="absolute top-4 left-0 h-0.5 bg-accent transition-all duration-500"
                     style={{
                       width: order.status === 'pendiente' ? '0%' :
                              order.status === 'pagado' || order.status === 'verificado' ? '33.33%' :
@@ -277,12 +277,12 @@ export const MisPedidos: FC = () => {
                     return (
                       <div key={step.label} className="relative flex flex-col items-center">
                         <div className={`z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 transition-colors duration-300 ${
-                          isCompleted ? 'bg-ink border-volt text-volt' : 'bg-card border-zinc-800 text-zinc-600'
-                        } ${isActive ? 'ring-4 ring-volt/20' : ''}`}>
+                          isCompleted ? 'bg-paper border-accent text-accent' : 'bg-card border-stone-200 text-stone-400'
+                        } ${isActive ? 'ring-4 ring-accent/20' : ''}`}>
                           <step.icon className="h-4 w-4" />
                         </div>
                         <span className={`mt-2 text-[10px] font-bold uppercase tracking-tighter ${
-                          isCompleted ? 'text-white' : 'text-zinc-600'
+                          isCompleted ? 'text-ink' : 'text-stone-400'
                         }`}>
                           {step.label}
                         </span>
@@ -293,14 +293,14 @@ export const MisPedidos: FC = () => {
               </div>
 
               <div className="p-4">
-                <p className="text-xs font-bold uppercase tracking-widest text-zinc-500 mb-2">
+                <p className="text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">
                   Productos ({order.items.length})
                 </p>
                 <div className="grid gap-3">
                   {order.items.map((item: Order['items'][number]) => (
                     <div
                       key={`${item.productId}-${item.talla}-${item.variante}`}
-                      className="flex gap-3 rounded-xl bg-white/5 p-2.5 border border-white/5"
+                      className="flex gap-3 rounded-xl bg-ink/5 p-2.5 border border-ink/5"
                     >
                       <img
                         src={item.imagen}
@@ -308,11 +308,11 @@ export const MisPedidos: FC = () => {
                         className="h-16 w-16 shrink-0 rounded-lg object-cover"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-white truncate">{item.nombre}</p>
-                        <p className="text-xs text-zinc-400">
+                        <p className="text-sm font-medium text-ink truncate">{item.nombre}</p>
+                        <p className="text-xs text-stone-600">
                           {[item.variante, item.talla].filter(Boolean).join(' · ')} · x{item.cantidad}
                         </p>
-                        <span className="text-sm font-bold text-white">
+                        <span className="text-sm font-bold text-ink">
                           {formatPrice(item.precio * item.cantidad)}
                         </span>
                       </div>
@@ -323,30 +323,30 @@ export const MisPedidos: FC = () => {
 
               <div className="px-4 pb-4 grid grid-cols-2 gap-3 text-right">
                 <div>
-                  <p className="text-xs text-zinc-500">Subtotal</p>
-                  <p className="text-sm text-white">{formatPrice(order.subtotal)}</p>
+                  <p className="text-xs text-stone-500">Subtotal</p>
+                  <p className="text-sm text-ink">{formatPrice(order.subtotal)}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-zinc-500">Envío</p>
-                  <p className="text-sm text-white">{order.shipping === 0 ? 'Gratis' : formatPrice(order.shipping)}</p>
+                  <p className="text-xs text-stone-500">Envío</p>
+                  <p className="text-sm text-ink">{order.shipping === 0 ? 'Gratis' : formatPrice(order.shipping)}</p>
                 </div>
-                <div className="col-span-2 border-t border-white/10 pt-3 flex justify-end text-base font-bold text-acid">
+                <div className="col-span-2 border-t border-ink/10 pt-3 flex justify-end text-base font-bold text-accent">
                   {formatPrice(order.total)}
                 </div>
               </div>
 
               {folioParam === order.folio && (
-                <div className="px-4 pb-4 border-t border-white/10 flex gap-3">
+                <div className="px-4 pb-4 border-t border-ink/10 flex gap-3">
                   <button
                     type="button"
-                    className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-card ring-1 ring-line px-3 py-2.5 text-sm font-bold text-white transition hover:bg-white/10"
+                    className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-card ring-1 ring-line px-3 py-2.5 text-sm font-bold text-ink transition hover:bg-accent-soft"
                   >
                     <Eye className="h-4 w-4" />
                     Detalles
                   </button>
                   <Link
                     to="/tienda"
-                    className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-acid px-3 py-2.5 text-sm font-black text-ink transition hover:opacity-90"
+                    className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-accent px-3 py-2.5 text-sm font-black text-white transition hover:opacity-90"
                   >
                     Seguir comprando
                   </Link>
@@ -356,7 +356,7 @@ export const MisPedidos: FC = () => {
               <div className="px-4 pb-4 flex gap-3">
                 <Link
                   to={`/pedido/${order.folio}`}
-                  className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-acid px-3 py-2.5 text-sm font-bold text-ink transition hover:opacity-90"
+                  className="flex-1 flex items-center justify-center gap-2 rounded-xl bg-accent px-3 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
                 >
                   <Package className="h-4 w-4" />
                   Ver seguimiento en vivo

@@ -2,7 +2,8 @@ import { useEffect, useState, useRef } from 'react'
 import type { FC, FormEvent } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useAnimationControls } from 'framer-motion'
-import { ShoppingCart, Search, Menu, X, Zap, ChevronRight, User } from 'lucide-react'
+import { ShoppingCart, Search, Menu, X, ChevronRight, User } from 'lucide-react'
+import { Logo } from './Logo'
 import { useUIStore } from '../store/ui'
 import { useCartStore, cartCount } from '../store/cart'
 import { useAuthStore } from '../store/auth'
@@ -69,13 +70,8 @@ export const Navbar: FC = () => {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5">
         {/* Logo */}
-        <Link to="/" className="group flex items-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-acid text-ink transition group-hover:rotate-6">
-            <Zap className="h-5 w-5" fill="currentColor" />
-          </span>
-          <span className="font-display text-xl font-bold tracking-[0.2em] text-white">
-            DRAXEL
-          </span>
+        <Link to="/" aria-label="DRAXEL — inicio" className="transition hover:opacity-80">
+          <Logo />
         </Link>
 
         {/* Navegación centro */}
@@ -87,7 +83,7 @@ export const Navbar: FC = () => {
               end={l.to === '/'}
               className={({ isActive }) =>
                 `relative text-sm font-medium transition ${
-                  isActive ? 'text-acid' : 'text-zinc-400 hover:text-white'
+                  isActive ? 'text-accent' : 'text-stone-600 hover:text-ink'
                 }`
               }
             >
@@ -95,7 +91,7 @@ export const Navbar: FC = () => {
                 <>
                   {l.label}
                   {isActive && (
-                    <span className="absolute -bottom-1.5 left-0 h-0.5 w-full rounded bg-acid shadow-[0_0_10px_#ccff00]" />
+                    <span className="absolute -bottom-1.5 left-0 h-0.5 w-full rounded bg-accent shadow-md" />
                   )}
                 </>
               )}
@@ -104,16 +100,16 @@ export const Navbar: FC = () => {
           <form
             onSubmit={onDesktopSearch}
             role="search"
-            className="flex items-center gap-2 rounded-xl px-3 py-1.5 ring-1 ring-white/15 transition focus-within:ring-acid/40"
+            className="flex items-center gap-2 rounded-xl px-3 py-1.5 ring-1 ring-ink/15 transition focus-within:ring-accent/40"
           >
-            <Search className="h-4 w-4 shrink-0 text-zinc-400" />
+            <Search className="h-4 w-4 shrink-0 text-stone-600" />
             <input
               type="search"
               value={desktopQuery}
               onChange={(e) => setDesktopQuery(e.target.value)}
-              placeholder="Buscar drops…"
+              placeholder="Buscar productos…"
               aria-label="Buscar en el catálogo"
-              className="w-36 bg-transparent text-sm text-zinc-400 outline-none transition placeholder:text-zinc-500 focus:text-white"
+              className="w-36 bg-transparent text-sm text-stone-600 outline-none transition placeholder:text-stone-500 focus:text-ink"
             />
           </form>
           {/* Enlace a la cuenta: con sesión muestra el nombre; sin sesión, "Ingresar" */}
@@ -121,8 +117,8 @@ export const Navbar: FC = () => {
             to="/cuenta"
             className={`flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm font-bold transition ${
               accountUser
-                ? 'bg-acid/10 text-acid ring-1 ring-acid/40 hover:bg-acid/20'
-                : 'text-zinc-400 hover:text-white'
+                ? 'bg-accent/10 text-accent ring-1 ring-accent/40 hover:bg-accent/20'
+                : 'text-stone-600 hover:text-ink'
             }`}
             title={accountUser ? accountUser.email : 'Mi cuenta'}
           >
@@ -137,7 +133,7 @@ export const Navbar: FC = () => {
             type="button"
             onClick={openCart}
             aria-label="Abrir carrito"
-            className="relative grid h-10 w-10 place-items-center rounded-xl ring-1 ring-white/15 transition hover:bg-white/10"
+            className="relative grid h-10 w-10 place-items-center rounded-xl ring-1 ring-ink/15 transition hover:bg-accent-soft"
           >
             <motion.span animate={bump} className="grid place-items-center">
               <ShoppingCart className="h-5 w-5" />
@@ -148,17 +144,17 @@ export const Navbar: FC = () => {
                 initial={{ scale: 0.6 }}
                 animate={{ scale: 1 }}
                 transition={{ type: 'spring', stiffness: 500, damping: 22 }}
-                className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-acid px-1 text-[10px] font-bold text-ink"
+                className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-[10px] font-bold text-white"
               >
                 {cartCountTotal}
               </motion.span>
             )}
           </button>
           <MagneticButton
-            className="hidden md:block rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-ink"
+            className="hidden md:block rounded-xl bg-ink px-5 py-2.5 text-sm font-bold text-paper"
             onClick={() => navigate('/tienda')}
           >
-            Comprar drops
+            Explorar colección
           </MagneticButton>
 
           {/* Mobile menu */}
@@ -166,7 +162,7 @@ export const Navbar: FC = () => {
             type="button"
             onClick={() => setMobile((m) => !m)}
             aria-label="Menú"
-            className="grid h-10 w-10 place-items-center rounded-xl ring-1 ring-white/15 md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-xl ring-1 ring-ink/15 md:hidden"
           >
             {mobile ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -181,7 +177,7 @@ export const Navbar: FC = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="glass overflow-hidden border-t border-white/10 md:hidden"
+            className="glass overflow-hidden border-t border-ink/10 md:hidden"
           >
             <div className="flex flex-col px-4 py-3">
               {LINKS.map((l, i) => (
@@ -193,50 +189,50 @@ export const Navbar: FC = () => {
                   style={{ transitionDelay: `${i * 40}ms` }}
                   className={({ isActive }) =>
                     `flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold transition ${
-                      isActive ? 'bg-acid/15 text-acid' : 'text-zinc-300 active:bg-white/10'
+                      isActive ? 'bg-accent/15 text-accent' : 'text-stone-700 active:bg-accent-soft'
                     }`
                   }
                 >
                   {({ isActive }) => (
                     <>
                       {l.label}
-                      {!isActive && <ChevronRight className="h-4 w-4 text-zinc-600" />}
+                      {!isActive && <ChevronRight className="h-4 w-4 text-stone-400" />}
                     </>
                   )}
                 </NavLink>
               ))}
               <form onSubmit={onMobileSearch} role="search" className="px-4 py-2.5">
-                <div className="flex items-center gap-2.5 rounded-xl bg-card px-3.5 py-3.5 ring-1 ring-line focus-within:ring-volt">
-                  <Search className="h-4 w-4 shrink-0 text-zinc-500" />
+                <div className="flex items-center gap-2.5 rounded-xl bg-card px-3.5 py-3.5 ring-1 ring-line focus-within:ring-accent">
+                  <Search className="h-4 w-4 shrink-0 text-stone-500" />
                   <input
                     type="search"
                     value={mobileQuery}
                     onChange={(e) => setMobileQuery(e.target.value)}
-                    placeholder="Buscar drops…"
+                    placeholder="Buscar productos…"
                     aria-label="Buscar en el catálogo"
-                    className="w-full bg-transparent text-base font-semibold text-white outline-none placeholder:text-zinc-600"
+                    className="w-full bg-transparent text-base font-semibold text-ink outline-none placeholder:text-stone-400"
                   />
                 </div>
               </form>
               <NavLink
                 to="/cuenta"
                 onClick={() => setMobile(false)}
-                className="flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold text-zinc-300 transition active:bg-white/10"
+                className="flex items-center justify-between rounded-xl px-4 py-3.5 text-base font-semibold text-stone-700 transition active:bg-accent-soft"
               >
                 <span className="flex items-center gap-2.5">
                   <User className="h-4.5 w-4.5" />
                   {accountUser ? accountUser.nombre : 'Mi cuenta'}
                 </span>
-                <ChevronRight className="h-4 w-4 text-zinc-600" />
+                <ChevronRight className="h-4 w-4 text-stone-400" />
               </NavLink>
               <MagneticButton
-                className="mt-2 w-full rounded-xl bg-acid px-5 py-3.5 text-sm font-black uppercase tracking-widest text-ink"
+                className="mt-2 w-full rounded-xl bg-accent px-5 py-3.5 text-sm font-black uppercase tracking-widest text-white"
                 onClick={() => {
                   setMobile(false)
                   navigate('/tienda')
                 }}
               >
-                Comprar drops
+                Explorar colección
               </MagneticButton>
             </div>
           </motion.nav>

@@ -86,7 +86,7 @@ const statusBadgeClass = (status: string) => {
     case 'cancelado':
       return 'bg-red-900/30 border border-red-500/40 text-red-300'
     default:
-      return 'bg-zinc-900/30 border border-zinc-600/50 text-zinc-400'
+      return 'bg-stone-100/30 border border-stone-400/50 text-stone-600'
   }
 }
 
@@ -176,12 +176,12 @@ export const Pedido: FC = () => {
         <div className="mb-6 flex items-center gap-3">
           <Link
             to="/mis-pedidos"
-            className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-white transition hover:bg-white/10"
+            className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-ink transition hover:bg-accent-soft"
           >
             <ArrowLeft className="h-4 w-4" />
             Volver
           </Link>
-          <h1 className="font-display text-xl font-bold text-white">Seguimiento en vivo</h1>
+          <h1 className="font-display text-xl font-bold text-ink">Seguimiento en vivo</h1>
         </div>
 
         <motion.div
@@ -191,24 +191,24 @@ export const Pedido: FC = () => {
         >
           {needLogin ? (
             <>
-              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-white/5 ring-1 ring-line">
-                <Lock className="h-8 w-8 text-zinc-500" />
+              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-ink/5 ring-1 ring-line">
+                <Lock className="h-8 w-8 text-stone-500" />
               </div>
-              <h2 className="text-lg font-bold text-white">Este seguimiento es privado</h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
-                El pedido <span className="font-mono font-bold text-white">{key}</span> solo se
+              <h2 className="text-lg font-bold text-ink">Este seguimiento es privado</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-stone-600">
+                El pedido <span className="font-mono font-bold text-ink">{key}</span> solo se
                 ve desde la cuenta de su dueño. Inicia sesión o crea tu cuenta para ver su estado
                 en tiempo real.
               </p>
             </>
           ) : isNotFound ? (
             <>
-              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-white/5 ring-1 ring-line">
-                <Package className="h-9 w-9 text-zinc-500" />
+              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-ink/5 ring-1 ring-line">
+                <Package className="h-9 w-9 text-stone-500" />
               </div>
-              <h2 className="text-lg font-bold text-white">No encontramos el pedido</h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
-                Revisa el folio <span className="font-mono font-bold text-white">{key}</span>. Si
+              <h2 className="text-lg font-bold text-ink">No encontramos el pedido</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-stone-600">
+                Revisa el folio <span className="font-mono font-bold text-ink">{key}</span>. Si
                 recién hiciste la compra, el servidor puede tardar unos segundos en registrarlo:
                 esta página se revisa sola cada 10 segundos.
               </p>
@@ -216,11 +216,11 @@ export const Pedido: FC = () => {
           ) : (
             <>
               <div className="mx-auto mb-6 max-w-xs">
-                <ScanlineLoader isIndeterminate color="acid" label="CONECTANDO CON SERVIDOR" />
+                <ScanlineLoader isIndeterminate color="accent" label="CONECTANDO CON SERVIDOR" />
               </div>
-              <h2 className="text-lg font-bold text-white">Conectando con el servidor…</h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
-                Buscando el pedido <span className="font-mono font-bold text-white">{key}</span>.
+              <h2 className="text-lg font-bold text-ink">Conectando con el servidor…</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-stone-600">
+                Buscando el pedido <span className="font-mono font-bold text-ink">{key}</span>.
                 La primera conexión puede tardar hasta un minuto.
               </p>
             </>
@@ -236,13 +236,13 @@ export const Pedido: FC = () => {
             </a>
             <Link
               to="/cuenta"
-              className="flex items-center gap-2 rounded-xl bg-acid px-5 py-2.5 text-sm font-bold text-ink transition hover:opacity-90"
+              className="flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
             >
               Ingresar a mi cuenta
             </Link>
             <Link
               to="/mis-pedidos"
-              className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white/10"
+              className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-accent-soft"
             >
               Ir a mis pedidos
             </Link>
@@ -266,17 +266,17 @@ export const Pedido: FC = () => {
       <div className="mb-6 flex items-center gap-3">
         <Link
           to="/mis-pedidos"
-          className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-white transition hover:bg-white/10"
+          className="flex items-center gap-2 rounded-xl bg-card ring-1 ring-line px-3.5 py-2 text-sm font-bold text-ink transition hover:bg-accent-soft"
         >
           <ArrowLeft className="h-4 w-4" />
           Volver
         </Link>
-        <h1 className="font-display text-xl font-bold text-white">Seguimiento en vivo</h1>
+        <h1 className="font-display text-xl font-bold text-ink">Seguimiento en vivo</h1>
       </div>
 
       {/* Indicador de estado de la conexión + folio */}
       <div className="mb-6 flex flex-wrap items-center gap-3">
-        <span className="rounded-xl bg-card px-3 py-1.5 font-mono text-sm font-bold text-white ring-1 ring-line">
+        <span className="rounded-xl bg-card px-3 py-1.5 font-mono text-sm font-bold text-ink ring-1 ring-line">
           {key}
         </span>
         <span
@@ -340,7 +340,7 @@ export const Pedido: FC = () => {
         className="overflow-hidden rounded-2xl bg-card ring-1 ring-line"
       >
         {/* Línea de tiempo */}
-        <div className="border-b border-white/5 p-5">
+        <div className="border-b border-ink/5 p-5">
           {shown.status === 'cancelado' ? (
             <div className="flex items-center gap-3">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-500/20 ring-2 ring-red-500/50 text-red-400">
@@ -348,7 +348,7 @@ export const Pedido: FC = () => {
               </div>
               <div>
                 <p className="text-sm font-bold text-red-300">Pedido cancelado</p>
-                <p className="text-xs text-zinc-500">La línea de tiempo ya no aplica.</p>
+                <p className="text-xs text-stone-500">La línea de tiempo ya no aplica.</p>
               </div>
             </div>
           ) : (
@@ -363,7 +363,7 @@ export const Pedido: FC = () => {
                       <div
                         aria-hidden="true"
                         className={`relative top-4 left-[-50%] right-1/2 h-0.5 ${
-                          i <= currentStage ? 'bg-acid/70' : 'bg-line'
+                          i <= currentStage ? 'bg-accent/70' : 'bg-line'
                         }`}
                       />
                     )}
@@ -371,16 +371,16 @@ export const Pedido: FC = () => {
                       <div
                         className={`relative z-10 flex h-8 w-8 items-center justify-center rounded-full transition-all duration-300 ${
                           done
-                            ? 'bg-acid text-ink'
+                            ? 'bg-accent text-white'
                             : active
-                              ? 'bg-card text-acid ring-2 ring-acid'
-                              : 'bg-white/5 text-zinc-600 ring-1 ring-line'
+                              ? 'bg-card text-accent ring-2 ring-accent'
+                              : 'bg-ink/5 text-stone-400 ring-1 ring-line'
                         }`}
                       >
                         {active && (
                           <span
                             aria-hidden="true"
-                            className="absolute -inset-1 animate-ping rounded-full bg-acid/20 [animation-duration:2s]"
+                            className="absolute -inset-1 animate-ping rounded-full bg-accent/20 [animation-duration:2s]"
                           />
                         )}
                         {done ? (
@@ -391,12 +391,12 @@ export const Pedido: FC = () => {
                       </div>
                       <p
                         className={`mt-2 text-[11px] font-bold ${
-                          done ? 'text-white' : active ? 'text-acid' : 'text-zinc-500'
+                          done ? 'text-ink' : active ? 'text-accent' : 'text-stone-500'
                         }`}
                       >
                         {stage.label}
                       </p>
-                      <p className="mt-0.5 max-w-24 px-1 text-center text-[10px] leading-tight text-zinc-500">
+                      <p className="mt-0.5 max-w-24 px-1 text-center text-[10px] leading-tight text-stone-500">
                         {stage.desc}
                       </p>
                     </div>
@@ -414,9 +414,9 @@ export const Pedido: FC = () => {
         </div>
 
         {/* Estado + datos */}
-        <div className="border-b border-white/5 bg-white/3 p-5">
+        <div className="border-b border-ink/5 bg-paper/3 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-zinc-500">
+            <span className="text-xs font-bold uppercase tracking-widest text-stone-500">
               Estado del pedido
             </span>
             <span
@@ -427,18 +427,18 @@ export const Pedido: FC = () => {
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
             <div>
-              <p className="text-xs uppercase text-zinc-500">Fecha</p>
-              <p className="text-zinc-300">{new Date(shown.createdAt).toLocaleString('es-PE')}</p>
+              <p className="text-xs uppercase text-stone-500">Fecha</p>
+              <p className="text-stone-700">{new Date(shown.createdAt).toLocaleString('es-PE')}</p>
             </div>
             <div>
-              <p className="text-xs uppercase text-zinc-500">Método de pago</p>
-              <p className="text-zinc-300">{shown.paymentMethod}</p>
+              <p className="text-xs uppercase text-stone-500">Método de pago</p>
+              <p className="text-stone-700">{shown.paymentMethod}</p>
             </div>
             <div className="col-span-2">
-              <p className="flex items-center gap-1.5 text-xs uppercase text-zinc-500">
+              <p className="flex items-center gap-1.5 text-xs uppercase text-stone-500">
                 <MapPin className="h-3 w-3" /> Envío a
               </p>
-              <p className="text-zinc-300">
+              <p className="text-stone-700">
                 {shown.customer.direccion}, {shown.customer.distrito}, {shown.customer.ciudad}
               </p>
             </div>
@@ -446,15 +446,15 @@ export const Pedido: FC = () => {
         </div>
 
         {/* Productos */}
-        <div className="border-b border-white/5 p-5">
-          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-zinc-500">
+        <div className="border-b border-ink/5 p-5">
+          <p className="mb-3 text-xs font-bold uppercase tracking-widest text-stone-500">
             Productos ({shown.items.length})
           </p>
           <div className="grid gap-3">
             {shown.items.map((item) => (
               <div
                 key={`${item.productId}-${item.talla}-${item.variante}`}
-                className="flex gap-3 rounded-xl bg-white/5 p-2.5 border border-white/5"
+                className="flex gap-3 rounded-xl bg-ink/5 p-2.5 border border-ink/5"
               >
                 <img
                   src={item.imagen}
@@ -462,12 +462,12 @@ export const Pedido: FC = () => {
                   className="h-14 w-14 shrink-0 rounded-lg object-cover"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-white">{item.nombre}</p>
-                  <p className="text-xs text-zinc-400">
+                  <p className="truncate text-sm font-medium text-ink">{item.nombre}</p>
+                  <p className="text-xs text-stone-600">
                     {[item.variante, item.talla].filter(Boolean).join(' · ')} · x{item.cantidad}
                   </p>
                 </div>
-                <span className="text-sm font-bold text-white">
+                <span className="text-sm font-bold text-ink">
                   {formatPrice(item.precio * item.cantidad)}
                 </span>
               </div>
@@ -475,14 +475,14 @@ export const Pedido: FC = () => {
           </div>
           <div className="mt-4 flex justify-end gap-6 text-right">
             <div>
-              <p className="text-xs text-zinc-500">Envío</p>
-              <p className="text-sm text-white">
+              <p className="text-xs text-stone-500">Envío</p>
+              <p className="text-sm text-ink">
                 {shown.shipping === 0 ? 'Gratis' : formatPrice(shown.shipping)}
               </p>
             </div>
             <div>
-              <p className="text-xs text-zinc-500">Total</p>
-              <p className="text-base font-bold text-acid">{formatPrice(shown.total)}</p>
+              <p className="text-xs text-stone-500">Total</p>
+              <p className="text-base font-bold text-accent">{formatPrice(shown.total)}</p>
             </div>
           </div>
         </div>
@@ -501,12 +501,12 @@ export const Pedido: FC = () => {
             </a>
             <Link
               to="/mis-pedidos"
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-card ring-1 ring-line px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/10"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-card ring-1 ring-line px-4 py-2.5 text-sm font-bold text-ink transition hover:bg-accent-soft"
             >
               Todos mis pedidos
             </Link>
           </div>
-          <p className="mt-4 text-center text-xs text-zinc-600">
+          <p className="mt-4 text-center text-xs text-stone-400">
             El estado lo actualiza el equipo DRAXEL y esta página se refresca sola cada 10
             segundos. No necesitas recargar.
           </p>

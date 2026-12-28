@@ -70,24 +70,24 @@ export const PwaInstall: FC = () => {
         {deferred ? (
           <button
             onClick={install}
-            className="flex items-center gap-2 rounded-xl bg-acid px-3 py-2 text-xs font-black text-ink transition hover:opacity-90"
+            className="flex items-center gap-2 rounded-xl bg-accent px-3 py-2 text-xs font-black text-white transition hover:opacity-90"
           >
             <Download className="h-4 w-4" />
             Instalar DRAXEL
           </button>
         ) : (
           <div className="flex items-center gap-2.5 rounded-xl bg-card px-3 py-2">
-            <Share className="h-4 w-4 text-acid" />
-            <p className="max-w-[180px] text-[11px] leading-tight text-white/70">
-              Toca <span className="font-bold text-white">Compartir</span> y luego{' '}
-              <span className="font-bold text-white">Agregar a la pantalla de inicio</span>
+            <Share className="h-4 w-4 text-accent" />
+            <p className="max-w-[180px] text-[11px] leading-tight text-ink/70">
+              Toca <span className="font-bold text-ink">Compartir</span> y luego{' '}
+              <span className="font-bold text-ink">Agregar a la pantalla de inicio</span>
             </p>
           </div>
         )}
         <button
           onClick={close}
           aria-label="Cerrar"
-          className="ml-auto rounded-lg p-1.5 text-white/40 transition hover:bg-white/10 hover:text-white"
+          className="ml-auto rounded-lg p-1.5 text-ink/40 transition hover:bg-accent-soft hover:text-ink"
         >
           <X className="h-4 w-4" />
         </button>
