@@ -20,7 +20,7 @@ export function FilterBar({ filters, onChange, tallas, count }: Props) {
 
   return (
     <div className="mb-8 space-y-4 rounded-2xl border border-white/10 p-4 md:p-5">
-      <div role="group" aria-label="Filtrar por talla" className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div role="group" aria-label="Filtrar por talla" className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
         <span className="shrink-0 pr-1 font-mono text-[11px] uppercase tracking-widest text-white/40">Talla</span>
         {tallas.map((t) => (
           <button
@@ -35,7 +35,7 @@ export function FilterBar({ filters, onChange, tallas, count }: Props) {
         ))}
       </div>
 
-      <div role="group" aria-label="Filtrar por precio" className="flex items-center gap-2 overflow-x-auto pb-1">
+      <div role="group" aria-label="Filtrar por precio" className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
         <span className="shrink-0 pr-1 font-mono text-[11px] uppercase tracking-widest text-white/40">Precio</span>
         {RANGOS.map((r) => (
           <button
