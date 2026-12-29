@@ -6,6 +6,8 @@ import { ProductCard } from './components/ProductCard'
 import { ProductModal } from './components/ProductModal'
 import { Footer } from './components/Footer'
 import { PoliticaCambios } from './pages/PoliticaCambios'
+import { FilterBar } from './components/FilterBar'
+import { DEFAULT_FILTERS, applyFilters, estaFiltrado, tallasDisponibles, type Filters } from './lib/filters'
 import { PRODUCTS, CATEGORY_ORDER } from './data/catalogData'
 import { CATEGORY_LABELS, type Product } from './types'
 
@@ -30,16 +32,23 @@ export default function App() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<CategoryFilter>('todos')
   const [openId, setOpenId] = useState<string | null>(null)
+  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS)
+  const tallas = useMemo(() => tallasDisponibles(PRODUCTS), [])
 
   const openProduct = PRODUCTS.find((p) => p.id === openId) ?? null
   const closeModal = useCallback(() => setOpenId(null), [])
 
   const visible = useMemo(
-    () => PRODUCTS.filter((p) => (category === 'todos' || p.categoria === category) && matches(p, query)),
-    [category, query],
+    () =>
+      applyFilters(
+        PRODUCTS.filter((p) => (category === 'todos' || p.categoria === category) && matches(p, query)),
+        filters,
+      ),
+    [category, query, filters],
   )
 
-  const showSections = category === 'todos' && !query.trim()
+  // Vista por categorías solo con orden "Destacados" y sin filtros; si no, una sola lista ordenada.
+  const showSections = category === 'todos' && !query.trim() && !estaFiltrado(filters) && filters.orden === 'destacados'
 
   if (hash === '#cambios') return <PoliticaCambios />
 
@@ -51,8 +60,24 @@ export default function App() {
         {showSections && <HeroShowcase />}
 
         <section className={showSections ? 'mx-auto max-w-7xl px-4 pb-24 pt-10 md:px-8' : 'mx-auto max-w-7xl px-4 pb-24 pt-32 md:px-8'}>
+          <FilterBar filters={filters} onChange={setFilters} tallas={tallas} count={visible.length} />
+
           {visible.length === 0 ? (
-            <p className="py-24 text-center text-sm text-white/50">No encontramos productos con esa búsqueda.</p>
+            <div className="py-24 text-center">
+              <p className="text-sm text-white/50">No encontramos productos con esos filtros.</p>
+              {(estaFiltrado(filters) || query.trim()) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFilters(DEFAULT_FILTERS)
+                    setQuery('')
+                  }}
+                  className="mt-4 font-mono text-xs text-cyan underline-offset-4 hover:underline"
+                >
+                  Limpiar filtros y búsqueda
+                </button>
+              )}
+            </div>
           ) : showSections ? (
             CATEGORY_ORDER.map((cat) => {
               const list = visible.filter((p) => p.categoria === cat)
