@@ -29,12 +29,7 @@ export function Footer() {
           <p>{LEGAL_INFO.email}</p>
           <PhoneRow tel={LEGAL_INFO.telefono} />
           {LEGAL_INFO.telefonoSecundario && <PhoneRow tel={LEGAL_INFO.telefonoSecundario} />}
-          <a
-            href={LEGAL_INFO.libroReclamacionesUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block text-cyan underline-offset-4 hover:underline"
-          >
+          <a href="#reclamaciones" className="inline-block text-cyan underline-offset-4 hover:underline">
             Libro de Reclamaciones
           </a>
         </div>

@@ -17,6 +17,4 @@ export const LEGAL_INFO = {
   email: 'slizarraga883@gmail.com',
   telefono: '+51 935 466 580',
   telefonoSecundario: '+51 923 546 508',
-  /** Enlace al Libro de Reclamaciones virtual. */
-  libroReclamacionesUrl: '[CONFIRMAR enlace Libro de Reclamaciones]',
 } as const

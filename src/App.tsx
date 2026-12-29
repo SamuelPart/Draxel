@@ -6,6 +6,7 @@ import { ProductCard } from './components/ProductCard'
 import { ProductModal } from './components/ProductModal'
 import { Footer } from './components/Footer'
 import { PoliticaCambios } from './pages/PoliticaCambios'
+import { LibroReclamaciones } from './pages/LibroReclamaciones'
 import { FilterBar } from './components/FilterBar'
 import { DEFAULT_FILTERS, applyFilters, estaFiltrado, tallasDisponibles, type Filters } from './lib/filters'
 import { PRODUCTS, CATEGORY_ORDER } from './data/catalogData'
@@ -51,6 +52,7 @@ export default function App() {
   const showSections = category === 'todos' && !query.trim() && !estaFiltrado(filters) && filters.orden === 'destacados'
 
   if (hash === '#cambios') return <PoliticaCambios />
+  if (hash === '#reclamaciones') return <LibroReclamaciones />
 
   return (
     <div className="min-h-dvh">
