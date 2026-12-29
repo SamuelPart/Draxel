@@ -3,5 +3,5 @@
  * y deben revisarse antes de publicar.
  */
 
-/** Número de WhatsApp que recibe las consultas, con código de país y solo dígitos. CONFIRMAR. */
-export const WHATSAPP_NUMBER = '51999999999'
+/** Número de WhatsApp que recibe las consultas, con código de país y solo dígitos. */
+export const WHATSAPP_NUMBER = '51935466580'
