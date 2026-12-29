@@ -52,7 +52,7 @@ export function FilterBar({ filters, onChange, tallas, count }: Props) {
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
         <p className="font-mono text-xs text-white/50">{count} piezas</p>
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-wrap items-center gap-3">
           <button
             type="button"
             aria-pressed={filters.soloDisponibles}

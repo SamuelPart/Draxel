@@ -129,7 +129,7 @@ export default function App() {
       <main>
         {showSections && <HeroShowcase />}
 
-        <section className={showSections ? 'mx-auto max-w-7xl px-4 pb-24 pt-10 md:px-8' : 'mx-auto max-w-7xl px-4 pb-24 pt-32 md:px-8'}>
+        <section className={showSections ? 'mx-auto max-w-7xl px-4 pb-24 pt-4 md:px-8 md:pt-10' : 'mx-auto max-w-7xl px-4 pb-24 pt-6 md:px-8 md:pt-32'}>
           <FilterBar filters={filters} onChange={setFilters} tallas={tallas} count={visible.length} />
 
           <FavoritesBar

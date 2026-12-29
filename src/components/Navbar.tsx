@@ -53,7 +53,7 @@ export function DynamicNavbar({ query, onQuery, category, onCategory, sugerencia
   }
 
   return (
-    <header className="fixed inset-x-0 top-3 z-40 px-3 md:top-5">
+    <header className="relative z-40 mt-3 px-3 md:fixed md:inset-x-0 md:top-5 md:mt-0">
       <nav
         aria-label="Catálogo"
         className="glass mx-auto flex max-w-7xl flex-col gap-3 rounded-2xl px-4 py-3 md:flex-row md:items-center md:justify-between md:rounded-full md:px-6"
@@ -88,8 +88,8 @@ export function DynamicNavbar({ query, onQuery, category, onCategory, sugerencia
           })}
         </div>
 
-        <div className="relative flex items-center gap-2" onBlur={() => setAbierto(false)}>
-          <label className="flex flex-1 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 md:w-56">
+        <div className="relative flex min-w-0 items-center gap-2" onBlur={() => setAbierto(false)}>
+          <label className="flex min-w-0 flex-1 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 md:w-56">
             <Search className="h-3.5 w-3.5 shrink-0 text-white/40" />
             <input
               type="search"
