@@ -14,8 +14,8 @@ export const LEGAL_INFO = {
   razonSocial: '',
   ruc: '',
   direccion: '',
-  email: '[CONFIRMAR correo]',
-  telefono: '[CONFIRMAR teléfono]',
+  email: 'slizarraga883@gmail.com',
+  telefono: '+51 935 466 580',
   /** Enlace al Libro de Reclamaciones virtual. */
   libroReclamacionesUrl: '[CONFIRMAR enlace Libro de Reclamaciones]',
   /** Política de cambios y devoluciones. CONFIRMAR el texto final. */
