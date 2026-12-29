@@ -5,6 +5,7 @@ import { HeroShowcase } from './components/HeroShowcase'
 import { ProductCard } from './components/ProductCard'
 import { ProductModal } from './components/ProductModal'
 import { Footer } from './components/Footer'
+import { WhatsAppFloat } from './components/WhatsAppFloat'
 import { PoliticaCambios } from './pages/PoliticaCambios'
 import { LibroReclamaciones } from './pages/LibroReclamaciones'
 import { SeguimientoReclamo } from './pages/SeguimientoReclamo'
@@ -121,6 +122,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <WhatsAppFloat />
 
       <AnimatePresence>
         {openProduct && <ProductModal key={openProduct.id} product={openProduct} onClose={closeModal} />}
