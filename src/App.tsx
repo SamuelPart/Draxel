@@ -17,8 +17,10 @@ import { AdminReclamos } from './pages/AdminReclamos'
 import { FilterBar } from './components/FilterBar'
 import { DEFAULT_FILTERS, applyFilters, estaFiltrado, tallasDisponibles, type Filters } from './lib/filters'
 import { PRODUCTS, CATEGORY_ORDER } from './data/catalogData'
-import { CATEGORY_LABELS, type Product } from './types'
+import { CATEGORY_LABELS, type Category, type Product } from './types'
 import { puntuar } from './lib/search'
+
+const CATEGORY_IDS: Category[] = ['zapatillas', 'ropa', 'gadgets', 'accesorios']
 
 export default function App() {
   const [hash, setHash] = useState(() => window.location.hash)
@@ -30,6 +32,20 @@ export default function App() {
 
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<CategoryFilter>('todos')
+
+  // Páginas por categoría con el hash: #zapatillas, #ropa, #gadgets, #accesorios.
+  const categoriaDeHash = CATEGORY_IDS.find((c) => `#${c}` === hash)
+  useEffect(() => {
+    if (categoriaDeHash) setCategory(categoriaDeHash)
+  }, [categoriaDeHash])
+  useEffect(() => {
+    document.title = category === 'todos' ? 'DRAXEL · Catálogo' : `${CATEGORY_LABELS[category]} · DRAXEL`
+  }, [category])
+  const elegirCategoria = useCallback((c: CategoryFilter) => {
+    setCategory(c)
+    const url = c === 'todos' ? window.location.pathname + window.location.search : `#${c}`
+    window.history.replaceState(null, '', url)
+  }, [])
   const [openId, setOpenId] = useState<string | null>(null)
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS)
   const tallas = useMemo(() => tallasDisponibles(PRODUCTS), [])
@@ -92,7 +108,7 @@ export default function App() {
         query={query}
         onQuery={setQuery}
         category={category}
-        onCategory={setCategory}
+        onCategory={elegirCategoria}
         sugerencias={query.trim() ? sugerencias : []}
         onSelectSugerencia={abrirProducto}
       />

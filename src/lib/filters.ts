@@ -1,10 +1,11 @@
 import type { Product } from '../types'
 
-export type Orden = 'destacados' | 'nuevos' | 'precio-asc' | 'precio-desc'
+export type Orden = 'destacados' | 'nuevos' | 'rating' | 'precio-asc' | 'precio-desc'
 
 export const ORDEN_OPTIONS: { id: Orden; label: string }[] = [
   { id: 'destacados', label: 'Destacados' },
   { id: 'nuevos', label: 'Más nuevos' },
+  { id: 'rating', label: 'Mejor calificación' },
   { id: 'precio-asc', label: 'Menor precio' },
   { id: 'precio-desc', label: 'Mayor precio' },
 ]
@@ -24,9 +25,11 @@ export interface Filters {
   talla: string | null
   rango: RangoId
   orden: Orden
+  /** Oculta las piezas agotadas. */
+  soloDisponibles: boolean
 }
 
-export const DEFAULT_FILTERS: Filters = { talla: null, rango: 'todos', orden: 'destacados' }
+export const DEFAULT_FILTERS: Filters = { talla: null, rango: 'todos', orden: 'destacados', soloDisponibles: false }
 
 /** Tallas presentes en el catálogo, en el orden en que aparecen. */
 export function tallasDisponibles(products: Product[]): string[] {
@@ -35,7 +38,7 @@ export function tallasDisponibles(products: Product[]): string[] {
 
 /** Filtra solo por talla y precio; no cambia el orden. */
 export function estaFiltrado(f: Filters): boolean {
-  return f.talla !== null || f.rango !== 'todos'
+  return f.talla !== null || f.rango !== 'todos' || f.soloDisponibles
 }
 
 export function applyFilters(products: Product[], f: Filters): Product[] {
@@ -43,6 +46,7 @@ export function applyFilters(products: Product[], f: Filters): Product[] {
   const filtered = products.filter(
     (p) =>
       (f.talla === null || (p.tallas?.includes(f.talla) ?? false)) &&
+      (!f.soloDisponibles || p.disponible) &&
       p.precio >= rango.min &&
       p.precio < rango.max,
   )
@@ -51,6 +55,9 @@ export function applyFilters(products: Product[], f: Filters): Product[] {
     case 'nuevos':
       // Sort estable: dentro de cada grupo se mantiene el orden original.
       sorted.sort((a, b) => Number(b.nuevo) - Number(a.nuevo))
+      break
+    case 'rating':
+      sorted.sort((a, b) => b.rating - a.rating)
       break
     case 'precio-asc':
       sorted.sort((a, b) => a.precio - b.precio)

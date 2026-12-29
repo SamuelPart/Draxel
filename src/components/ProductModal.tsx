@@ -10,6 +10,8 @@ import { buildConsultMessage, buildRestockMessage, whatsappUrl } from '../lib/wh
 import { etiquetaUltimas, stockStatus } from '../lib/stock'
 import { ProductImage } from './ProductImage'
 import { ZoomImage } from './ZoomImage'
+import { EnvioFaq } from './EnvioFaq'
+import { guiaRopaPara } from '../data/guiaTallas'
 import { PRODUCTS } from '../data/catalogData'
 import { COMBINA } from '../data/combinaciones'
 
@@ -33,6 +35,7 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
   const [color, setColor] = useState<string | null>(null)
   const [variante, setVariante] = useState<string | null>(null)
   const [guia, setGuia] = useState(false)
+  const guiaRopa = guiaRopaPara(product)
   /** 'video' = animación de Remotion; número = índice en fotos. */
   const [vista, setVista] = useState<'video' | number>('video')
   const fotos = [product.imagen, ...(product.galeria ?? [])]
@@ -181,7 +184,7 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
             <fieldset>
               <div className="mb-2 flex items-center justify-between">
                 <legend className="font-mono text-[11px] uppercase tracking-widest text-white/50">Talla</legend>
-                {product.categoria === 'zapatillas' && (
+                {(product.categoria === 'zapatillas' || guiaRopa) && (
                   <button type="button" onClick={() => setGuia((g) => !g)} className="font-mono text-[11px] text-cyan underline-offset-4 hover:underline">
                     Guía de tallas
                   </button>
@@ -209,6 +212,32 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
                   {SIZE_GUIDE.map((g) => (
                     <p key={g.cm}>{g.cm} → EU {g.eu}</p>
                   ))}
+                </div>
+              )}
+              {guia && guiaRopa && (
+                <div className="mt-3 overflow-hidden rounded-xl border border-white/10 font-mono text-[11px] text-white/60">
+                  <table className="w-full text-left">
+                    <caption className="sr-only">Guía de tallas en centímetros</caption>
+                    <thead className="bg-white/[0.03] text-white/40">
+                      <tr>
+                        <th scope="col" className="px-3 py-2 font-normal">Talla</th>
+                        {guiaRopa.columnas.map((c) => (
+                          <th key={c} scope="col" className="px-3 py-2 font-normal">{c} (cm)</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {guiaRopa.filas.map((f) => (
+                        <tr key={f.talla} className="border-t border-white/10">
+                          <th scope="row" className="px-3 py-2 font-normal text-white/80">{f.talla}</th>
+                          {f.medidas.map((m, i) => (
+                            <td key={i} className="px-3 py-2">{m}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p className="border-t border-white/10 px-3 py-2 text-[10px] text-white/40">{guiaRopa.nota}</p>
                 </div>
               )}
             </fieldset>
@@ -282,6 +311,8 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
               </a>
             )}
           </div>
+
+          <EnvioFaq />
 
           {look.length > 0 && (
             <section aria-labelledby="look-titulo" className="border-t border-white/10 pt-5">
