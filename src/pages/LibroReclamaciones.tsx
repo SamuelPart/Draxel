@@ -10,6 +10,7 @@ interface FormState {
   documento: string
   domicilio: string
   telefono: string
+  whatsapp: string
   correo: string
   tipoBien: TipoBien
   descripcionBien: string
@@ -27,6 +28,7 @@ const INICIAL: FormState = {
   documento: '',
   domicilio: '',
   telefono: '',
+  whatsapp: '',
   correo: '',
   tipoBien: 'producto',
   descripcionBien: '',
@@ -60,6 +62,15 @@ function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) 
   )
 }
 
+/** Plazo de respuesta: 30 días calendario desde el envío. */
+const PLAZO_DIAS = 30
+
+function fechaLimite(desde: Date): string {
+  const d = new Date(desde)
+  d.setDate(d.getDate() + PLAZO_DIAS)
+  return d.toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' })
+}
+
 /** Código de registro: REC-AAAAMMDD-XXXX. */
 function codigo(): string {
   const d = new Date()
@@ -70,21 +81,24 @@ function codigo(): string {
 
 export function LibroReclamaciones() {
   const [f, setF] = useState<FormState>(INICIAL)
-  const [enviado, setEnviado] = useState<string | null>(null)
+  const [enviado, setEnviado] = useState<{ codigo: string; limite: string } | null>(null)
 
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setF((s) => ({ ...s, [k]: v }))
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
     const cod = codigo()
+    const limite = fechaLimite(new Date())
     const cuerpo = [
       `Código de registro: ${cod}`,
+      `Respuesta antes del: ${limite}`,
       '',
       'IDENTIFICACIÓN DEL CONSUMIDOR',
       `Nombre: ${f.nombre}`,
       `Documento: ${f.tipoDocumento} ${f.documento}`,
       `Domicilio: ${f.domicilio}`,
       `Teléfono: ${f.telefono}`,
+      `WhatsApp para responder: ${f.whatsapp || 'no indicado'}`,
       `Correo: ${f.correo}`,
       '',
       'IDENTIFICACIÓN DEL BIEN CONTRATADO',
@@ -100,7 +114,7 @@ export function LibroReclamaciones() {
     ].join('\n')
     const asunto = `Libro de Reclamaciones ${cod}`
     window.location.href = `mailto:${LEGAL_INFO.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`
-    setEnviado(cod)
+    setEnviado({ codigo: cod, limite })
     setF(INICIAL)
   }
 
@@ -125,8 +139,9 @@ export function LibroReclamaciones() {
           <div role="status" className="glass mt-8 rounded-2xl p-5">
             <p className="font-display text-base font-extrabold">Reclamo registrado</p>
             <p className="mt-2 text-sm text-white/70">
-              Tu código es <span className="font-mono text-amber">{enviado}</span>. Se abrió tu correo con el detalle:
-              revisa que el envío esté completo y guarda una copia.
+              Tu código es <span className="font-mono text-amber">{enviado.codigo}</span>. Te responderemos antes del{' '}
+              <span className="text-white">{enviado.limite}</span>. Se abrió tu correo con el detalle: revisa que el envío
+              esté completo y guarda una copia.
             </p>
           </div>
         )}
@@ -159,6 +174,17 @@ export function LibroReclamaciones() {
             <Campo text="Correo">
               <input required type="email" className={input} value={f.correo} onChange={(e) => set('correo', e.target.value)} />
             </Campo>
+            <div className="md:col-span-2">
+              <Campo text="WhatsApp para responderte (opcional)">
+                <input
+                  type="tel"
+                  placeholder="+51 9XX XXX XXX"
+                  className={input}
+                  value={f.whatsapp}
+                  onChange={(e) => set('whatsapp', e.target.value)}
+                />
+              </Campo>
+            </div>
           </Seccion>
 
           <Seccion titulo="2. Identificación del bien contratado">
