@@ -7,9 +7,9 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-8 text-sm text-white/60 md:grid-cols-3">
         <div className="space-y-2">
           <p className="font-display text-base font-extrabold tracking-[0.3em] text-white">DRAXEL</p>
-          <p>{LEGAL_INFO.razonSocial}</p>
-          <p className="font-mono text-xs">RUC {LEGAL_INFO.ruc}</p>
-          <p>{LEGAL_INFO.direccion}</p>
+          {LEGAL_INFO.razonSocial && <p>{LEGAL_INFO.razonSocial}</p>}
+          {LEGAL_INFO.ruc && <p className="font-mono text-xs">RUC {LEGAL_INFO.ruc}</p>}
+          {LEGAL_INFO.direccion && <p>{LEGAL_INFO.direccion}</p>}
         </div>
 
         <div className="space-y-2">

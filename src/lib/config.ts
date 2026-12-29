@@ -8,12 +8,12 @@ export const WHATSAPP_NUMBER = '51935466580'
 
 /**
  * Datos legales y de contacto que se muestran en el pie de página.
- * Todo lo marcado con CONFIRMAR debe completarse antes de publicar.
+ * Los campos vacíos no se muestran. Lo marcado con CONFIRMAR debe completarse antes de publicar.
  */
 export const LEGAL_INFO = {
-  razonSocial: '[CONFIRMAR razón social]',
-  ruc: '[CONFIRMAR RUC]',
-  direccion: '[CONFIRMAR dirección]',
+  razonSocial: '',
+  ruc: '',
+  direccion: '',
   email: '[CONFIRMAR correo]',
   telefono: '[CONFIRMAR teléfono]',
   /** Enlace al Libro de Reclamaciones virtual. */
