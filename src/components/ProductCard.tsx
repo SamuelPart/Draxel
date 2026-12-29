@@ -4,11 +4,11 @@ import type { Product } from '../types'
 import { CATEGORY_LABELS } from '../types'
 import { formatPEN } from '../lib/utils'
 import { ProductImage } from './ProductImage'
+import { etiquetaUltimas, stockStatus } from '../lib/stock'
 
 function tagOf(p: Product): string | null {
   if (p.categoria === 'gadgets') return 'TECH'
   if (p.nuevo) return 'DROP 01'
-  if (p.stock !== undefined && p.stock <= 10) return 'LIMITED'
   return null
 }
 
@@ -37,6 +37,7 @@ export function ProductCard({ product, onOpen }: { product: Product; onOpen: (p:
   }
 
   const tag = tagOf(product)
+  const stock = stockStatus(product)
 
   return (
     <motion.button
@@ -61,6 +62,11 @@ export function ProductCard({ product, onOpen }: { product: Product; onOpen: (p:
           {tag && (
             <span className="absolute left-2.5 top-2.5 rounded-full border border-white/15 bg-obsidian/70 px-2 py-0.5 font-mono text-[9px] tracking-widest text-white/80">
               {tag}
+            </span>
+          )}
+          {stock.tipo === 'ultimas' && (
+            <span className="absolute bottom-2.5 left-2.5 rounded-full bg-amber px-2.5 py-1 font-mono text-[10px] font-bold text-obsidian">
+              {etiquetaUltimas(stock.unidades)}
             </span>
           )}
           {!product.disponible && (

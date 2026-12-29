@@ -6,7 +6,8 @@ import type { Product } from '../types'
 import { CATEGORY_LABELS } from '../types'
 import { ProductSpecMotion } from '../remotion/ProductSpecMotion'
 import { formatPEN, cn } from '../lib/utils'
-import { buildConsultMessage, whatsappUrl } from '../lib/whatsapp'
+import { buildConsultMessage, buildRestockMessage, whatsappUrl } from '../lib/whatsapp'
+import { etiquetaUltimas, stockStatus } from '../lib/stock'
 import { ProductImage } from './ProductImage'
 
 interface Props {
@@ -45,10 +46,13 @@ export function ProductModal({ product, onClose }: Props) {
   const completo =
     (!necesitaTalla || !!talla) && (!necesitaColor || !!color) && (!necesitaVariante || !!variante)
 
+  const stock = stockStatus(product)
+  const agotado = stock.tipo === 'agotado'
   const consultUrl = whatsappUrl(buildConsultMessage(product, { talla, color, variante }))
+  const restockUrl = whatsappUrl(buildRestockMessage(product, { talla, color, variante }))
 
-  const hint = !product.disponible
-    ? 'Esta pieza está agotada por ahora. Escríbenos para avisarte cuando vuelva.'
+  const hint = agotado
+    ? 'Esta pieza está agotada por ahora. Escríbenos y te avisamos cuando vuelva.'
     : !completo
       ? `Puedes elegir ${[necesitaTalla && 'talla', necesitaColor && 'color', necesitaVariante && 'versión'].filter(Boolean).join(', ')} antes de escribirnos.`
       : null
@@ -116,6 +120,12 @@ export function ProductModal({ product, onClose }: Props) {
               <span className="font-mono text-xl text-amber">{formatPEN(product.precio)}</span>
               <span className="font-mono text-xs text-white/45">★ {product.rating.toFixed(1)} · {product.reviews} reseñas</span>
             </div>
+            {stock.tipo === 'ultimas' && (
+              <p className="mt-3 inline-flex items-center gap-2 font-mono text-xs text-amber">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber" />
+                {etiquetaUltimas(stock.unidades)} disponibles
+              </p>
+            )}
             <p className="mt-4 text-sm leading-relaxed text-white/70">{product.descripcion}</p>
           </div>
 
@@ -202,7 +212,17 @@ export function ProductModal({ product, onClose }: Props) {
 
           <div className="mt-auto space-y-3 pt-2">
             {hint && <p className="font-mono text-[11px] text-white/45">{hint}</p>}
-            {product.disponible ? (
+            {agotado ? (
+              <a
+                href={restockUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 py-3.5 font-display text-sm font-extrabold uppercase tracking-widest text-white transition hover:bg-white/5"
+              >
+                <MessageCircle className="h-4 w-4 text-[#25D366]" />
+                Avísame cuando vuelva
+              </a>
+            ) : (
               <a
                 href={consultUrl}
                 target="_blank"
@@ -212,14 +232,6 @@ export function ProductModal({ product, onClose }: Props) {
                 <MessageCircle className="h-4 w-4" />
                 Consultar por WhatsApp
               </a>
-            ) : (
-              <button
-                type="button"
-                disabled
-                className="w-full cursor-not-allowed rounded-xl bg-white/10 py-3.5 font-display text-sm font-extrabold uppercase tracking-widest text-white/40"
-              >
-                Agotado
-              </button>
             )}
           </div>
         </div>
