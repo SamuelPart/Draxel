@@ -1,0 +1,13 @@
+{
+  "name": "draxel-render-promos",
+  "private": true,
+  "type": "module",
+  "description": "Exporta los videos verticales de Remotion. Aislado del proyecto web para no alterar sus dependencias.",
+  "scripts": {
+    "promos": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.552",
+    "@remotion/renderer": "4.0.552"
+  }
+}

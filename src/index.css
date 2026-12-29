@@ -1,137 +1,61 @@
 @import "tailwindcss";
+@import "@fontsource/syne/700.css";
+@import "@fontsource/syne/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
 
 @theme {
-  --color-ink: #09090b;
-  --color-panel: #101014;
-  --color-card: #15151a;
-  --color-line: #26262e;
-  --color-acid: #ccff00;
-  --color-volt: #00f0ff;
-
+  --color-obsidian: #060608;
+  --color-surface: #101016;
+  --color-amber: #f59e0b;
+  --color-cyan: #06b6d4;
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
 
-  --animate-marquee: marquee 36s linear infinite;
-  --animate-glow: glow 3.2s ease-in-out infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-obsidian text-white font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 158, 11, 0.09), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(6, 182, 212, 0.06), transparent 70%);
+    background-attachment: fixed;
   }
-
-  @keyframes glow {
-    0%,
-    100% {
-      opacity: 0.35;
-    }
-    50% {
-      opacity: 0.9;
-    }
-  }
+  ::selection { background: var(--color-amber); color: #060608; }
 }
 
-html {
-  scroll-behavior: auto;
+/* Grano cinematográfico global (opacidad 0.03) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 100;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-body {
-  @apply bg-ink text-zinc-100 font-sans antialiased;
-}
-
-::selection {
-  background: var(--color-acid);
-  color: #09090b;
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #2a2a32 transparent;
-}
-
-::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #26262e;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #3a3a44;
-}
-
-/* Loader spinner (fallback del Spline 3D) */
-.loader {
-  display: inline-block;
-  height: 32px;
-  width: 32px;
-  border: 3px solid rgba(204, 255, 0, 0.15);
-  border-top-color: var(--color-acid);
-  border-radius: 50%;
-  animation: loader-spin 0.9s linear infinite;
-}
-
-@keyframes loader-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Glassmorphism card */
 .glass {
-  background: color-mix(in srgb, #15151a 78%, transparent);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-/* Neon accent utilities */
-.text-glow-acid {
-  text-shadow:
-    0 0 14px color-mix(in srgb, var(--color-acid) 65%, transparent),
-    0 0 42px color-mix(in srgb, var(--color-acid) 30%, transparent);
-}
-
-.text-glow-volt {
-  text-shadow:
-    0 0 14px color-mix(in srgb, var(--color-volt) 65%, transparent),
-    0 0 42px color-mix(in srgb, var(--color-volt) 30%, transparent);
-}
-
-/* Fine grid backdrop (cyber-street) */
-.cyber-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 40%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 40%, transparent 78%);
+  background: rgba(16, 16, 22, 0.7);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
-    animation: none;
-  }
-  .animate-glow {
-    animation: none;
-  }
-  .loader {
-    animation: none;
-  }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* Oculta la barra de desplazamiento y conserva el desplazamiento táctil y con rueda. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

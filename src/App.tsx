@@ -1,127 +1,215 @@
-import { useEffect } from 'react'
-import type { FC } from 'react'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
-import { HelmetProvider } from 'react-helmet-async'
-import { useAuthStore } from './store/auth'
-import { Navbar } from './components/Navbar'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
+import { DynamicNavbar, type CategoryFilter } from './components/Navbar'
+import { HeroShowcase } from './components/HeroShowcase'
+import { ProductCard } from './components/ProductCard'
+import { ProductModal } from './components/ProductModal'
 import { Footer } from './components/Footer'
-import { WhatsAppButton } from './components/WhatsAppButton'
-import { CartDrawer } from './components/CartDrawer'
-import { Toaster } from './components/Toaster'
-import { Home } from './pages/Home'
-import { Catalog } from './pages/Catalog'
-import { ProductDetail } from './pages/ProductDetail'
-import { Checkout } from './pages/Checkout'
-import { NotFound } from './pages/NotFound'
-import { Favorites } from './pages/Favorites'
-import { MisPedidos } from './pages/MisPedidos'
-import { Pedido } from './pages/Pedido'
-import { Cuenta } from './pages/Cuenta'
-import { Terminos } from './pages/Terminos'
-import { Privacidad } from './pages/Privacidad'
-import { Cookies } from './pages/Cookies'
-import { Nosotros } from './pages/Nosotros'
-import { Reclamaciones } from './pages/Reclamaciones'
-import { BottomNav } from './components/mobile/BottomNav'
-import { PwaInstall } from './components/PwaInstall'
-import { UpdateNotification } from './components/UpdateNotification'
+import { WhatsAppFloat } from './components/WhatsAppFloat'
+import { FavoritesBar } from './components/FavoritesBar'
+import { useFavorites } from './lib/favorites'
+import { useRecientes } from './lib/recientes'
+import { VistosRecientemente } from './components/VistosRecientemente'
+import { PoliticaCambios } from './pages/PoliticaCambios'
+import { LibroReclamaciones } from './pages/LibroReclamaciones'
+import { SeguimientoReclamo } from './pages/SeguimientoReclamo'
+import { AdminReclamos } from './pages/AdminReclamos'
+import { FilterBar } from './components/FilterBar'
+import { DEFAULT_FILTERS, applyFilters, estaFiltrado, tallasDisponibles, type Filters } from './lib/filters'
+import { PRODUCTS, CATEGORY_ORDER } from './data/catalogData'
+import { CATEGORY_LABELS, type Category, type Product } from './types'
+import { puntuar } from './lib/search'
 
-/** Lleva al usuario a la parte superior en cada cambio de ruta. */
-const ScrollToTop: FC = () => {
-  const { pathname } = useLocation()
+const CATEGORY_IDS: Category[] = ['zapatillas', 'ropa', 'gadgets', 'accesorios']
+
+export default function App() {
+  const [hash, setHash] = useState(() => window.location.hash)
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
-  return null
-}
+    const onHash = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
 
-/** Transición de página con AnimatePresence (whip vertical corto). */
-const AnimatedRoutes: FC = () => {
-  const location = useLocation()
+  const [query, setQuery] = useState('')
+  // Categoría por ruta (/zapatillas) o, si no, por hash (#zapatillas).
+  const [category, setCategory] = useState<CategoryFilter>(() => {
+    const segmento = window.location.pathname.replace(/^\/+|\/+$/g, '')
+    return CATEGORY_IDS.find((c) => c === segmento) ?? 'todos'
+  })
+
+  // Páginas por categoría con el hash: #zapatillas, #ropa, #gadgets, #accesorios.
+  const categoriaDeHash = CATEGORY_IDS.find((c) => `#${c}` === hash)
+  useEffect(() => {
+    if (categoriaDeHash) setCategory(categoriaDeHash)
+  }, [categoriaDeHash])
+  useEffect(() => {
+    document.title = category === 'todos' ? 'DRAXEL · Catálogo' : `${CATEGORY_LABELS[category]} · DRAXEL`
+  }, [category])
+  const elegirCategoria = useCallback((c: CategoryFilter) => {
+    setCategory(c)
+    const url = c === 'todos' ? '/' : `/${c}`
+    window.history.replaceState(null, '', url)
+  }, [])
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS)
+  const tallas = useMemo(() => tallasDisponibles(PRODUCTS), [])
+  const favs = useFavorites()
+  const [soloGuardados, setSoloGuardados] = useState(false)
+  // Los guardados se muestran en el orden del catálogo; ids obsoletos se ignoran.
+  const productosGuardados = useMemo(() => PRODUCTS.filter((p) => favs.set.has(p.id)), [favs.set])
+  const soloActivo = soloGuardados && productosGuardados.length > 0
+
+  const recientes = useRecientes()
+  const vistos = useMemo(
+    () => recientes.ids.map((id) => PRODUCTS.find((p) => p.id === id)).filter((p): p is Product => Boolean(p)),
+    [recientes.ids],
+  )
+  const abrirProducto = useCallback(
+    (p: Product) => {
+      recientes.registrar(p.id)
+      setOpenId(p.id)
+    },
+    [recientes.registrar],
+  )
+
+  const openProduct = PRODUCTS.find((p) => p.id === openId) ?? null
+  const closeModal = useCallback(() => setOpenId(null), [])
+
+  // Relevancia de la búsqueda (tolera errores de escritura y sinónimos). Vacío = sin búsqueda.
+  const relevancia = useMemo(() => puntuar(PRODUCTS, query), [query])
+  const sugerencias = useMemo(() => {
+    const ids = [...relevancia.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id]) => id)
+    return ids.map((id) => PRODUCTS.find((p) => p.id === id)!).filter(Boolean)
+  }, [relevancia])
+
+  const visible = useMemo(() => {
+    const base = applyFilters(
+      PRODUCTS.filter(
+        (p) =>
+          (category === 'todos' || p.categoria === category) &&
+          (!query.trim() || relevancia.has(p.id)) &&
+          (!soloActivo || favs.set.has(p.id)),
+      ),
+      filters,
+    )
+    // Con búsqueda y orden "Destacados", lo más relevante va primero.
+    if (!query.trim() || filters.orden !== 'destacados') return base
+    return [...base].sort((a, b) => (relevancia.get(b.id) ?? 0) - (relevancia.get(a.id) ?? 0))
+  }, [category, query, filters, soloActivo, favs.set, relevancia])
+
+  // Vista por categorías solo con orden "Destacados" y sin filtros; si no, una sola lista ordenada.
+  const showSections =
+    category === 'todos' && !query.trim() && !estaFiltrado(filters) && filters.orden === 'destacados' && !soloActivo
+
+  if (hash === '#cambios') return <PoliticaCambios />
+  if (hash === '#reclamaciones') return <LibroReclamaciones />
+  if (hash === '#seguimiento') return <SeguimientoReclamo />
+  if (hash === '#admin') return <AdminReclamos />
+
   return (
-    <AnimatePresence mode="wait">
-      <motion.main
-        key={location.pathname}
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -18 }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Routes location={location}>
-          <Route path="/" element={<Home />} />
-          <Route path="/tienda" element={<Catalog />} />
-          <Route path="/producto/:id" element={<ProductDetail />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/favoritos" element={<Favorites />} />
-          <Route path="/mis-pedidos" element={<MisPedidos />} />
-          <Route path="/pedido/:folio" element={<Pedido />} />
-          <Route path="/cuenta" element={<Cuenta />} />
-          <Route path="/nosotros" element={<Nosotros />} />
-          <Route path="/reclamaciones" element={<Reclamaciones />} />
-          <Route path="/terminos" element={<Terminos />} />
-          <Route path="/privacidad" element={<Privacidad />} />
-          <Route path="/cookies" element={<Cookies />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </motion.main>
-    </AnimatePresence>
+    <div className="min-h-dvh">
+      <DynamicNavbar
+        query={query}
+        onQuery={setQuery}
+        category={category}
+        onCategory={elegirCategoria}
+        sugerencias={query.trim() ? sugerencias : []}
+        onSelectSugerencia={abrirProducto}
+      />
+
+      <main>
+        {showSections && <HeroShowcase />}
+
+        <section className={showSections ? 'mx-auto max-w-7xl px-4 pb-24 pt-10 md:px-8' : 'mx-auto max-w-7xl px-4 pb-24 pt-32 md:px-8'}>
+          <FilterBar filters={filters} onChange={setFilters} tallas={tallas} count={visible.length} />
+
+          <FavoritesBar
+            productos={productosGuardados}
+            soloGuardados={soloActivo}
+            onSoloGuardados={setSoloGuardados}
+            onClear={() => {
+              favs.clear()
+              setSoloGuardados(false)
+            }}
+          />
+
+          {visible.length === 0 ? (
+            <div className="py-24 text-center">
+              <p className="text-sm text-white/50">No encontramos productos con esos filtros.</p>
+              {(estaFiltrado(filters) || query.trim()) && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFilters(DEFAULT_FILTERS)
+                    setQuery('')
+                  }}
+                  className="mt-4 font-mono text-xs text-cyan underline-offset-4 hover:underline"
+                >
+                  Limpiar filtros y búsqueda
+                </button>
+              )}
+            </div>
+          ) : showSections ? (
+            CATEGORY_ORDER.map((cat) => {
+              const list = visible.filter((p) => p.categoria === cat)
+              if (list.length === 0) return null
+              return (
+                <div key={cat} className="mb-16">
+                  <div className="mb-6 flex items-end justify-between">
+                    <h2 className="font-display text-2xl font-extrabold md:text-3xl">{CATEGORY_LABELS[cat]}</h2>
+                    <span className="font-mono text-xs text-white/40">{list.length} piezas</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+                    {list.map((p) => (
+                      <ProductCard
+                        key={p.id}
+                        product={p}
+                        onOpen={abrirProducto}
+                        guardado={favs.set.has(p.id)}
+                        onToggleGuardado={favs.toggle}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )
+            })
+          ) : (
+            <>
+              <div className="mb-6 flex items-end justify-between">
+                <h2 className="font-display text-2xl font-extrabold md:text-3xl">
+                  {category === 'todos' ? 'Resultados' : CATEGORY_LABELS[category]}
+                </h2>
+                <span className="font-mono text-xs text-white/40">{visible.length} piezas</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+                {visible.map((p) => (
+                  <ProductCard
+                        key={p.id}
+                        product={p}
+                        onOpen={abrirProducto}
+                        guardado={favs.set.has(p.id)}
+                        onToggleGuardado={favs.toggle}
+                      />
+                ))}
+              </div>
+            </>
+          )}
+
+          <VistosRecientemente
+            productos={vistos}
+            guardados={favs.set}
+            onToggleGuardado={favs.toggle}
+            onOpen={abrirProducto}
+          />
+        </section>
+      </main>
+
+      <Footer />
+      <WhatsAppFloat />
+
+      <AnimatePresence>
+        {openProduct && <ProductModal key={openProduct.id} product={openProduct} onClose={closeModal} onOpenRelated={abrirProducto} />}
+      </AnimatePresence>
+    </div>
   )
 }
-
-import CookieConsent from 'react-cookie-consent';
-
-// ... (después de los imports existentes)
-
-/**
- * Al abrir la app verifica el token guardado contra /api/me:
- * si la cuenta fue eliminada por el admin (o el token expiró),
- * el store limpia token y user y el dispositivo queda sin sesión.
- */
-const SessionGuard: FC = () => {
-  const validateSession = useAuthStore((s) => s.validateSession)
-  useEffect(() => {
-    const { token } = useAuthStore.getState()
-    if (token) void validateSession()
-  }, [validateSession])
-  return null
-}
-
-export const App: FC = () => (
-  <HelmetProvider>
-    <BrowserRouter>
-      <ScrollToTop />
-    <SessionGuard />
-    <div className="min-h-screen bg-ink text-white">
-      <Navbar />
-      <AnimatedRoutes />
-      <Footer />
-      <CookieConsent
-        location="bottom"
-        buttonText="Aceptar"
-        cookieName="draxelCookieConsent"
-        style={{ background: "#222", color: "#fff", fontSize: "14px" }}
-        buttonStyle={{ color: "#000", background: "#f8e71c", fontSize: "14px", fontWeight: "bold", borderRadius: "5px" }}
-        expires={150}
-      >
-        Utilizamos cookies para mejorar tu experiencia. Al navegar, aceptas nuestra <a href="/privacidad" style={{ color: "#f8e71c" }}>Política de Privacidad</a>.
-      </CookieConsent>
-      {/* Espaciador para que el Footer no quede oculto tras la barra inferior (solo móvil) */}
-      <div className="h-16 md:hidden" aria-hidden="true" />
-      {/* Barra de navegación inferior estilo app (solo móvil) */}
-      <BottomNav />
-      {/* Botón flotante de WhatsApp: chat de atención en toda la tienda */}
-      <WhatsAppButton />
-      {/* Aviso de nueva versión */}
-      <UpdateNotification />
-      {/* Aviso para instalar la tienda como app (PWA, solo móvil) */}
-      <PwaInstall />
-      {/* Capas globales: drawer del carrito (lo abren Navbar y las páginas) */}
-      <CartDrawer />
-      <Toaster />
-      </div>
-    </BrowserRouter>
-  </HelmetProvider>
-)
-
-export default App

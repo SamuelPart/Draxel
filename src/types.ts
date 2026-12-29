@@ -1,0 +1,48 @@
+export type Category = 'zapatillas' | 'ropa' | 'gadgets' | 'accesorios'
+
+/** Punto de anotación técnica: x/y en % sobre la imagen del producto. */
+export interface Callout {
+  label: string
+  value: string
+  x: number
+  y: number
+}
+
+export interface ColorOption {
+  nombre: string
+  hex: string
+}
+
+export interface Product {
+  id: string
+  nombre: string
+  categoria: Category
+  /** Precio en soles (PEN). */
+  precio: number
+  descripcion: string
+  /** Ruta bajo /public/products/ */
+  imagen: string
+  /** Fotos adicionales (frente, lado, detalle). Opcional; mismas rutas que imagen. */
+  galeria?: string[]
+  /** Tallas: EU para zapatillas, S–XL para ropa, null si no aplica. */
+  tallas: string[] | null
+  /** Círculos cromáticos (ropa y accesorios). */
+  colores: ColorOption[] | null
+  /** Capacidad, versión o acabado (gadgets). */
+  variantes: string[] | null
+  disponible: boolean
+  nuevo: boolean
+  rating: number
+  reviews: number
+  /** Unidades restantes; undefined = sin aviso. */
+  stock?: number
+  callouts: [Callout, Callout, Callout]
+}
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  zapatillas: 'Zapatillas',
+  ropa: 'Ropa',
+  gadgets: 'Gadgets',
+  accesorios: 'Accesorios',
+}
+
