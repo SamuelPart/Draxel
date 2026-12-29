@@ -9,10 +9,14 @@ import { formatPEN, cn } from '../lib/utils'
 import { buildConsultMessage, buildRestockMessage, whatsappUrl } from '../lib/whatsapp'
 import { etiquetaUltimas, stockStatus } from '../lib/stock'
 import { ProductImage } from './ProductImage'
+import { PRODUCTS } from '../data/catalogData'
+import { COMBINA } from '../data/combinaciones'
 
 interface Props {
   product: Product
   onClose: () => void
+  /** Abre otra pieza desde "Completa el look". */
+  onOpenRelated: (p: Product) => void
 }
 
 const SIZE_GUIDE = [
@@ -23,7 +27,7 @@ const SIZE_GUIDE = [
 ]
 
 /** Modal inmersivo: el reproductor de Remotion solo existe mientras el modal está abierto. */
-export function ProductModal({ product, onClose }: Props) {
+export function ProductModal({ product, onClose, onOpenRelated }: Props) {
   const [talla, setTalla] = useState<string | null>(null)
   const [color, setColor] = useState<string | null>(null)
   const [variante, setVariante] = useState<string | null>(null)
@@ -50,6 +54,10 @@ export function ProductModal({ product, onClose }: Props) {
   const agotado = stock.tipo === 'agotado'
   const consultUrl = whatsappUrl(buildConsultMessage(product, { talla, color, variante }))
   const restockUrl = whatsappUrl(buildRestockMessage(product, { talla, color, variante }))
+
+  const look = (COMBINA[product.id] ?? [])
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter((p): p is Product => Boolean(p))
 
   const hint = agotado
     ? 'Esta pieza está agotada por ahora. Escríbenos y te avisamos cuando vuelva.'
@@ -234,6 +242,35 @@ export function ProductModal({ product, onClose }: Props) {
               </a>
             )}
           </div>
+
+          {look.length > 0 && (
+            <section aria-labelledby="look-titulo" className="border-t border-white/10 pt-5">
+              <h3 id="look-titulo" className="font-mono text-[11px] uppercase tracking-widest text-white/50">
+                Completa el look
+              </h3>
+              <ul className="mt-3 grid grid-cols-2 gap-3">
+                {look.map((p) => (
+                  <li key={p.id}>
+                    <button
+                      type="button"
+                      onClick={() => onOpenRelated(p)}
+                      aria-label={`Ver ${p.nombre}`}
+                      className="group flex w-full items-center gap-3 rounded-xl border border-white/10 p-2 text-left transition hover:border-white/30"
+                    >
+                      <ProductImage src={p.imagen} alt="" className="h-16 w-14 shrink-0 rounded-lg" />
+                      <span className="min-w-0">
+                        <span className="block font-mono text-[10px] uppercase tracking-widest text-cyan">
+                          {CATEGORY_LABELS[p.categoria]}
+                        </span>
+                        <span className="mt-0.5 block truncate font-display text-sm font-bold">{p.nombre}</span>
+                        <span className="block font-mono text-xs text-amber">{formatPEN(p.precio)}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </motion.div>
     </motion.div>

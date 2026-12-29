@@ -182,7 +182,7 @@ export default function App() {
       <WhatsAppFloat />
 
       <AnimatePresence>
-        {openProduct && <ProductModal key={openProduct.id} product={openProduct} onClose={closeModal} />}
+        {openProduct && <ProductModal key={openProduct.id} product={openProduct} onClose={closeModal} onOpenRelated={abrirProducto} />}
       </AnimatePresence>
     </div>
   )
