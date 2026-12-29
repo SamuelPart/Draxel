@@ -6,6 +6,8 @@ import { ProductCard } from './components/ProductCard'
 import { ProductModal } from './components/ProductModal'
 import { Footer } from './components/Footer'
 import { WhatsAppFloat } from './components/WhatsAppFloat'
+import { FavoritesBar } from './components/FavoritesBar'
+import { useFavorites } from './lib/favorites'
 import { PoliticaCambios } from './pages/PoliticaCambios'
 import { LibroReclamaciones } from './pages/LibroReclamaciones'
 import { SeguimientoReclamo } from './pages/SeguimientoReclamo'
@@ -38,6 +40,11 @@ export default function App() {
   const [openId, setOpenId] = useState<string | null>(null)
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS)
   const tallas = useMemo(() => tallasDisponibles(PRODUCTS), [])
+  const favs = useFavorites()
+  const [soloGuardados, setSoloGuardados] = useState(false)
+  // Los guardados se muestran en el orden del catálogo; ids obsoletos se ignoran.
+  const productosGuardados = useMemo(() => PRODUCTS.filter((p) => favs.set.has(p.id)), [favs.set])
+  const soloActivo = soloGuardados && productosGuardados.length > 0
 
   const openProduct = PRODUCTS.find((p) => p.id === openId) ?? null
   const closeModal = useCallback(() => setOpenId(null), [])
@@ -45,14 +52,20 @@ export default function App() {
   const visible = useMemo(
     () =>
       applyFilters(
-        PRODUCTS.filter((p) => (category === 'todos' || p.categoria === category) && matches(p, query)),
+        PRODUCTS.filter(
+          (p) =>
+            (category === 'todos' || p.categoria === category) &&
+            matches(p, query) &&
+            (!soloActivo || favs.set.has(p.id)),
+        ),
         filters,
       ),
-    [category, query, filters],
+    [category, query, filters, soloActivo, favs.set],
   )
 
   // Vista por categorías solo con orden "Destacados" y sin filtros; si no, una sola lista ordenada.
-  const showSections = category === 'todos' && !query.trim() && !estaFiltrado(filters) && filters.orden === 'destacados'
+  const showSections =
+    category === 'todos' && !query.trim() && !estaFiltrado(filters) && filters.orden === 'destacados' && !soloActivo
 
   if (hash === '#cambios') return <PoliticaCambios />
   if (hash === '#reclamaciones') return <LibroReclamaciones />
@@ -68,6 +81,16 @@ export default function App() {
 
         <section className={showSections ? 'mx-auto max-w-7xl px-4 pb-24 pt-10 md:px-8' : 'mx-auto max-w-7xl px-4 pb-24 pt-32 md:px-8'}>
           <FilterBar filters={filters} onChange={setFilters} tallas={tallas} count={visible.length} />
+
+          <FavoritesBar
+            productos={productosGuardados}
+            soloGuardados={soloActivo}
+            onSoloGuardados={setSoloGuardados}
+            onClear={() => {
+              favs.clear()
+              setSoloGuardados(false)
+            }}
+          />
 
           {visible.length === 0 ? (
             <div className="py-24 text-center">
@@ -97,7 +120,13 @@ export default function App() {
                   </div>
                   <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
                     {list.map((p) => (
-                      <ProductCard key={p.id} product={p} onOpen={(x) => setOpenId(x.id)} />
+                      <ProductCard
+                        key={p.id}
+                        product={p}
+                        onOpen={(x) => setOpenId(x.id)}
+                        guardado={favs.set.has(p.id)}
+                        onToggleGuardado={favs.toggle}
+                      />
                     ))}
                   </div>
                 </div>
@@ -113,7 +142,13 @@ export default function App() {
               </div>
               <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
                 {visible.map((p) => (
-                  <ProductCard key={p.id} product={p} onOpen={(x) => setOpenId(x.id)} />
+                  <ProductCard
+                        key={p.id}
+                        product={p}
+                        onOpen={(x) => setOpenId(x.id)}
+                        guardado={favs.set.has(p.id)}
+                        onToggleGuardado={favs.toggle}
+                      />
                 ))}
               </div>
             </>

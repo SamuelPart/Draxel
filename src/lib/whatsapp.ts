@@ -48,5 +48,20 @@ export function buildRestockMessage(product: Product, sel: ConsultSelection): st
   )
 }
 
+/** Lista de productos guardados para enviar por WhatsApp. */
+export function buildFavoritesMessage(products: Product[]): string {
+  const lineas = products.map((p) => {
+    const agotado = p.disponible ? '' : ' (agotado)'
+    return `• ${p.nombre}${agotado}\n  ${CATEGORY_LABELS[p.categoria]} · ${formatPEN(p.precio)}`
+  })
+  return [
+    'Hola DRAXEL, me interesan estos productos:',
+    '',
+    ...lineas,
+    '',
+    '¿Me confirman disponibilidad, tallas y envío?',
+  ].join('\n')
+}
+
 export const whatsappUrl = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`

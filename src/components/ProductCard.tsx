@@ -1,10 +1,12 @@
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { Heart } from 'lucide-react'
 import type { Product } from '../types'
 import { CATEGORY_LABELS } from '../types'
 import { formatPEN } from '../lib/utils'
 import { ProductImage } from './ProductImage'
 import { etiquetaUltimas, stockStatus } from '../lib/stock'
+import { cn } from '../lib/utils'
 
 function tagOf(p: Product): string | null {
   if (p.categoria === 'gadgets') return 'TECH'
@@ -13,7 +15,15 @@ function tagOf(p: Product): string | null {
 }
 
 /** Tarjeta con inclinación 3D reactiva al puntero y brillo especular. */
-export function ProductCard({ product, onOpen }: { product: Product; onOpen: (p: Product) => void }) {
+interface Props {
+  product: Product
+  onOpen: (p: Product) => void
+  guardado: boolean
+  onToggleGuardado: (id: string) => void
+}
+
+/** Tarjeta con inclinación 3D reactiva al puntero y brillo especular. */
+export function ProductCard({ product, onOpen, guardado, onToggleGuardado }: Props) {
   const ref = useRef<HTMLButtonElement>(null)
   const mx = useMotionValue(0.5)
   const my = useMotionValue(0.5)
@@ -40,6 +50,7 @@ export function ProductCard({ product, onOpen }: { product: Product; onOpen: (p:
   const stock = stockStatus(product)
 
   return (
+    <div className="relative h-full">
     <motion.button
       ref={ref}
       type="button"
@@ -87,5 +98,20 @@ export function ProductCard({ product, onOpen }: { product: Product; onOpen: (p:
         </div>
       </div>
     </motion.button>
+      <button
+        type="button"
+        onClick={() => onToggleGuardado(product.id)}
+        aria-pressed={guardado}
+        aria-label={guardado ? `Quitar ${product.nombre} de guardados` : `Guardar ${product.nombre}`}
+        className={cn(
+          'absolute right-3.5 top-3.5 z-10 grid h-9 w-9 place-items-center rounded-full border backdrop-blur-md transition active:scale-90 sm:right-4 sm:top-4',
+          guardado
+            ? 'border-rose-400/60 bg-rose-500/25 text-rose-300'
+            : 'border-white/20 bg-obsidian/60 text-white/80 hover:border-white/50 hover:text-white',
+        )}
+      >
+        <Heart className={cn('h-4 w-4', guardado && 'fill-current')} />
+      </button>
+    </div>
   )
 }
