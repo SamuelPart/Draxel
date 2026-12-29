@@ -1,10 +1,11 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { DynamicNavbar, type CategoryFilter } from './components/Navbar'
 import { HeroShowcase } from './components/HeroShowcase'
 import { ProductCard } from './components/ProductCard'
 import { ProductModal } from './components/ProductModal'
 import { Footer } from './components/Footer'
+import { PoliticaCambios } from './pages/PoliticaCambios'
 import { PRODUCTS, CATEGORY_ORDER } from './data/catalogData'
 import { CATEGORY_LABELS, type Product } from './types'
 
@@ -19,6 +20,13 @@ function matches(p: Product, q: string) {
 }
 
 export default function App() {
+  const [hash, setHash] = useState(() => window.location.hash)
+  useEffect(() => {
+    const onHash = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<CategoryFilter>('todos')
   const [openId, setOpenId] = useState<string | null>(null)
@@ -32,6 +40,8 @@ export default function App() {
   )
 
   const showSections = category === 'todos' && !query.trim()
+
+  if (hash === '#cambios') return <PoliticaCambios />
 
   return (
     <div className="min-h-dvh">

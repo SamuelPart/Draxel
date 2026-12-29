@@ -29,6 +29,7 @@ export function Footer() {
         <div className="space-y-2">
           <p className="font-mono text-[11px] uppercase tracking-widest text-white/40">Cambios y devoluciones</p>
           <p className="leading-relaxed">{LEGAL_INFO.politicaCambios}</p>
+          <a href="#cambios" className="inline-block text-cyan underline-offset-4 hover:underline">Leer la política completa →</a>
         </div>
       </div>
       <p className="mx-auto mt-10 max-w-7xl border-t border-white/10 pt-6 font-mono text-[11px] text-white/40">
