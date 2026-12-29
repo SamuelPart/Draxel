@@ -50,7 +50,11 @@ export default function App() {
     const url = c === 'todos' ? '/' : `/${c}`
     window.history.replaceState(null, '', url)
   }, [])
-  const [openId, setOpenId] = useState<string | null>(null)
+  // Ficha por ruta: /producto/<id> abre ese producto al cargar.
+  const [openId, setOpenId] = useState<string | null>(() => {
+    const m = window.location.pathname.match(/^\/producto\/([^/]+)\/?$/)
+    return m && PRODUCTS.some((p) => p.id === m[1]) ? m[1] : null
+  })
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS)
   const tallas = useMemo(() => tallasDisponibles(PRODUCTS), [])
   const favs = useFavorites()
@@ -68,12 +72,17 @@ export default function App() {
     (p: Product) => {
       recientes.registrar(p.id)
       setOpenId(p.id)
+      window.history.replaceState(null, '', `/producto/${p.id}`)
     },
     [recientes.registrar],
   )
 
   const openProduct = PRODUCTS.find((p) => p.id === openId) ?? null
-  const closeModal = useCallback(() => setOpenId(null), [])
+  // Al cerrar, la URL vuelve a la categoría activa.
+  const closeModal = useCallback(() => {
+    setOpenId(null)
+    window.history.replaceState(null, '', category === 'todos' ? '/' : `/${category}`)
+  }, [category])
 
   // Relevancia de la búsqueda (tolera errores de escritura y sinónimos). Vacío = sin búsqueda.
   const relevancia = useMemo(() => puntuar(PRODUCTS, query), [query])
