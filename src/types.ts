@@ -22,6 +22,8 @@ export interface Product {
   descripcion: string
   /** Ruta bajo /public/products/ */
   imagen: string
+  /** Fotos adicionales (frente, lado, detalle). Opcional; mismas rutas que imagen. */
+  galeria?: string[]
   /** Tallas: EU para zapatillas, S–XL para ropa, null si no aplica. */
   tallas: string[] | null
   /** Círculos cromáticos (ropa y accesorios). */

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Player } from '@remotion/player'
-import { MessageCircle, X } from 'lucide-react'
+import { MessageCircle, Play, X } from 'lucide-react'
 import type { Product } from '../types'
 import { CATEGORY_LABELS } from '../types'
 import { ProductSpecMotion } from '../remotion/ProductSpecMotion'
@@ -9,6 +9,7 @@ import { formatPEN, cn } from '../lib/utils'
 import { buildConsultMessage, buildRestockMessage, whatsappUrl } from '../lib/whatsapp'
 import { etiquetaUltimas, stockStatus } from '../lib/stock'
 import { ProductImage } from './ProductImage'
+import { ZoomImage } from './ZoomImage'
 import { PRODUCTS } from '../data/catalogData'
 import { COMBINA } from '../data/combinaciones'
 
@@ -32,6 +33,9 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
   const [color, setColor] = useState<string | null>(null)
   const [variante, setVariante] = useState<string | null>(null)
   const [guia, setGuia] = useState(false)
+  /** 'video' = animación de Remotion; número = índice en fotos. */
+  const [vista, setVista] = useState<'video' | number>('video')
+  const fotos = [product.imagen, ...(product.galeria ?? [])]
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -93,27 +97,63 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
         </button>
 
         {/* Media: morfología desde la tarjeta + especificaciones animadas */}
-        <div className="relative aspect-square bg-obsidian md:aspect-auto md:min-h-[520px]">
-          <ProductImage
-            src={product.imagen}
-            alt=""
-            layoutId={`product-media-${product.id}`}
-            className="absolute inset-0 opacity-0"
-          />
-          <div className="absolute inset-0">
-            <Player
-              component={ProductSpecMotion}
-              inputProps={{ image: product.imagen, callouts: product.callouts }}
-              durationInFrames={150}
-              fps={30}
-              compositionWidth={800}
-              compositionHeight={800}
-              style={{ width: '100%', height: '100%' }}
-              autoPlay
-              loop
-              clickToPlay={false}
-              controls={false}
+        <div className="flex flex-col">
+          <div className="relative aspect-square bg-obsidian md:aspect-auto md:min-h-[480px]">
+            <ProductImage
+              src={product.imagen}
+              alt=""
+              layoutId={`product-media-${product.id}`}
+              className="absolute inset-0 opacity-0"
             />
+            {vista === 'video' ? (
+              <div className="absolute inset-0">
+                <Player
+                  component={ProductSpecMotion}
+                  inputProps={{ image: product.imagen, callouts: product.callouts }}
+                  durationInFrames={150}
+                  fps={30}
+                  compositionWidth={800}
+                  compositionHeight={800}
+                  style={{ width: '100%', height: '100%' }}
+                  autoPlay
+                  loop
+                  clickToPlay={false}
+                  controls={false}
+                />
+              </div>
+            ) : (
+              <ZoomImage key={vista} src={fotos[vista]} alt={`${product.nombre}, foto ${vista + 1}`} />
+            )}
+          </div>
+
+          <div role="group" aria-label="Vistas del producto" className="no-scrollbar flex gap-2 overflow-x-auto border-t border-white/10 p-3">
+            <button
+              type="button"
+              aria-pressed={vista === 'video'}
+              aria-label="Ver animación"
+              onClick={() => setVista('video')}
+              className={cn(
+                'grid h-14 w-14 shrink-0 place-items-center rounded-lg border bg-obsidian transition',
+                vista === 'video' ? 'border-white' : 'border-white/15 hover:border-white/40',
+              )}
+            >
+              <Play className="h-4 w-4 text-cyan" />
+            </button>
+            {fotos.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                aria-pressed={vista === i}
+                aria-label={`Ver foto ${i + 1}`}
+                onClick={() => setVista(i)}
+                className={cn(
+                  'h-14 w-14 shrink-0 overflow-hidden rounded-lg border bg-obsidian transition',
+                  vista === i ? 'border-white' : 'border-white/15 hover:border-white/40',
+                )}
+              >
+                <img src={src} alt="" className="h-full w-full object-cover" />
+              </button>
+            ))}
           </div>
         </div>
 
