@@ -18,16 +18,7 @@ import { FilterBar } from './components/FilterBar'
 import { DEFAULT_FILTERS, applyFilters, estaFiltrado, tallasDisponibles, type Filters } from './lib/filters'
 import { PRODUCTS, CATEGORY_ORDER } from './data/catalogData'
 import { CATEGORY_LABELS, type Product } from './types'
-
-function matches(p: Product, q: string) {
-  if (!q) return true
-  const s = q.trim().toLowerCase()
-  return (
-    p.nombre.toLowerCase().includes(s) ||
-    p.descripcion.toLowerCase().includes(s) ||
-    CATEGORY_LABELS[p.categoria].toLowerCase().includes(s)
-  )
-}
+import { puntuar } from './lib/search'
 
 export default function App() {
   const [hash, setHash] = useState(() => window.location.hash)
@@ -64,19 +55,27 @@ export default function App() {
   const openProduct = PRODUCTS.find((p) => p.id === openId) ?? null
   const closeModal = useCallback(() => setOpenId(null), [])
 
-  const visible = useMemo(
-    () =>
-      applyFilters(
-        PRODUCTS.filter(
-          (p) =>
-            (category === 'todos' || p.categoria === category) &&
-            matches(p, query) &&
-            (!soloActivo || favs.set.has(p.id)),
-        ),
-        filters,
+  // Relevancia de la búsqueda (tolera errores de escritura y sinónimos). Vacío = sin búsqueda.
+  const relevancia = useMemo(() => puntuar(PRODUCTS, query), [query])
+  const sugerencias = useMemo(() => {
+    const ids = [...relevancia.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id]) => id)
+    return ids.map((id) => PRODUCTS.find((p) => p.id === id)!).filter(Boolean)
+  }, [relevancia])
+
+  const visible = useMemo(() => {
+    const base = applyFilters(
+      PRODUCTS.filter(
+        (p) =>
+          (category === 'todos' || p.categoria === category) &&
+          (!query.trim() || relevancia.has(p.id)) &&
+          (!soloActivo || favs.set.has(p.id)),
       ),
-    [category, query, filters, soloActivo, favs.set],
-  )
+      filters,
+    )
+    // Con búsqueda y orden "Destacados", lo más relevante va primero.
+    if (!query.trim() || filters.orden !== 'destacados') return base
+    return [...base].sort((a, b) => (relevancia.get(b.id) ?? 0) - (relevancia.get(a.id) ?? 0))
+  }, [category, query, filters, soloActivo, favs.set, relevancia])
 
   // Vista por categorías solo con orden "Destacados" y sin filtros; si no, una sola lista ordenada.
   const showSections =
@@ -89,7 +88,14 @@ export default function App() {
 
   return (
     <div className="min-h-dvh">
-      <DynamicNavbar query={query} onQuery={setQuery} category={category} onCategory={setCategory} />
+      <DynamicNavbar
+        query={query}
+        onQuery={setQuery}
+        category={category}
+        onCategory={setCategory}
+        sugerencias={query.trim() ? sugerencias : []}
+        onSelectSugerencia={abrirProducto}
+      />
 
       <main>
         {showSections && <HeroShowcase />}
