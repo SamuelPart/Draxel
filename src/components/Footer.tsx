@@ -1,0 +1,39 @@
+import { LEGAL_INFO } from '../lib/config'
+
+/** Pie con datos legales, política de cambios y contacto. */
+export function Footer() {
+  return (
+    <footer className="border-t border-white/10 px-4 py-12 md:px-8">
+      <div className="mx-auto grid max-w-7xl gap-8 text-sm text-white/60 md:grid-cols-3">
+        <div className="space-y-2">
+          <p className="font-display text-base font-extrabold tracking-[0.3em] text-white">DRAXEL</p>
+          <p>{LEGAL_INFO.razonSocial}</p>
+          <p className="font-mono text-xs">RUC {LEGAL_INFO.ruc}</p>
+          <p>{LEGAL_INFO.direccion}</p>
+        </div>
+
+        <div className="space-y-2">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-white/40">Contacto</p>
+          <p>{LEGAL_INFO.email}</p>
+          <p>{LEGAL_INFO.telefono}</p>
+          <a
+            href={LEGAL_INFO.libroReclamacionesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block text-cyan underline-offset-4 hover:underline"
+          >
+            Libro de Reclamaciones
+          </a>
+        </div>
+
+        <div className="space-y-2">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-white/40">Cambios y devoluciones</p>
+          <p className="leading-relaxed">{LEGAL_INFO.politicaCambios}</p>
+        </div>
+      </div>
+      <p className="mx-auto mt-10 max-w-7xl border-t border-white/10 pt-6 font-mono text-[11px] text-white/40">
+        Precios en soles (PEN) · © {new Date().getFullYear()} DRAXEL
+      </p>
+    </footer>
+  )
+}

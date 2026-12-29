@@ -4,6 +4,7 @@ import { DynamicNavbar, type CategoryFilter } from './components/Navbar'
 import { HeroShowcase } from './components/HeroShowcase'
 import { ProductCard } from './components/ProductCard'
 import { ProductModal } from './components/ProductModal'
+import { Footer } from './components/Footer'
 import { PRODUCTS, CATEGORY_ORDER } from './data/catalogData'
 import { CATEGORY_LABELS, type Product } from './types'
 
@@ -78,9 +79,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="border-t border-white/10 px-4 py-10 text-center font-mono text-[11px] text-white/35">
-        DRAXEL · Catálogo digital · Precios en soles (PEN)
-      </footer>
+      <Footer />
 
       <AnimatePresence>
         {openProduct && <ProductModal key={openProduct.id} product={openProduct} onClose={closeModal} />}
