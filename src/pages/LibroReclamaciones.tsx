@@ -1,5 +1,6 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
-import { LEGAL_INFO } from '../lib/config'
+import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
+import { supabase, BUCKET_FOTOS } from '../lib/supabase'
+import { diaISO, fechaLarga, plazoDesde } from '../lib/fechas'
 
 type Tipo = 'queja' | 'reclamo'
 type TipoBien = 'producto' | 'servicio'
@@ -40,6 +41,10 @@ const INICIAL: FormState = {
   veraz: false,
 }
 
+const MAX_FOTOS = 3
+const MAX_MB = 5
+const TIPOS_FOTO = ['image/jpeg', 'image/png', 'image/webp']
+
 const input =
   'w-full rounded-xl border border-white/15 bg-transparent px-4 py-2.5 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-white/50'
 const label = 'mb-1.5 block font-mono text-[11px] uppercase tracking-widest text-white/50'
@@ -62,60 +67,98 @@ function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) 
   )
 }
 
-/** Plazo de respuesta: 30 días calendario desde el envío. */
-const PLAZO_DIAS = 30
-
-function fechaLimite(desde: Date): string {
-  const d = new Date(desde)
-  d.setDate(d.getDate() + PLAZO_DIAS)
-  return d.toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' })
-}
-
 /** Código de registro: REC-AAAAMMDD-XXXX. */
 function codigo(): string {
-  const d = new Date()
-  const f = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`
+  const f = diaISO(new Date()).replace(/-/g, '')
   const r = Math.random().toString(36).slice(2, 6).toUpperCase()
   return `REC-${f}-${r}`
 }
 
+const nombreSeguro = (n: string) => n.replace(/[^a-zA-Z0-9._-]/g, '_')
+
 export function LibroReclamaciones() {
   const [f, setF] = useState<FormState>(INICIAL)
+  const [fotos, setFotos] = useState<File[]>([])
+  const [enviando, setEnviando] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [enviado, setEnviado] = useState<{ codigo: string; limite: string } | null>(null)
 
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setF((s) => ({ ...s, [k]: v }))
 
-  const onSubmit = (e: FormEvent) => {
+  const onFotos = (e: ChangeEvent<HTMLInputElement>) => {
+    setError(null)
+    const elegidas = Array.from(e.target.files ?? [])
+    const validas: File[] = []
+    for (const file of elegidas) {
+      if (!TIPOS_FOTO.includes(file.type)) {
+        setError('Solo se aceptan fotos en JPG, PNG o WebP.')
+        continue
+      }
+      if (file.size > MAX_MB * 1024 * 1024) {
+        setError(`Cada foto debe pesar máximo ${MAX_MB} MB.`)
+        continue
+      }
+      validas.push(file)
+    }
+    setFotos((prev) => [...prev, ...validas].slice(0, MAX_FOTOS))
+    e.target.value = ''
+  }
+
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
+    setError(null)
+
+    const monto = f.monto.trim() ? Number(f.monto.replace(',', '.')) : null
+    if (monto !== null && Number.isNaN(monto)) {
+      setError('El monto debe ser un número, por ejemplo 189.90.')
+      return
+    }
+
+    setEnviando(true)
     const cod = codigo()
-    const limite = fechaLimite(new Date())
-    const cuerpo = [
-      `Código de registro: ${cod}`,
-      `Respuesta antes del: ${limite}`,
-      '',
-      'IDENTIFICACIÓN DEL CONSUMIDOR',
-      `Nombre: ${f.nombre}`,
-      `Documento: ${f.tipoDocumento} ${f.documento}`,
-      `Domicilio: ${f.domicilio}`,
-      `Teléfono: ${f.telefono}`,
-      `WhatsApp para responder: ${f.whatsapp || 'no indicado'}`,
-      `Correo: ${f.correo}`,
-      '',
-      'IDENTIFICACIÓN DEL BIEN CONTRATADO',
-      `Tipo: ${f.tipoBien === 'producto' ? 'Producto' : 'Servicio'}`,
-      `Descripción: ${f.descripcionBien}`,
-      `Monto: S/ ${f.monto}`,
-      `Fecha de compra: ${f.fechaCompra}`,
-      '',
-      'DETALLE DEL RECLAMO',
-      `Tipo: ${f.tipo === 'queja' ? 'Queja' : 'Reclamo'}`,
-      `Detalle: ${f.detalle}`,
-      `Pedido del consumidor: ${f.pedido}`,
-    ].join('\n')
-    const asunto = `Libro de Reclamaciones ${cod}`
-    window.location.href = `mailto:${LEGAL_INFO.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`
-    setEnviado({ codigo: cod, limite })
-    setF(INICIAL)
+    const limite = plazoDesde(new Date())
+    try {
+      const rutas: string[] = []
+      for (let i = 0; i < fotos.length; i++) {
+        const file = fotos[i]
+        const ruta = `${cod}/${i + 1}-${nombreSeguro(file.name)}`
+        const { error: errFoto } = await supabase.storage
+          .from(BUCKET_FOTOS)
+          .upload(ruta, file, { contentType: file.type, upsert: false })
+        if (errFoto) throw errFoto
+        rutas.push(ruta)
+      }
+
+      // No pedimos la fila de vuelta: el visitante no tiene permiso de lectura sobre reclamos.
+      const { error: errIns } = await supabase.from('reclamos').insert({
+        codigo: cod,
+        fecha_limite: diaISO(limite),
+        tipo: f.tipo,
+        nombre: f.nombre,
+        tipo_documento: f.tipoDocumento,
+        documento: f.documento,
+        domicilio: f.domicilio,
+        telefono: f.telefono,
+        whatsapp: f.whatsapp.trim() || null,
+        correo: f.correo,
+        tipo_bien: f.tipoBien,
+        descripcion_bien: f.descripcionBien,
+        monto,
+        fecha_compra: f.fechaCompra || null,
+        detalle: f.detalle,
+        pedido: f.pedido,
+        fotos: rutas,
+      })
+      if (errIns) throw errIns
+
+      setEnviado({ codigo: cod, limite: fechaLarga(limite) })
+      setF(INICIAL)
+      setFotos([])
+    } catch {
+      setError('No pudimos registrar tu reclamo. Revisa tu conexión e intenta de nuevo.')
+    } finally {
+      setEnviando(false)
+    }
   }
 
   return (
@@ -139,11 +182,19 @@ export function LibroReclamaciones() {
           <div role="status" className="glass mt-8 rounded-2xl p-5">
             <p className="font-display text-base font-extrabold">Reclamo registrado</p>
             <p className="mt-2 text-sm text-white/70">
-              Tu código es <span className="font-mono text-amber">{enviado.codigo}</span>. Te responderemos antes del{' '}
-              <span className="text-white">{enviado.limite}</span>. Se abrió tu correo con el detalle: revisa que el envío
-              esté completo y guarda una copia.
+              Tu código es <span className="font-mono text-amber">{enviado.codigo}</span>. Guárdalo: lo necesitas para
+              consultar el estado. Te responderemos antes del <span className="text-white">{enviado.limite}</span>.
             </p>
+            <a href="#seguimiento" className="mt-3 inline-block font-mono text-xs text-cyan underline-offset-4 hover:underline">
+              Consultar estado de mi reclamo →
+            </a>
           </div>
+        )}
+
+        {error && (
+          <p role="alert" className="mt-8 rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+            {error}
+          </p>
         )}
 
         <form onSubmit={onSubmit} className="mt-12 space-y-12">
@@ -195,7 +246,7 @@ export function LibroReclamaciones() {
               </select>
             </Campo>
             <Campo text="Fecha de compra">
-              <input required type="date" className={input} value={f.fechaCompra} onChange={(e) => set('fechaCompra', e.target.value)} />
+              <input type="date" className={input} value={f.fechaCompra} onChange={(e) => set('fechaCompra', e.target.value)} />
             </Campo>
             <div className="md:col-span-2">
               <Campo text="Descripción del producto o servicio">
@@ -203,7 +254,7 @@ export function LibroReclamaciones() {
               </Campo>
             </div>
             <Campo text="Monto (S/)">
-              <input required inputMode="decimal" className={input} value={f.monto} onChange={(e) => set('monto', e.target.value)} />
+              <input inputMode="decimal" className={input} value={f.monto} onChange={(e) => set('monto', e.target.value)} />
             </Campo>
           </Seccion>
 
@@ -224,6 +275,33 @@ export function LibroReclamaciones() {
                 <textarea required rows={3} className={input} value={f.pedido} onChange={(e) => set('pedido', e.target.value)} />
               </Campo>
             </div>
+            <div className="md:col-span-2">
+              <span className={label}>Fotos (opcional, para defectos o empaque, máximo {MAX_FOTOS})</span>
+              <input
+                type="file"
+                accept={TIPOS_FOTO.join(',')}
+                multiple
+                disabled={fotos.length >= MAX_FOTOS}
+                onChange={onFotos}
+                className="block w-full text-sm text-white/60 file:mr-4 file:rounded-full file:border-0 file:bg-white/10 file:px-4 file:py-2 file:text-xs file:text-white disabled:opacity-40"
+              />
+              {fotos.length > 0 && (
+                <ul className="mt-3 space-y-2 font-mono text-xs text-white/60">
+                  {fotos.map((file, i) => (
+                    <li key={`${file.name}-${i}`} className="flex items-center justify-between gap-3">
+                      <span className="truncate">{file.name}</span>
+                      <button
+                        type="button"
+                        onClick={() => setFotos((prev) => prev.filter((_, j) => j !== i))}
+                        className="text-white/50 underline-offset-4 hover:text-white hover:underline"
+                      >
+                        Quitar
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </Seccion>
 
           <label className="flex items-start gap-3 text-sm text-white/70">
@@ -239,9 +317,10 @@ export function LibroReclamaciones() {
 
           <button
             type="submit"
-            className="w-full rounded-xl bg-amber py-3.5 font-display text-sm font-extrabold uppercase tracking-widest text-obsidian transition hover:brightness-110"
+            disabled={enviando}
+            className="w-full rounded-xl bg-amber py-3.5 font-display text-sm font-extrabold uppercase tracking-widest text-obsidian transition hover:brightness-110 disabled:cursor-wait disabled:opacity-60"
           >
-            Enviar reclamo
+            {enviando ? 'Enviando…' : 'Enviar reclamo'}
           </button>
         </form>
       </main>

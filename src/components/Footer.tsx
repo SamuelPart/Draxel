@@ -32,6 +32,9 @@ export function Footer() {
           <a href="#reclamaciones" className="inline-block text-cyan underline-offset-4 hover:underline">
             Libro de Reclamaciones
           </a>
+          <a href="#seguimiento" className="inline-block text-cyan underline-offset-4 hover:underline">
+            Seguimiento de mi reclamo
+          </a>
         </div>
 
         <div className="space-y-2">

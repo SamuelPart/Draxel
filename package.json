@@ -13,6 +13,7 @@
     "@fontsource/jetbrains-mono": "^5.2.0",
     "@fontsource/syne": "^5.2.0",
     "@remotion/player": "4.0.552",
+    "@supabase/supabase-js": "^2.121.0",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.94.0",

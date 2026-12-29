@@ -7,6 +7,8 @@ import { ProductModal } from './components/ProductModal'
 import { Footer } from './components/Footer'
 import { PoliticaCambios } from './pages/PoliticaCambios'
 import { LibroReclamaciones } from './pages/LibroReclamaciones'
+import { SeguimientoReclamo } from './pages/SeguimientoReclamo'
+import { AdminReclamos } from './pages/AdminReclamos'
 import { FilterBar } from './components/FilterBar'
 import { DEFAULT_FILTERS, applyFilters, estaFiltrado, tallasDisponibles, type Filters } from './lib/filters'
 import { PRODUCTS, CATEGORY_ORDER } from './data/catalogData'
@@ -53,6 +55,8 @@ export default function App() {
 
   if (hash === '#cambios') return <PoliticaCambios />
   if (hash === '#reclamaciones') return <LibroReclamaciones />
+  if (hash === '#seguimiento') return <SeguimientoReclamo />
+  if (hash === '#admin') return <AdminReclamos />
 
   return (
     <div className="min-h-dvh">
