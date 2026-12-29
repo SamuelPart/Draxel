@@ -31,7 +31,11 @@ export default function App() {
   }, [])
 
   const [query, setQuery] = useState('')
-  const [category, setCategory] = useState<CategoryFilter>('todos')
+  // Categoría por ruta (/zapatillas) o, si no, por hash (#zapatillas).
+  const [category, setCategory] = useState<CategoryFilter>(() => {
+    const segmento = window.location.pathname.replace(/^\/+|\/+$/g, '')
+    return CATEGORY_IDS.find((c) => c === segmento) ?? 'todos'
+  })
 
   // Páginas por categoría con el hash: #zapatillas, #ropa, #gadgets, #accesorios.
   const categoriaDeHash = CATEGORY_IDS.find((c) => `#${c}` === hash)
@@ -43,7 +47,7 @@ export default function App() {
   }, [category])
   const elegirCategoria = useCallback((c: CategoryFilter) => {
     setCategory(c)
-    const url = c === 'todos' ? window.location.pathname + window.location.search : `#${c}`
+    const url = c === 'todos' ? '/' : `/${c}`
     window.history.replaceState(null, '', url)
   }, [])
   const [openId, setOpenId] = useState<string | null>(null)
