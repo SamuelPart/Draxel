@@ -58,3 +58,56 @@ export function paginasCategoria(products: Product[] = PRODUCTS): PaginaCategori
     }
   })
 }
+
+/** Páginas por producto: /producto/<id>. Redes y buscadores leen su foto, nombre y precio sin ejecutar JavaScript. */
+export interface PaginaProducto {
+  id: string
+  title: string
+  description: string
+  url: string
+  image: string
+  html: string
+}
+
+const recortar = (s: string, max = 157) => (s.length <= max ? s : s.slice(0, max).replace(/\s+\S*$/, '') + '…')
+
+export function paginasProducto(products: Product[] = PRODUCTS): PaginaProducto[] {
+  return products.map((p) => {
+    const label = CATEGORY_LABELS[p.categoria]
+    const description = recortar(`${p.descripcion} ${label} DRAXEL a ${formatPEN(p.precio)}.`)
+    const body = [
+      '<main style="font-family:system-ui,sans-serif;background:#060608;color:#fff;min-height:100vh;padding:24px;max-width:960px;margin:0 auto">',
+      `<nav aria-label="Categorías"><a href="/">DRAXEL</a> · <a href="/${p.categoria}">${esc(label)}</a></nav>`,
+      `<h1>${esc(p.nombre)}</h1>`,
+      `<p><strong>${esc(formatPEN(p.precio))}</strong>${p.disponible ? '' : ' · agotado'}</p>`,
+      `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" width="800" style="max-width:100%;height:auto" />`,
+      `<p>${esc(p.descripcion)}</p>`,
+      `<p><a href="/producto/${esc(p.id)}">Ver ${esc(p.nombre)} en el catálogo</a></p>`,
+      '</main>',
+    ].join('')
+    return {
+      id: p.id,
+      title: `${p.nombre} | DRAXEL`,
+      description,
+      url: `${SITE_URL}/producto/${p.id}`,
+      image: `${SITE_URL}${p.imagen}`,
+      html: body,
+    }
+  })
+}
+
+/** Sitemap con portada, categorías y cada producto. */
+export function sitemapXml(products: Product[] = PRODUCTS): string {
+  const urls = [
+    `${SITE_URL}/`,
+    ...CATEGORIAS.map((c) => `${SITE_URL}/${c}`),
+    ...products.map((p) => `${SITE_URL}/producto/${p.id}`),
+  ]
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`),
+    '</urlset>',
+    '',
+  ].join('\n')
+}

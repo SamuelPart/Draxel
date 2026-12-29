@@ -88,7 +88,7 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 60, opacity: 0 }}
         transition={{ type: 'spring', stiffness: 260, damping: 30 }}
-        className="glass relative grid max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl md:max-w-5xl md:grid-cols-2 md:rounded-3xl"
+        className="glass relative grid max-h-[92dvh] w-full grid-cols-1 overflow-y-auto rounded-t-3xl md:max-w-5xl md:grid-cols-2 md:rounded-3xl"
       >
         <button
           type="button"
@@ -100,7 +100,7 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
         </button>
 
         {/* Media: morfología desde la tarjeta + especificaciones animadas */}
-        <div className="flex flex-col">
+        <div className="flex min-w-0 flex-col">
           <div className="relative aspect-square bg-obsidian md:aspect-auto md:min-h-[480px]">
             <ProductImage
               src={product.imagen}
@@ -161,7 +161,7 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
         </div>
 
         {/* Información y selectores */}
-        <div className="flex flex-col gap-5 p-6 md:p-8">
+        <div className="flex min-w-0 flex-col gap-5 p-6 md:p-8">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-widest text-cyan">{CATEGORY_LABELS[product.categoria]}</p>
             <motion.h2 layoutId={`product-title-${product.id}`} className="mt-2 font-display text-2xl font-extrabold leading-tight md:text-3xl">
