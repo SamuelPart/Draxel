@@ -20,10 +20,12 @@ interface Props {
   onOpen: (p: Product) => void
   guardado: boolean
   onToggleGuardado: (id: string) => void
+  /** Con morph activo, la imagen y el título se animan hacia la ficha. Desactivar si el producto aparece dos veces. */
+  morph?: boolean
 }
 
 /** Tarjeta con inclinación 3D reactiva al puntero y brillo especular. */
-export function ProductCard({ product, onOpen, guardado, onToggleGuardado }: Props) {
+export function ProductCard({ product, onOpen, guardado, onToggleGuardado, morph = true }: Props) {
   const ref = useRef<HTMLButtonElement>(null)
   const mx = useMotionValue(0.5)
   const my = useMotionValue(0.5)
@@ -66,7 +68,7 @@ export function ProductCard({ product, onOpen, guardado, onToggleGuardado }: Pro
           <ProductImage
             src={product.imagen}
             alt={product.nombre}
-            layoutId={`product-media-${product.id}`}
+            layoutId={morph ? `product-media-${product.id}` : undefined}
             className="h-full w-full"
           />
           <motion.div className="pointer-events-none absolute inset-0" style={{ background: glow }} />
@@ -88,7 +90,7 @@ export function ProductCard({ product, onOpen, guardado, onToggleGuardado }: Pro
         </div>
         <div className="mt-3 px-1">
           <p className="font-mono text-[10px] uppercase tracking-widest text-cyan">{CATEGORY_LABELS[product.categoria]}</p>
-          <motion.h3 layoutId={`product-title-${product.id}`} className="mt-1 font-display text-sm font-bold leading-snug sm:text-base">
+          <motion.h3 layoutId={morph ? `product-title-${product.id}` : undefined} className="mt-1 font-display text-sm font-bold leading-snug sm:text-base">
             {product.nombre}
           </motion.h3>
           <div className="mt-2 flex items-baseline justify-between gap-2">

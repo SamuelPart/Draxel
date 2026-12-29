@@ -8,6 +8,8 @@ import { Footer } from './components/Footer'
 import { WhatsAppFloat } from './components/WhatsAppFloat'
 import { FavoritesBar } from './components/FavoritesBar'
 import { useFavorites } from './lib/favorites'
+import { useRecientes } from './lib/recientes'
+import { VistosRecientemente } from './components/VistosRecientemente'
 import { PoliticaCambios } from './pages/PoliticaCambios'
 import { LibroReclamaciones } from './pages/LibroReclamaciones'
 import { SeguimientoReclamo } from './pages/SeguimientoReclamo'
@@ -45,6 +47,19 @@ export default function App() {
   // Los guardados se muestran en el orden del catálogo; ids obsoletos se ignoran.
   const productosGuardados = useMemo(() => PRODUCTS.filter((p) => favs.set.has(p.id)), [favs.set])
   const soloActivo = soloGuardados && productosGuardados.length > 0
+
+  const recientes = useRecientes()
+  const vistos = useMemo(
+    () => recientes.ids.map((id) => PRODUCTS.find((p) => p.id === id)).filter((p): p is Product => Boolean(p)),
+    [recientes.ids],
+  )
+  const abrirProducto = useCallback(
+    (p: Product) => {
+      recientes.registrar(p.id)
+      setOpenId(p.id)
+    },
+    [recientes.registrar],
+  )
 
   const openProduct = PRODUCTS.find((p) => p.id === openId) ?? null
   const closeModal = useCallback(() => setOpenId(null), [])
@@ -123,7 +138,7 @@ export default function App() {
                       <ProductCard
                         key={p.id}
                         product={p}
-                        onOpen={(x) => setOpenId(x.id)}
+                        onOpen={abrirProducto}
                         guardado={favs.set.has(p.id)}
                         onToggleGuardado={favs.toggle}
                       />
@@ -145,7 +160,7 @@ export default function App() {
                   <ProductCard
                         key={p.id}
                         product={p}
-                        onOpen={(x) => setOpenId(x.id)}
+                        onOpen={abrirProducto}
                         guardado={favs.set.has(p.id)}
                         onToggleGuardado={favs.toggle}
                       />
@@ -153,6 +168,13 @@ export default function App() {
               </div>
             </>
           )}
+
+          <VistosRecientemente
+            productos={vistos}
+            guardados={favs.set}
+            onToggleGuardado={favs.toggle}
+            onOpen={abrirProducto}
+          />
         </section>
       </main>
 
