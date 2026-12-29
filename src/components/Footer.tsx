@@ -16,6 +16,7 @@ export function Footer() {
           <p className="font-mono text-[11px] uppercase tracking-widest text-white/40">Contacto</p>
           <p>{LEGAL_INFO.email}</p>
           <p>{LEGAL_INFO.telefono}</p>
+          {LEGAL_INFO.telefonoSecundario && <p>{LEGAL_INFO.telefonoSecundario}</p>}
           <a
             href={LEGAL_INFO.libroReclamacionesUrl}
             target="_blank"

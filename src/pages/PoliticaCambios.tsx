@@ -10,7 +10,7 @@ const SECTIONS: Section[] = [
   {
     title: '1. Plazo para cambios',
     body: [
-      'Puedes solicitar un cambio de talla o de producto dentro de los 30 días calendario contados desde la fecha en que recibiste tu pedido.',
+      'Puedes solicitar un cambio de talla o de producto dentro de los 7 días calendario contados desde la fecha en que recibiste tu pedido.',
       'El plazo se cuenta desde la entrega confirmada por el servicio de envío o desde el momento en que recoges tu pedido en tienda.',
     ],
   },
@@ -86,7 +86,7 @@ export function PoliticaCambios() {
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs">
-          <span className="rounded-full border border-white/15 px-3 py-1.5 text-white/70">30 días calendario</span>
+          <span className="rounded-full border border-white/15 px-3 py-1.5 text-white/70">7 días calendario</span>
           <span className="rounded-full border border-white/15 px-3 py-1.5 text-white/70">Producto sin uso</span>
           <span className="rounded-full border border-white/15 px-3 py-1.5 text-white/70">Empaque original</span>
         </div>
