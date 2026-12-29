@@ -18,7 +18,4 @@ export const LEGAL_INFO = {
   telefono: '+51 935 466 580',
   /** Enlace al Libro de Reclamaciones virtual. */
   libroReclamacionesUrl: '[CONFIRMAR enlace Libro de Reclamaciones]',
-  /** Política de cambios y devoluciones. Texto genérico: reemplazar por la política propia. */
-  politicaCambios:
-    'Aceptamos cambio de talla o de producto dentro de los 30 días calendario desde la recepción, siempre que la prenda esté sin uso, con etiquetas y en su empaque original. El costo del envío de la devolución lo asume el cliente, salvo que el producto llegue defectuoso o no corresponda al pedido. Para iniciar un cambio, escríbenos por WhatsApp o correo indicando tu número de pedido.',
 } as const
