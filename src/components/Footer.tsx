@@ -1,4 +1,16 @@
 import { LEGAL_INFO } from '../lib/config'
+import { WhatsAppIcon } from './WhatsAppIcon'
+
+const waLink = (tel: string) => `https://wa.me/${tel.replace(/\D/g, '')}`
+
+function PhoneRow({ tel }: { tel: string }) {
+  return (
+    <a href={waLink(tel)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 transition hover:text-white">
+      <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+      {tel}
+    </a>
+  )
+}
 
 /** Pie con datos legales, política de cambios y contacto. */
 export function Footer() {
@@ -15,8 +27,8 @@ export function Footer() {
         <div className="space-y-2">
           <p className="font-mono text-[11px] uppercase tracking-widest text-white/40">Contacto</p>
           <p>{LEGAL_INFO.email}</p>
-          <p>{LEGAL_INFO.telefono}</p>
-          {LEGAL_INFO.telefonoSecundario && <p>{LEGAL_INFO.telefonoSecundario}</p>}
+          <PhoneRow tel={LEGAL_INFO.telefono} />
+          {LEGAL_INFO.telefonoSecundario && <PhoneRow tel={LEGAL_INFO.telefonoSecundario} />}
           <a
             href={LEGAL_INFO.libroReclamacionesUrl}
             target="_blank"
