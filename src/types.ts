@@ -19,6 +19,8 @@ export interface Product {
   categoria: Category
   /** Precio en soles (PEN). */
   precio: number
+  /** Precio anterior para mostrar la promoción (tachado). Opcional. */
+  precioAnterior?: number
   descripcion: string
   /** Ruta bajo /public/products/ */
   imagen: string

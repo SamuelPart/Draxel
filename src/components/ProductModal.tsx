@@ -168,6 +168,9 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
               {product.nombre}
             </motion.h2>
             <div className="mt-3 flex items-baseline gap-3">
+              {product.precioAnterior && (
+                <s className="font-mono text-sm text-white/40">{formatPEN(product.precioAnterior)}</s>
+              )}
               <span className="font-mono text-xl text-amber">{formatPEN(product.precio)}</span>
               {product.reviews > 0 && (
                 <span className="font-mono text-xs text-white/45">★ {product.rating.toFixed(1)} · {product.reviews} reseñas</span>

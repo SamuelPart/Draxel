@@ -34,9 +34,20 @@ const PANTALON: GuiaTallas = {
   nota: NOTA,
 }
 
-/** Guía para ropa: pantalones usan cintura; polos, hoodies y chaquetas usan pecho. */
+const SHORTS: GuiaTallas = {
+  columnas: ['Cintura', 'Largo'],
+  filas: [
+    { talla: 'S', medidas: ['72 – 76', '48'] },
+    { talla: 'M', medidas: ['76 – 80', '50'] },
+    { talla: 'L', medidas: ['82 – 86', '52'] },
+    { talla: 'XL', medidas: ['88 – 92', '54'] },
+  ],
+  nota: NOTA,
+}
+
+/** Guía para ropa: shorts y pantalones usan cintura; polos, hoodies y chaquetas usan pecho. */
 export function guiaRopaPara(p: Product): (GuiaTallas & { filas: GuiaTallas['filas'] }) | null {
   if (p.categoria !== 'ropa') return null
-  const base = p.id.includes('pants') ? PANTALON : TORSO
+  const base = p.id.includes('shorts') ? SHORTS : p.id.includes('pants') ? PANTALON : TORSO
   return { ...base, filas: base.filas.filter((f) => p.tallas?.includes(f.talla)) }
 }
