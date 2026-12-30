@@ -7,7 +7,7 @@ export const SITE_URL = 'https://draxel-kappa.vercel.app'
 
 const DESCRIPCION: Record<Category, string> = {
   zapatillas: 'Zapatillas DRAXEL en tallas EU, con precios en soles. Delivery en Trujillo y envíos por agencia fuera de la ciudad.',
-  ropa: 'Ropa DRAXEL en tallas S a XL: polos, hoodies, chaquetas y pantalones, con precios en soles.',
+  ropa: 'Ropa DRAXEL en tallas S a XL: polos, hoodies, chaquetas, pantalones y shorts, con precios en soles.',
   gadgets: 'Gadgets DRAXEL: audífonos, relojes inteligentes, altavoces y cámaras, con precios en soles.',
   accesorios: 'Accesorios DRAXEL: billeteras, mochilas, lentes de sol y limpiadores, con precios en soles.',
 }

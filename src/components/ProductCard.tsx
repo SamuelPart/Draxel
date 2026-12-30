@@ -94,7 +94,12 @@ export function ProductCard({ product, onOpen, guardado, onToggleGuardado, morph
             {product.nombre}
           </motion.h3>
           <div className="mt-2 flex items-baseline justify-between gap-2">
-            <span className="font-mono text-sm text-amber">{formatPEN(product.precio)}</span>
+            <span className="flex items-baseline gap-2">
+              {product.precioAnterior && (
+                <s className="font-mono text-xs text-white/40">{formatPEN(product.precioAnterior)}</s>
+              )}
+              <span className="font-mono text-sm text-amber">{formatPEN(product.precio)}</span>
+            </span>
             {product.reviews > 0 && <span className="font-mono text-[11px] text-white/45">★ {product.rating.toFixed(1)}</span>}
           </div>
         </div>

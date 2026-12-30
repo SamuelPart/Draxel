@@ -9,6 +9,8 @@ const EU = ['38', '39', '40', '41', '42', '43']
 const ROPA = ['S', 'M', 'L', 'XL']
 
 const NEGRO: ColorOption = { nombre: 'Negro', hex: '#0b0b0d' }
+const GRIS: ColorOption = { nombre: 'Gris jaspe', hex: '#b9bdc6' }
+const AZUL: ColorOption = { nombre: 'Azul marino', hex: '#1f2a4d' }
 const GRAFITO: ColorOption = { nombre: 'Grafito', hex: '#3a3d44' }
 const MARFIL: ColorOption = { nombre: 'Marfil', hex: '#ede8dd' }
 const CARBON: ColorOption = { nombre: 'Carbón', hex: '#2b2b2f' }
@@ -84,11 +86,13 @@ export const PRODUCTS: Product[] = [
   },
   {
     ...base,
-    id: 'graphite-cargo-pants', nombre: 'Cargo Grafito', categoria: 'ropa', precio: 219,
-    descripcion: 'Pantalón cargo de tela técnica con elastano, bolsillos de acceso rápido y pernera recta.',
-    imagen: '/products/graphite-cargo-pants.jpg', tallas: ROPA, colores: [GRAFITO, NEGRO],
-    disponible: true, nuevo: false, rating: 4.6, reviews: 512,
-    callouts: callouts('ropa', [['Tela', 'Técnica con elastano'], ['Bolsillos', 'Acceso rápido'], ['Corte', 'Pernera recta']]),
+    id: 'sport-shorts', nombre: 'Short Deportivo', categoria: 'ropa', precio: 40, precioAnterior: 60,
+    descripcion: 'Short deportivo de cintura elástica con cordón ajustable, tela cómoda y ligera, y bolsillos laterales.',
+    imagen: '/products/sport-shorts.png',
+    galeria: ['/products/sport-shorts-2.jpg', '/products/sport-shorts-3.jpg', '/products/sport-shorts-4.jpg'],
+    tallas: ROPA, colores: [GRIS, NEGRO, AZUL],
+    disponible: true, nuevo: true, rating: 0, reviews: 0,
+    callouts: callouts('ropa', [['Cintura', 'Elástica con cordón'], ['Bolsillos', 'Laterales'], ['Uso', 'Entreno y día a día']]),
   },
   {
     ...base,
