@@ -130,11 +130,12 @@ export const PRODUCTS: Product[] = [
   },
   {
     ...base,
-    id: 'lens-35-mirrorless', nombre: 'Lens 35 Mirrorless', categoria: 'gadgets', precio: 1899,
-    descripcion: 'Cámara mirrorless de 24 MP con lente fijo de 35 mm f/1.8 y video 6K.',
-    imagen: '/products/lens-35-mirrorless.jpg', variantes: ['Kit 128GB', 'Kit 256GB'],
-    disponible: true, nuevo: true, rating: 4.9, reviews: 158,
-    callouts: callouts('gadgets', [['Sensor', '24 MP'], ['Lente', '35 mm f/1.8'], ['Video', '6K']]),
+    id: 'mini-fan', nombre: 'Ventilador de mano recargable', categoria: 'gadgets', precio: 25,
+    descripcion: 'Ventilador de mano recargable, elegante y con diseño. Viene presentado en caja.',
+    imagen: '/products/mini-fan.jpg', galeria: ['/products/mini-fan-2.jpg'],
+    variantes: ['Verde', 'Blanco', 'Lila'],
+    disponible: true, nuevo: true, rating: 0, reviews: 0,
+    callouts: callouts('gadgets', [['Tipo', 'De mano recargable'], ['Diseño', 'Elegante'], ['Presentación', 'En caja']]),
   },
 
   // ——— Accesorios
