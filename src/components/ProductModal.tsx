@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Player } from '@remotion/player'
-import { MessageCircle, Play, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, MessageCircle, Play, X } from 'lucide-react'
 import type { Product } from '../types'
-import { CATEGORY_LABELS } from '../types'
+import { CATEGORY_ACCENT, CATEGORY_LABELS } from '../types'
 import { ProductSpecMotion } from '../remotion/ProductSpecMotion'
 import { formatPEN, cn } from '../lib/utils'
 import { buildConsultMessage, buildRestockMessage, whatsappUrl } from '../lib/whatsapp'
@@ -125,7 +125,32 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
                 />
               </div>
             ) : (
-              <ZoomImage key={vista} src={fotos[vista]} alt={`${product.nombre}, foto ${vista + 1}`} />
+              <>
+                <ZoomImage key={vista} src={fotos[vista]} alt={`${product.nombre}, foto ${vista + 1}`} />
+                {fotos.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Foto anterior"
+                      onClick={() => setVista((vista - 1 + fotos.length) % fotos.length)}
+                      className="absolute left-2 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-obsidian/70 backdrop-blur transition hover:bg-white/15"
+                    >
+                      <ChevronLeft className="h-5 w-5" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Foto siguiente"
+                      onClick={() => setVista((vista + 1) % fotos.length)}
+                      className="absolute right-2 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-obsidian/70 backdrop-blur transition hover:bg-white/15"
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </button>
+                    <span className="pointer-events-none absolute bottom-3 right-3 z-10 rounded-full bg-obsidian/70 px-2.5 py-1 font-mono text-[10px] tracking-widest text-white/80">
+                      {vista + 1} / {fotos.length}
+                    </span>
+                  </>
+                )}
+              </>
             )}
           </div>
 
@@ -136,7 +161,7 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
               aria-label="Ver animación"
               onClick={() => setVista('video')}
               className={cn(
-                'grid h-14 w-14 shrink-0 place-items-center rounded-lg border bg-obsidian transition',
+                'grid h-16 w-16 shrink-0 place-items-center rounded-lg border bg-obsidian transition',
                 vista === 'video' ? 'border-white' : 'border-white/15 hover:border-white/40',
               )}
             >
@@ -150,7 +175,7 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
                 aria-label={`Ver foto ${i + 1}`}
                 onClick={() => setVista(i)}
                 className={cn(
-                  'h-14 w-14 shrink-0 overflow-hidden rounded-lg border bg-obsidian transition',
+                  'h-16 w-16 shrink-0 overflow-hidden rounded-lg border bg-obsidian transition',
                   vista === i ? 'border-white' : 'border-white/15 hover:border-white/40',
                 )}
               >
@@ -163,7 +188,7 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
         {/* Información y selectores */}
         <div className="flex min-w-0 flex-col gap-5 p-6 md:p-8">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-cyan">{CATEGORY_LABELS[product.categoria]}</p>
+            <p className={cn("font-mono text-[11px] uppercase tracking-widest", CATEGORY_ACCENT[product.categoria].text)}>{CATEGORY_LABELS[product.categoria]}</p>
             <motion.h2 layoutId={`product-title-${product.id}`} className="mt-2 font-display text-2xl font-extrabold leading-tight md:text-3xl">
               {product.nombre}
             </motion.h2>
@@ -335,7 +360,7 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
                     >
                       <ProductImage src={p.imagen} alt="" className="h-16 w-14 shrink-0 rounded-lg" />
                       <span className="min-w-0">
-                        <span className="block font-mono text-[10px] uppercase tracking-widest text-cyan">
+                        <span className={cn("block font-mono text-[10px] uppercase tracking-widest", CATEGORY_ACCENT[p.categoria].text)}>
                           {CATEGORY_LABELS[p.categoria]}
                         </span>
                         <span className="mt-0.5 block truncate font-display text-sm font-bold">{p.nombre}</span>

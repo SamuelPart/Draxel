@@ -2,7 +2,7 @@ import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Heart } from 'lucide-react'
 import type { Product } from '../types'
-import { CATEGORY_LABELS } from '../types'
+import { CATEGORY_ACCENT, CATEGORY_LABELS } from '../types'
 import { formatPEN } from '../lib/utils'
 import { ProductImage } from './ProductImage'
 import { etiquetaUltimas, stockStatus } from '../lib/stock'
@@ -64,7 +64,7 @@ export function ProductCard({ product, onOpen, guardado, onToggleGuardado, morph
       aria-label={`Ver ${product.nombre}`}
     >
       <div className="glass relative h-full overflow-hidden rounded-2xl p-2.5 transition-shadow duration-500 group-hover:shadow-[0_30px_60px_-30px_rgba(245,158,11,0.35)] sm:p-3">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-xl sm:aspect-[4/5]">
           <ProductImage
             src={product.imagen}
             alt={product.nombre}
@@ -89,8 +89,8 @@ export function ProductCard({ product, onOpen, guardado, onToggleGuardado, morph
           )}
         </div>
         <div className="mt-3 px-1">
-          <p className="font-mono text-[10px] uppercase tracking-widest text-cyan">{CATEGORY_LABELS[product.categoria]}</p>
-          <motion.h3 layoutId={morph ? `product-title-${product.id}` : undefined} className="mt-1 font-display text-sm font-bold leading-snug sm:text-base">
+          <p className={cn("font-mono text-[10px] uppercase tracking-widest", CATEGORY_ACCENT[product.categoria].text)}>{CATEGORY_LABELS[product.categoria]}</p>
+          <motion.h3 layoutId={morph ? `product-title-${product.id}` : undefined} className="mt-1 font-display text-base font-bold leading-snug sm:text-base">
             {product.nombre}
           </motion.h3>
           <div className="mt-2 flex items-baseline justify-between gap-2">
@@ -98,7 +98,7 @@ export function ProductCard({ product, onOpen, guardado, onToggleGuardado, morph
               {product.precioAnterior && (
                 <s className="font-mono text-xs text-white/40">{formatPEN(product.precioAnterior)}</s>
               )}
-              <span className="font-mono text-sm text-amber">{formatPEN(product.precio)}</span>
+              <span className="font-mono text-base text-amber sm:text-sm">{formatPEN(product.precio)}</span>
             </span>
             {product.reviews > 0 && <span className="font-mono text-[11px] text-white/45">★ {product.rating.toFixed(1)}</span>}
           </div>

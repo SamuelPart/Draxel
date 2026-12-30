@@ -41,6 +41,14 @@ export interface Product {
   callouts: [Callout, Callout, Callout]
 }
 
+/** Acento de cada categoría: texto, barra de sección y pastilla activa. */
+export const CATEGORY_ACCENT: Record<Category, { text: string; bar: string; pill: string }> = {
+  zapatillas: { text: 'text-amber', bar: 'bg-amber', pill: 'bg-amber' },
+  ropa: { text: 'text-mint', bar: 'bg-mint', pill: 'bg-mint' },
+  gadgets: { text: 'text-cyan', bar: 'bg-cyan', pill: 'bg-cyan' },
+  accesorios: { text: 'text-lilac', bar: 'bg-lilac', pill: 'bg-lilac' },
+}
+
 export const CATEGORY_LABELS: Record<Category, string> = {
   zapatillas: 'Zapatillas',
   ropa: 'Ropa',
