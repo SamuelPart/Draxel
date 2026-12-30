@@ -12,7 +12,6 @@ const NEGRO: ColorOption = { nombre: 'Negro', hex: '#0b0b0d' }
 const GRAFITO: ColorOption = { nombre: 'Grafito', hex: '#3a3d44' }
 const MARFIL: ColorOption = { nombre: 'Marfil', hex: '#ede8dd' }
 const CARBON: ColorOption = { nombre: 'Carbón', hex: '#2b2b2f' }
-const ARENA: ColorOption = { nombre: 'Arena', hex: '#c9b99a' }
 const COGNAC: ColorOption = { nombre: 'Cognac', hex: '#7a4a2a' }
 
 /** Posiciones de los tres callouts sobre la foto, por categoría. */
@@ -161,11 +160,12 @@ export const PRODUCTS: Product[] = [
   },
   {
     ...base,
-    id: 'ruptura-cap', nombre: 'Gorra Ruptura', categoria: 'accesorios', precio: 79,
-    descripcion: 'Gorra de seis paneles en algodón con visera curva y ajuste snapback.',
-    imagen: '/products/ruptura-cap.jpg', colores: [NEGRO, ARENA],
-    disponible: true, nuevo: false, rating: 4.4, reviews: 301,
-    callouts: callouts('accesorios', [['Construcción', '6 paneles'], ['Material', 'Algodón'], ['Ajuste', 'Snapback']]),
+    id: 'schubert-all-clean', nombre: 'Schubert All Clean', categoria: 'accesorios', precio: 15,
+    descripcion: 'Limpiador multiusos en aerosol con cepillo incorporado. Ayuda a eliminar grasa y suciedad pegada, y devuelve el brillo en carro, hogar y oficina.',
+    imagen: '/products/schubert-all-clean.jpg',
+    galeria: ['/products/schubert-all-clean-3.jpg', '/products/schubert-all-clean-4.jpg'],
+    disponible: true, nuevo: true, rating: 0, reviews: 0,
+    callouts: callouts('accesorios', [['Contenido', '650 ml'], ['Uso', 'Carro, hogar y oficina'], ['Cepillo', 'Incorporado']]),
   },
 ]
 
