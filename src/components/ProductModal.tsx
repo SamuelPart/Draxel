@@ -169,7 +169,9 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
             </motion.h2>
             <div className="mt-3 flex items-baseline gap-3">
               <span className="font-mono text-xl text-amber">{formatPEN(product.precio)}</span>
-              <span className="font-mono text-xs text-white/45">★ {product.rating.toFixed(1)} · {product.reviews} reseñas</span>
+              {product.reviews > 0 && (
+                <span className="font-mono text-xs text-white/45">★ {product.rating.toFixed(1)} · {product.reviews} reseñas</span>
+              )}
             </div>
             {stock.tipo === 'ultimas' && (
               <p className="mt-3 inline-flex items-center gap-2 font-mono text-xs text-amber">

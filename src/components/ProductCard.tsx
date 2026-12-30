@@ -95,7 +95,7 @@ export function ProductCard({ product, onOpen, guardado, onToggleGuardado, morph
           </motion.h3>
           <div className="mt-2 flex items-baseline justify-between gap-2">
             <span className="font-mono text-sm text-amber">{formatPEN(product.precio)}</span>
-            <span className="font-mono text-[11px] text-white/45">★ {product.rating.toFixed(1)}</span>
+            {product.reviews > 0 && <span className="font-mono text-[11px] text-white/45">★ {product.rating.toFixed(1)}</span>}
           </div>
         </div>
       </div>
