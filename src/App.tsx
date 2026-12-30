@@ -17,7 +17,7 @@ import { AdminReclamos } from './pages/AdminReclamos'
 import { FilterBar } from './components/FilterBar'
 import { DEFAULT_FILTERS, applyFilters, estaFiltrado, tallasDisponibles, type Filters } from './lib/filters'
 import { PRODUCTS, CATEGORY_ORDER } from './data/catalogData'
-import { CATEGORY_LABELS, type Category, type Product } from './types'
+import { CATEGORY_ACCENT, CATEGORY_LABELS, type Category, type Product } from './types'
 import { puntuar } from './lib/search'
 
 const CATEGORY_IDS: Category[] = ['zapatillas', 'ropa', 'gadgets', 'accesorios']
@@ -165,7 +165,10 @@ export default function App() {
               return (
                 <div key={cat} className="mb-16">
                   <div className="mb-6 flex items-end justify-between">
-                    <h2 className="font-display text-2xl font-extrabold md:text-3xl">{CATEGORY_LABELS[cat]}</h2>
+                    <h2 className="flex items-center gap-3 font-display text-2xl font-extrabold md:text-3xl">
+                      <span aria-hidden className={`h-7 w-1.5 rounded-full ${CATEGORY_ACCENT[cat].bar}`} />
+                      {CATEGORY_LABELS[cat]}
+                    </h2>
                     <span className="font-mono text-xs text-white/40">{list.length} piezas</span>
                   </div>
                   <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
@@ -185,7 +188,10 @@ export default function App() {
           ) : (
             <>
               <div className="mb-6 flex items-end justify-between">
-                <h2 className="font-display text-2xl font-extrabold md:text-3xl">
+                <h2 className="flex items-center gap-3 font-display text-2xl font-extrabold md:text-3xl">
+                  {category !== 'todos' && (
+                    <span aria-hidden className={`h-7 w-1.5 rounded-full ${CATEGORY_ACCENT[category].bar}`} />
+                  )}
                   {category === 'todos' ? 'Resultados' : CATEGORY_LABELS[category]}
                 </h2>
                 <span className="font-mono text-xs text-white/40">{visible.length} piezas</span>

@@ -1,7 +1,7 @@
 import { useState, type KeyboardEvent } from 'react'
 import { motion } from 'framer-motion'
 import { Search } from 'lucide-react'
-import { CATEGORY_LABELS, type Category, type Product } from '../types'
+import { CATEGORY_ACCENT, CATEGORY_LABELS, type Category, type Product } from '../types'
 import { cn, formatPEN } from '../lib/utils'
 
 export type CategoryFilter = Category | 'todos'
@@ -78,7 +78,7 @@ export function DynamicNavbar({ query, onQuery, category, onCategory, sugerencia
                 {active && (
                   <motion.span
                     layoutId="categoryPill"
-                    className="absolute inset-0 rounded-full bg-white"
+                    className={cn("absolute inset-0 rounded-full", p.id === 'todos' ? 'bg-white' : CATEGORY_ACCENT[p.id].pill)}
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}
