@@ -87,7 +87,7 @@ export const PRODUCTS: Product[] = [
   {
     ...base,
     id: 'sport-shorts', nombre: 'Short Deportivo', categoria: 'ropa', precio: 40, precioAnterior: 60,
-    descripcion: 'Short deportivo de cintura elástica con cordón ajustable, tela cómoda y ligera, y bolsillos laterales.',
+    descripcion: 'Luce un estilo deportivo y moderno sin dejar de lado la comodidad. Ideal para entrenar, salir o usarlo en tu día a día. Cintura elástica con cordón ajustable, tela cómoda, ligera y resistente, y bolsillos laterales.',
     imagen: '/products/sport-shorts.png',
     galeria: ['/products/sport-shorts-2.jpg', '/products/sport-shorts-3.jpg', '/products/sport-shorts-4.jpg'],
     tallas: ROPA, colores: [GRIS, NEGRO, AZUL],
