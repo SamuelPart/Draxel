@@ -132,7 +132,7 @@ export const PRODUCTS: Product[] = [
     ...base,
     id: 'mini-fan', nombre: 'Ventilador de mano recargable', categoria: 'gadgets', precio: 25,
     descripcion: 'Ventilador de mano recargable, elegante y con diseño. Viene presentado en caja.',
-    imagen: '/products/mini-fan.jpg', galeria: ['/products/mini-fan-2.jpg', '/products/mini-fan-perfil.jpg', '/products/mini-fan-detalle.jpg'],
+    imagen: '/products/mini-fan-2.jpg', galeria: ['/products/mini-fan.jpg', '/products/mini-fan-perfil.jpg', '/products/mini-fan-detalle.jpg'],
     variantes: ['Verde', 'Blanco', 'Lila'],
     disponible: true, nuevo: true, rating: 0, reviews: 0,
     callouts: callouts('gadgets', [['Tipo', 'De mano recargable'], ['Diseño', 'Elegante'], ['Presentación', 'En caja']]),
