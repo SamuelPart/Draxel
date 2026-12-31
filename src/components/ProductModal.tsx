@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Player } from '@remotion/player'
 import { ChevronLeft, ChevronRight, MessageCircle, Play, X } from 'lucide-react'
 import type { Product } from '../types'
@@ -38,7 +38,9 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
   const guiaRopa = guiaRopaPara(product)
   /** 'video' = animación de Remotion; número = índice en fotos. */
   const [vista, setVista] = useState<'video' | number>('video')
-  const fotos = [product.imagen, ...(product.galeria ?? [])]
+  // Si el color elegido tiene foto propia, esa foto pasa a ser la principal.
+  const fotoDeColor = product.colores?.find((c) => c.nombre === color)?.foto
+  const fotos = [fotoDeColor ?? product.imagen, ...(product.galeria ?? [])]
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -126,7 +128,18 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
               </div>
             ) : (
               <>
-                <ZoomImage key={vista} src={fotos[vista]} alt={`${product.nombre}, foto ${vista + 1}`} />
+                <AnimatePresence initial={false}>
+                  <motion.div
+                    key={fotos[vista]}
+                    className="absolute inset-0"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    <ZoomImage src={fotos[vista]} alt={`${product.nombre}, foto ${vista + 1}`} />
+                  </motion.div>
+                </AnimatePresence>
                 {fotos.length > 1 && (
                   <>
                     <button
@@ -169,7 +182,7 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
             </button>
             {fotos.map((src, i) => (
               <button
-                key={src}
+                key={`${i}-${src}`}
                 type="button"
                 aria-pressed={vista === i}
                 aria-label={`Ver foto ${i + 1}`}
@@ -283,7 +296,10 @@ export function ProductModal({ product, onClose, onOpenRelated }: Props) {
                     type="button"
                     aria-label={c.nombre}
                     aria-pressed={color === c.nombre}
-                    onClick={() => setColor(c.nombre)}
+                    onClick={() => {
+                      setColor(c.nombre)
+                      if (c.foto) setVista(0)
+                    }}
                     className={cn(
                       'h-8 w-8 rounded-full border transition',
                       color === c.nombre ? 'ring-2 ring-white ring-offset-2 ring-offset-obsidian' : 'border-white/20',

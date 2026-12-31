@@ -11,6 +11,8 @@ export interface Callout {
 export interface ColorOption {
   nombre: string
   hex: string
+  /** Foto de la pieza en ese color. Opcional; si existe, reemplaza la foto principal al elegirlo. */
+  foto?: string
 }
 
 export interface Product {
