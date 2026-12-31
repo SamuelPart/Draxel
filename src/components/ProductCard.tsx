@@ -52,7 +52,15 @@ export function ProductCard({ product, onOpen, guardado, onToggleGuardado, morph
   const stock = stockStatus(product)
 
   return (
-    <div className="relative h-full">
+    <motion.div
+      layout="position"
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="relative h-full"
+    >
     <motion.button
       ref={ref}
       type="button"
@@ -119,6 +127,6 @@ export function ProductCard({ product, onOpen, guardado, onToggleGuardado, morph
       >
         <Heart className={cn('h-4 w-4', guardado && 'fill-current')} />
       </button>
-    </div>
+    </motion.div>
   )
 }

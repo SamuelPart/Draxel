@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { DynamicNavbar, type CategoryFilter } from './components/Navbar'
 import { HeroShowcase } from './components/HeroShowcase'
 import { ProductCard } from './components/ProductCard'
@@ -116,6 +116,7 @@ export default function App() {
   if (hash === '#admin') return <AdminReclamos />
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-dvh">
       <DynamicNavbar
         query={query}
@@ -172,15 +173,17 @@ export default function App() {
                     <span className="font-mono text-xs text-white/40">{list.length} piezas</span>
                   </div>
                   <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-                    {list.map((p) => (
-                      <ProductCard
-                        key={p.id}
-                        product={p}
-                        onOpen={abrirProducto}
-                        guardado={favs.set.has(p.id)}
-                        onToggleGuardado={favs.toggle}
-                      />
-                    ))}
+                    <AnimatePresence>
+                      {list.map((p) => (
+                        <ProductCard
+                          key={p.id}
+                          product={p}
+                          onOpen={abrirProducto}
+                          guardado={favs.set.has(p.id)}
+                          onToggleGuardado={favs.toggle}
+                        />
+                      ))}
+                    </AnimatePresence>
                   </div>
                 </div>
               )
@@ -197,15 +200,17 @@ export default function App() {
                 <span className="font-mono text-xs text-white/40">{visible.length} piezas</span>
               </div>
               <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-                {visible.map((p) => (
-                  <ProductCard
-                        key={p.id}
-                        product={p}
-                        onOpen={abrirProducto}
-                        guardado={favs.set.has(p.id)}
-                        onToggleGuardado={favs.toggle}
-                      />
-                ))}
+                <AnimatePresence>
+                  {visible.map((p) => (
+                    <ProductCard
+                      key={p.id}
+                      product={p}
+                      onOpen={abrirProducto}
+                      guardado={favs.set.has(p.id)}
+                      onToggleGuardado={favs.toggle}
+                    />
+                  ))}
+                </AnimatePresence>
               </div>
             </>
           )}
@@ -226,5 +231,6 @@ export default function App() {
         {openProduct && <ProductModal key={openProduct.id} product={openProduct} onClose={closeModal} onOpenRelated={abrirProducto} />}
       </AnimatePresence>
     </div>
+    </MotionConfig>
   )
 }
