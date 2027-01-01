@@ -3,15 +3,16 @@ import { motion } from 'framer-motion'
 import { Search } from 'lucide-react'
 import { CATEGORY_ACCENT, CATEGORY_LABELS, type Category, type Product } from '../types'
 import { cn, formatPEN } from '../lib/utils'
+import { PRODUCTS } from '../data/catalogData'
 
 export type CategoryFilter = Category | 'todos'
 
+// Solo aparecen categorías con al menos una pieza publicada.
 const PILLS: { id: CategoryFilter; label: string }[] = [
   { id: 'todos', label: 'Todo' },
-  { id: 'zapatillas', label: CATEGORY_LABELS.zapatillas },
-  { id: 'ropa', label: CATEGORY_LABELS.ropa },
-  { id: 'gadgets', label: CATEGORY_LABELS.gadgets },
-  { id: 'accesorios', label: CATEGORY_LABELS.accesorios },
+  ...(['zapatillas', 'ropa', 'gadgets', 'accesorios'] as Category[])
+    .filter((c) => PRODUCTS.some((p) => p.categoria === c))
+    .map((c) => ({ id: c, label: CATEGORY_LABELS[c] })),
 ]
 
 interface Props {

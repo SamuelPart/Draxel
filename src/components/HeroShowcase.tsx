@@ -5,7 +5,7 @@ import { useInView } from '../hooks/useInView'
 import { formatPEN } from '../lib/utils'
 import { PRODUCTS } from '../data/catalogData'
 
-const featured = PRODUCTS.find((p) => p.id === 'volt-runner-x1') ?? PRODUCTS[0]
+const featured = PRODUCTS.find((p) => p.id === 'sport-shorts') ?? PRODUCTS[0]
 
 const INPUT: HeroProps = {
   kicker: 'Drop 01 · Lanzamiento',

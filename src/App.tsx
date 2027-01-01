@@ -145,7 +145,11 @@ export default function App() {
 
           {visible.length === 0 ? (
             <div className="py-24 text-center">
-              <p className="text-sm text-white/50">No encontramos productos con esos filtros.</p>
+              <p className="text-sm text-white/50">
+                {category !== 'todos' && !PRODUCTS.some((p) => p.categoria === category) && !query.trim()
+                  ? 'Pronto publicaremos piezas en esta categoría.'
+                  : 'No encontramos productos con esos filtros.'}
+              </p>
               {(estaFiltrado(filters) || query.trim()) && (
                 <button
                   type="button"
