@@ -1,6 +1,7 @@
 import { ProductWheelHero, type WheelProduct } from '@/components/ui/product-wheel-hero'
 import { PRODUCTS } from '../data/catalogData'
-import type { Product } from '../types'
+import { buildConsultMessage, whatsappUrl } from '../lib/whatsapp'
+import { WhatsAppIcon } from './WhatsAppIcon'
 
 /**
  * Hero con la rueda de productos reales del catálogo. Cada versión usa la foto recortada
@@ -13,7 +14,7 @@ const VERSIONES: { id: string; nombre: string; image: string; color: string; swa
   { id: 'organizador-maquillaje', nombre: 'Organizador', image: '/products/wheel/organizador.png', color: '#d2c2ff', swatch: '#a78bfa' },
 ]
 
-export function HeroWheel({ onOpen }: { onOpen: (p: Product) => void }) {
+export function HeroWheel() {
   const products: WheelProduct[] = VERSIONES.flatMap((v) => {
     const p = PRODUCTS.find((x) => x.id === v.id)
     return p ? [{ id: p.id, name: v.nombre, image: v.image, color: v.color, swatch: v.swatch, price: p.precio }] : []
@@ -21,17 +22,22 @@ export function HeroWheel({ onOpen }: { onOpen: (p: Product) => void }) {
 
   return (
     <ProductWheelHero
-      className="mx-auto mt-24 w-[calc(100%-2rem)] max-w-7xl rounded-[2rem] md:mt-28 md:h-[calc(100svh-8rem)] md:w-[calc(100%-4rem)]"
+      className="mx-auto mt-24 w-[calc(100%-2rem)] max-w-7xl rounded-[2rem] md:mt-28 md:h-[calc(100svh-8rem)] md:w-[calc(100%-4rem)] [&_.pwh-title]:font-display [&_.pwh-title]:text-2xl md:[&_.pwh-title]:text-3xl"
       title="Nuevos ingresos"
-      description="Cuatro favoritos de la tienda. Gira la rueda y elige el tuyo."
       products={products}
-      actionLabel="Ver producto"
+      actionLabel={
+        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+          <WhatsAppIcon className="size-4" />
+          Consulta por WhatsApp
+        </span>
+      }
       locale="es-PE"
       format={{ style: 'currency', currency: 'PEN', maximumFractionDigits: 0 }}
       autoTurn={4000}
       onAction={(wp) => {
         const p = PRODUCTS.find((x) => x.id === wp.id)
-        if (p) onOpen(p)
+        if (!p) return
+        window.open(whatsappUrl(buildConsultMessage(p, { talla: null, color: null, variante: null })), '_blank', 'noopener')
       }}
     />
   )

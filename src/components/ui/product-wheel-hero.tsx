@@ -21,7 +21,7 @@ export interface ProductWheelHeroProps extends Omit<React.ComponentPropsWithoutR
   /** What is sold, e.g. "Studio headphones". */
   title: string;
   description?: string;
-  actionLabel?: string;
+  actionLabel?: React.ReactNode;
   onAction?: (product: WheelProduct) => void;
   /** Called when another product arrives at the front. */
   onProductChange?: (product: WheelProduct) => void;
