@@ -66,3 +66,13 @@ body::after {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Giro de entrada de la rueda del hero (la rueda la anima el componente con .pwh-stage). */
+@keyframes pwh-entry {
+  from {
+    rotate: -200deg;
+  }
+  to {
+    rotate: 0deg;
+  }
+}
