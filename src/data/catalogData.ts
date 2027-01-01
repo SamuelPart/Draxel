@@ -172,6 +172,15 @@ export const PRODUCTS: Product[] = [
     disponible: true, nuevo: true, rating: 0, reviews: 0,
     callouts: callouts('accesorios', [['Contenido', '650 ml'], ['Uso', 'Carro, hogar y oficina'], ['Cepillo', 'Incorporado']]),
   },
+  {
+    ...base,
+    id: 'organizador-maquillaje', nombre: 'Organizador de maquillaje', categoria: 'accesorios', precio: 24,
+    descripcion: 'Mantén todo en orden y a la mano. Espejo redondo incorporado, amplios compartimentos para tus cosméticos, cajoncitos para accesorios y cajón con llave. Diseño bonito y moderno, ideal para tu tocador o dormitorio.',
+    imagen: '/products/organizador-maquillaje.jpg',
+    galeria: ['/products/organizador-maquillaje-angulo-2.jpg', '/products/organizador-maquillaje-angulo-3.jpg', '/products/organizador-maquillaje-angulo-4.jpg', '/products/organizador-maquillaje-angulo-5.jpg'],
+    disponible: true, nuevo: true, rating: 0, reviews: 0,
+    callouts: callouts('accesorios', [['Espejo', 'Redondo, incluido'], ['Cajón', 'Con llave'], ['Uso', 'Tocador o dormitorio']]),
+  },
 ]
 
 export const CATEGORY_ORDER: Category[] = ['zapatillas', 'ropa', 'gadgets', 'accesorios']
