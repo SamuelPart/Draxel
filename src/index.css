@@ -7,7 +7,12 @@
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
 
+/* Clase oscura solo si se pide explícitamente (no por preferencia del sistema). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
+  --color-background: #ffffff;
+  --color-foreground: #0b0b0d;
   --color-obsidian: #060608;
   --color-surface: #101016;
   --color-amber: #f59e0b;
