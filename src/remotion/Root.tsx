@@ -12,7 +12,7 @@ const FPS = 30
 const HERO_FRAMES = 180
 const FICHA_FRAMES = 240
 
-const HERO = PRODUCTS.find((p) => p.id === 'volt-runner-x1')!
+const HERO = PRODUCTS.find((p) => p.id === 'sport-shorts')!
 
 export const Root: FC = () => (
   <>

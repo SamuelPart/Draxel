@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { DynamicNavbar, type CategoryFilter } from './components/Navbar'
-import { HeroShowcase } from './components/HeroShowcase'
+import { HeroWheel } from './components/HeroWheel'
 import { ProductCard } from './components/ProductCard'
 import { ProductModal } from './components/ProductModal'
 import { Footer } from './components/Footer'
@@ -128,7 +128,7 @@ export default function App() {
       />
 
       <main>
-        {showSections && <HeroShowcase />}
+        {showSections && <HeroWheel />}
 
         <section className={showSections ? 'mx-auto max-w-7xl px-4 pb-24 pt-4 md:px-8 md:pt-10' : 'mx-auto max-w-7xl px-4 pb-24 pt-6 md:px-8 md:pt-32'}>
           <FilterBar filters={filters} onChange={setFilters} tallas={tallas} count={visible.length} />
@@ -145,7 +145,11 @@ export default function App() {
 
           {visible.length === 0 ? (
             <div className="py-24 text-center">
-              <p className="text-sm text-white/50">No encontramos productos con esos filtros.</p>
+              <p className="text-sm text-white/50">
+                {category !== 'todos' && !PRODUCTS.some((p) => p.categoria === category) && !query.trim()
+                  ? 'Pronto publicaremos piezas en esta categoría.'
+                  : 'No encontramos productos con esos filtros.'}
+              </p>
               {(estaFiltrado(filters) || query.trim()) && (
                 <button
                   type="button"

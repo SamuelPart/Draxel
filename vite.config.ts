@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { paginasCategoria, paginasProducto, sitemapXml } from './src/lib/seoCategorias'
 
 /** Inserta título, descripción, etiquetas para redes y contenido visible en la plantilla de index.html. */
@@ -56,6 +57,9 @@ function paginasEstaticas(): Plugin {
 // Vista previa del sandbox: el host *.e2b.app debe estar permitido.
 export default defineConfig({
   plugins: [react(), tailwindcss(), paginasEstaticas()],
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
   server: {
     port: 5180,
     host: true,
