@@ -3,6 +3,7 @@ import { Composition, staticFile } from 'remotion'
 import '@fontsource/syne/800.css'
 import '@fontsource/jetbrains-mono/400.css'
 import { PromoHeroVertical, PromoFichaVertical } from './PromoVertical'
+import { PromoWheelVertical } from './PromoWheelVertical'
 import { PRODUCTS } from '../data/catalogData'
 import { CATEGORY_LABELS } from '../types'
 import { formatPEN } from '../lib/utils'
@@ -29,6 +30,14 @@ export const Root: FC = () => (
         price: formatPEN(HERO.precio),
         image: `products/${HERO.imagen.split('/').pop()}`,
       }}
+    />
+    <Composition
+      id="promo-wheel"
+      component={PromoWheelVertical}
+      durationInFrames={300}
+      fps={FPS}
+      width={1080}
+      height={1920}
     />
     {PRODUCTS.map((p) => (
       <Composition
